@@ -72,6 +72,20 @@ async function inspect(page, path, key, expectedTheme) {
     }), key + ' has an unreadable diagram asset');
   }
   if (await diagrams.count()) await page.evaluate(() => window.scrollTo(0, 0));
+  if (path === '/' || path === '/en/') {
+    const gallery = page.locator('.showcase-gallery a');
+    assert.equal(await gallery.count(), 2, key + ' screenshot links');
+    for (const link of await gallery.all()) {
+      const picture = link.locator('img');
+      await picture.scrollIntoViewIfNeeded();
+      assert.equal(await link.getAttribute('href'), await picture.getAttribute('src'));
+      assert.ok(await picture.evaluate(async (picture) => {
+        await picture.decode();
+        return picture.naturalWidth > 0 && picture.naturalHeight > 0;
+      }), key + ' has an unreadable product screenshot');
+    }
+    await page.evaluate(() => window.scrollTo(0, 0));
+  }
   const analysis = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
     .analyze();
@@ -130,6 +144,25 @@ try {
           await page.locator('starlight-lang-select select:visible').first().selectOption({ label: 'English' });
           await page.waitForURL(site + '/en/reference/database/');
           results.push({ key: name + '/language-switch', status: 'PASS' });
+        }
+        if (name === 'mobile-light') {
+          await open(page, '/');
+          const hero = page.locator('.hero');
+          const titleBox = await hero.locator('h1').boundingBox();
+          const imageBox = await hero.locator('img').boundingBox();
+          assert.ok(titleBox && imageBox && titleBox.y < imageBox.y);
+          await hero.locator('.mobile-locale-link').click();
+          await page.waitForURL(site + '/en/');
+          await hero.locator('.mobile-locale-link').click();
+          await page.waitForURL(site + '/');
+          for (const prefix of ['', '/en']) {
+            await open(page, prefix + '/start/installation/');
+            await page.locator('button[popovertarget="starlight__sidebar"]:visible').click();
+            const link = page.locator('#starlight__sidebar a[href="' + base + prefix + '/tutorial/first-workflow/"]:visible').first();
+            await link.click();
+            await page.waitForURL(site + prefix + '/tutorial/first-workflow/');
+          }
+          results.push({ key: name + '/homepage-and-sidebar-navigation', status: 'PASS' });
         }
         await open(page, '/');
         const toggle = page.locator('starlight-theme-select select');
