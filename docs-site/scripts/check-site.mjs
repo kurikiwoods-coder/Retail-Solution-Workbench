@@ -125,6 +125,23 @@ async function checkLink(href, current, markdownFile = '') {
 }
 
 const referencedDiagrams = new Set();
+const errorPage = load(await readFile(join(dist, '404.html'), 'utf8'));
+const chineseRecovery = errorPage('.sl-markdown-content p:not([lang])');
+const englishRecovery = errorPage('.sl-markdown-content p[lang="en"]');
+if (errorPage('html').attr('lang') !== 'zh-CN' ||
+    !errorPage('h1').text().includes('找不到页面') ||
+    !chineseRecovery.text().includes('页面可能已移动') ||
+    !englishRecovery.text().includes('Page not found') ||
+    errorPage('[data-pagefind-body]').length) {
+  failures.push('Missing bilingual or search metadata on the utility 404 page.');
+}
+for (const [recovery, prefix] of [[chineseRecovery, '/'], [englishRecovery, '/en/']]) {
+  for (const path of [prefix, prefix + 'tutorial/first-workflow/']) {
+    const href = base + path;
+    if (!recovery.find('a[href="' + href + '"]').length) failures.push('Missing utility 404 recovery link: ' + href);
+    await checkLink(href, '/404.html');
+  }
+}
 for (const [route, $] of pages) {
   const lang = route.startsWith('/en/') ? 'en' : 'zh-CN';
   if ($('h1').length !== 1 || $('html').attr('lang') !== lang || !$('title').text().trim() ||
@@ -197,7 +214,8 @@ if (!await isFile(join(dist, 'pagefind/pagefind.js'))) failures.push('Pagefind a
 
 if (failures.length) throw new Error(failures.join('\n'));
 console.log('Checked ' + planned.size + ' authored routes, ' + redirects.size + ' legacy redirects, ' +
-  repositoryPairs.length + ' repository document pairs, internal links, images, diagram references, README targets and OpenAPI validity.');
+  '1 bilingual utility 404, ' + repositoryPairs.length +
+  ' repository document pairs, internal links, images, diagram references, README targets and OpenAPI validity.');
 
 if (externalMode) {
   let failed = 0;

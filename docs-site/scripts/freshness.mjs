@@ -51,7 +51,7 @@ if (refresh && !refreshAll && reviewedIds.some((id) => !ids.has(id))) {
 }
 
 const docs = join(site, 'src/content/docs');
-const files = (await readdir(docs, { recursive: true })).filter((name) => /\.mdx?$/.test(name));
+const files = (await readdir(docs, { recursive: true })).filter((name) => /\.mdx?$/.test(name) && name !== '404.md');
 const directory = new Map(files.map((name) => [slugFor(name), name]));
 if (directory.size !== files.length || directory.size !== ids.size ||
     [...directory.keys()].some((id) => !ids.has(id))) {
