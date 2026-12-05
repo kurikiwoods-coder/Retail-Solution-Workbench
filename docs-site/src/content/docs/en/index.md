@@ -6,7 +6,7 @@ hero:
   tagline: A local workbench for retail ERP presales. Trace discovery evidence through requirements, Fit-Gap, financial scenarios and reviewed proposals.
   image:
     file: ../../../assets/workbench-process.png
-    alt: Retail Solution Workbench showing a synthetic store-receiving process and revision details.
+    alt: Retail Solution Workbench showing a synthetic stock reconciliation process and revision details.
   actions:
     - text: Install the public preview
       link: ./start/installation/

@@ -13,9 +13,9 @@
 
 ## 应用截图
 
-[![工作台中已保存的门店收货 AS-IS 流程，显示步骤、修订和流程图](docs-site/src/assets/workbench-process.png)](docs-site/src/assets/workbench-process.png)
+[![工作台中已保存的库存对账 AS-IS 流程，显示步骤、修订和流程图](docs-site/src/assets/workbench-process.png)](docs-site/src/assets/workbench-process.png)
 
-截图为真实 Microsoft Edge 会话中保存的门店收货流程修订，使用合成数据。[浏览九张应用截图](docs/SCREENSHOT-INVENTORY.zh-CN.md) · [打开七秒流程演示 GIF](docs/screenshots/workbench-process-demo.gif)
+截图为真实 Microsoft Edge 会话中保存的库存对账流程修订，使用合成数据。[浏览九张应用截图](docs/SCREENSHOT-INVENTORY.zh-CN.md) · [打开七秒门店收货演示 GIF](docs/screenshots/workbench-process-demo.gif)
 
 ## 项目简介
 

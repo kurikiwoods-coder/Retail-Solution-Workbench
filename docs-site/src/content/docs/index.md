@@ -6,7 +6,7 @@ hero:
   tagline: 面向零售 ERP 售前的本地工作台。把调研证据贯穿到需求、适配差距、财务测算与提案评审。
   image:
     file: ../../assets/workbench-process.png
-    alt: 零售解决方案工作台展示合成门店收货流程和修订详情
+    alt: 零售解决方案工作台展示合成库存对账流程和修订详情
   actions:
     - text: 安装公开预览
       link: ./start/installation/

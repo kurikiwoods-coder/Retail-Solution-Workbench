@@ -13,9 +13,9 @@ An open-source workbench for retail ERP presales and solution design. Connect st
 
 ## Application screenshots
 
-[![Saved AS-IS store-receiving process in the Workbench with its steps, revision and diagram](docs-site/src/assets/workbench-process.png)](docs-site/src/assets/workbench-process.png)
+[![Saved AS-IS stock reconciliation process in the Workbench with its steps, revision and diagram](docs-site/src/assets/workbench-process.png)](docs-site/src/assets/workbench-process.png)
 
-A saved store-receiving revision from a real Microsoft Edge session with synthetic data. [Browse nine application screens](docs/SCREENSHOT-INVENTORY.md) · [Open the seven-second process demo GIF](docs/screenshots/workbench-process-demo.gif)
+A saved stock reconciliation revision from a real Microsoft Edge session with synthetic data. [Browse nine application screens](docs/SCREENSHOT-INVENTORY.md) · [Open the seven-second store-receiving demo GIF](docs/screenshots/workbench-process-demo.gif)
 
 ## Introduction
 
