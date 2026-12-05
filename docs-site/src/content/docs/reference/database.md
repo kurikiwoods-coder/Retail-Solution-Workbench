@@ -1,19 +1,16 @@
 ---
-title: Database schema
-description: Migrated SQLite data dictionary, declared relationships, and recovery mechanics.
+title: 数据库模式
+description: 迁移后的 SQLite 数据字典、声明关系及恢复机制。
 ---
 
-Workbench uses one private SQLite file named `workbench.sqlite3`. The migrated schema is version 15 with SQLite application ID `0x52535742`.
-The [generated schema catalog](/Retail-Solution-Workbench/reference-files/sqlite-schema.json) contains column types, declared nullability, defaults, ordered primary keys, foreign-key column pairs and actions, index metadata, and the source SQL of stored schema objects.
-The catalog is generated from an empty temporary database initialized through the real migration runner.
+工作台使用私有 SQLite 文件 `workbench.sqlite3`。迁移后模式版本为 15，SQLite 应用 ID 为 `0x52535742`。
+[生成的模式目录](/Retail-Solution-Workbench/reference-files/sqlite-schema.json)列出字段类型、允许空值、默认值、主键顺序、外键字段与操作、索引元数据和模式对象的源 SQL。目录由实际迁移器在空白临时库运行后生成。
 
-## Data dictionary
+## 数据字典
 
-The table lists workspace entities and views. The downloaded catalog includes every column plus SQLite's internal FTS shadow tables. A primary-key column's `pk` field is its one-based position within the key.
-Important CHECK predicates, deferred constraints, partial and expression indexes, views and triggers are recorded as SQL in `catalog`.
-Use the application and CLI for the stored data lifecycle.
+下表列出工作区实体和视图。下载目录还逐一列出每列及 SQLite 内部 FTS 影子表。主键列的 `pk` 从 1 起表示其在组合键中的位置。重要 CHECK 条件、延迟约束、部分索引和表达式索引、视图及触发器均以 SQL 记录在 `catalog` 中。用应用和 CLI 管理数据生命周期。
 
-| Object | Kind | Primary key columns in order | Declared foreign-key targets |
+| 对象 | 类型 | 按序列出的主键字段 | 声明的外键目标 |
 | --- | --- | --- | --- |
 | `assessment_evidence` | table | `project_id`, `assessment_id`, `revision`, `question_id`, `evidence_id` | `assessment_revisions`, `evidence_snippets` |
 | `assessment_revisions` | table | `project_id`, `assessment_id`, `revision` | `assessments`, `rubric_versions` |
@@ -56,34 +53,30 @@ Use the application and CLI for the stored data lifecycle.
 | `trace_exports` | table | `project_id`, `id` | `projects` |
 | `trace_requirement_state` | view | — | — |
 
-## Entity relationship diagram
+## 实体关系图
 
-[Open the full-size ERD](/Retail-Solution-Workbench/diagrams/database-erd.svg).
+[打开完整 ERD](/Retail-Solution-Workbench/diagrams/zh/database-erd.svg)。
 
 <span class="themed-diagram">
-  <a href="/Retail-Solution-Workbench/diagrams/database-erd.svg"><img src="/Retail-Solution-Workbench/diagrams/database-erd.svg" alt="SQLite entity relationship diagram showing tables, ordered key fields and foreign-key references" loading="lazy"></a>
-  <a href="/Retail-Solution-Workbench/diagrams/database-erd-dark.svg"><img src="/Retail-Solution-Workbench/diagrams/database-erd-dark.svg" alt="SQLite entity relationship diagram showing tables, ordered key fields and foreign-key references" loading="lazy"></a>
+  <a href="/Retail-Solution-Workbench/diagrams/zh/database-erd.svg"><img src="/Retail-Solution-Workbench/diagrams/zh/database-erd.svg" alt="SQLite 实体关系图，显示表、按序主键和外键引用" loading="lazy"></a>
+  <a href="/Retail-Solution-Workbench/diagrams/zh/database-erd-dark.svg"><img src="/Retail-Solution-Workbench/diagrams/zh/database-erd-dark.svg" alt="SQLite 实体关系图，显示表、按序主键和外键引用" loading="lazy"></a>
 </span>
 
-Edges are generated from SQLite-declared foreign keys. A composite edge is labelled with its ordered child columns.
-Crow's feet distinguish unconditional unique child references from references that can recur under the diagram's key rules. The catalog also records conditional uniqueness. If a child foreign-key column can be null the parent is optional. Dashed edges denote references outside the child's primary key.
-The schema catalog supplies foreign-key actions and DDL. Views and FTS shadow tables are omitted from the diagram.
+连线来自 SQLite 声明的外键。复合外键标签按子列顺序显示。乌鸦脚区分无条件唯一与可重复的子引用。模式目录也记录有条件的唯一性。子外键列允许为空时，父记录可选。虚线代表子表主键以外的引用。外键操作和 DDL 见模式目录。图中省略视图和 FTS 影子表。
 
-## Important constraints
+## 重要约束
 
-- Customers and projects hold editable records with revision numbers. Discovery sources, assessments, requirements and capabilities hold heads linked to a revision in migration 0008. These head relationships are deferred so both rows can be written in one transaction.
-- Fit-Gap review history has a unique sequence and unique successor per predecessor. Triggers reject updates and deletes to review rows. Trace edges carry explicit source and target requirement revisions and reject a self-reference.
-- Search indexes knowledge chunks in the FTS5 virtual table `knowledge_fts` using the `unicode61` tokenizer. Application SQL writes the FTS row with the chunk row ID and joins by that ID on retrieval. That association is implemented in code and does not appear as a declared foreign key.
-- Report and solution file tables store format, content and SHA-256 information. A solution proposal snapshot is valid JSON, pins the AS-IS and TO-BE revisions, and enforces different fields for draft and approved rows. Proposal and file triggers protect those stored records from in-place change.
+- 客户和项目含可编辑记录及修订号。自 0008 迁移起，调研来源、评估、需求和能力的头记录链接到具体修订。约束延迟校验，允许同一事务写入两行。
+- 适配差距评审有唯一序列，每个前序只允许唯一后继。触发器拒绝更新或删除评审记录。追溯边钉住所指向的两个需求修订，并拒绝自引用。
+- 搜索使用基于 `unicode61` 的 FTS5 虚拟表 `knowledge_fts`。应用按文段行 ID 写入 FTS 并以该 ID 检索连接。此关联由应用代码维护。
+- 报告与方案文件表存储格式、内容与 SHA-256。提案快照为有效 JSON，钉住所选输入修订。历史输出保留原字节及其摘要。
+- 锁定的实际版本和约束以生成目录为准。
+[需求修订迁移](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/migrations/0008_revision_heads.sql) · [提案迁移](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/migrations/0015_solution_proposals.sql)
 
-[Discovery migration](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/migrations/0004_discovery_and_maturity.sql) · [Revision heads](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/migrations/0008_revision_heads.sql) · [Review sequencing](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/migrations/0009_fit_gap_review_sequence.sql) · [Traceability](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/migrations/0010_traceability.sql) · [FTS](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/migrations/0012_knowledge.sql) · [Knowledge storage](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/core/knowledge.py) · [Solution proposals](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/migrations/0015_solution_proposals.sql)
+## 迁移历史
 
-## Migration history
-
-The migration runner requires consecutive numbered scripts, sets `user_version` after each script, and verifies the application identity and foreign keys.
-Migration 0008 rebuilds four head tables and temporarily toggles foreign-key enforcement for that migration while still running the foreign-key consistency check before completion.
-Later connections enable foreign keys normally. The generator checks schema version, integrity, foreign keys and relationship metadata in an empty migrated database.
-[Migration runner](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/core/database.py)
+迁移器要求编号连续，每项结束时设置 `user_version`，并核对应用标识与外键。迁移 0008 重建四张头表，期间短暂切换外键执行并在完成前检查外键一致性。后续连接正常启用外键。生成器在空白迁移库核验版本、完整性、外键和关系元数据。
+[迁移实现](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/core/database.py)
 
 - [`0001_projects.sql`](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/migrations/0001_projects.sql)
 - [`0002_project_revision.sql`](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/migrations/0002_project_revision.sql)
@@ -101,9 +94,7 @@ Later connections enable foreign keys normally. The generator checks schema vers
 - [`0014_processes.sql`](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/migrations/0014_processes.sql)
 - [`0015_solution_proposals.sql`](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/migrations/0015_solution_proposals.sql)
 
-## Backup and restore
+## 备份与恢复
 
-The CLI takes a SQLite online snapshot, checks it, and writes the backup with a SHA-256 sidecar. Restore requires a new data directory.
-It validates the sidecar and digest, checks the database, applies pending migrations, and checks it again before the restored file is published.
-The caller chooses when to switch the application to that restored directory.
-[Backup and restore implementation](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/core/backup.py)
+CLI 使用 SQLite 在线快照，检查快照后写入备份和 SHA-256 旁车。恢复需要新数据目录。命令验证旁车及摘要，检查库、应用待执行的迁移，再次核验后写出恢复文件。由调用方决定何时切换应用的数据目录。
+[备份与恢复实现](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/core/backup.py)

@@ -1,75 +1,66 @@
 ---
-title: API reference
-description: FastAPI routes, request and response schemas, and loopback HTTP behavior.
+title: API 参考
+description: FastAPI 路由、请求与响应模式、本机回环 HTTP 行为。
 ---
 
-The application registers 89 operations under `/api/v1`. The default address is `http://127.0.0.1:8765`.
-The [OpenAPI 3.1 JSON](/Retail-Solution-Workbench/reference-files/openapi.json) is generated offline from the actual FastAPI application.
-The installed application does not serve an OpenAPI, Swagger UI or ReDoc route.
+应用在 `/api/v1` 下注册 89 项操作。默认地址为 `http://127.0.0.1:8765`。
+[OpenAPI 3.1 JSON](/Retail-Solution-Workbench/reference-files/openapi.json)由实际 FastAPI 应用离线生成。已安装应用不提供 OpenAPI、Swagger UI 或 ReDoc 路由。
 
-## Call the local API
+## 调用本地 API
 
-Start the Workbench before calling the health endpoint.
+启动工作台后调用健康检查。
 
 ```powershell
 Invoke-RestMethod http://127.0.0.1:8765/api/v1/health
 ```
 
-The response is `{"status":"ok"}`. The supported setup binds to `127.0.0.1`, accepts an HTTP Host of `127.0.0.1` or `localhost` with an optional valid port, and checks a supplied Origin against the same loopback authority.
-Requests using POST, PUT, PATCH or DELETE under the API require `Content-Type: application/json`.
-Use the project ID in project-scoped routes. When a request schema requires `revision`, use the revision of the record being edited.
+响应为 `{"status":"ok"}`。支持的配置监听 `127.0.0.1`，HTTP Host 接受 `127.0.0.1` 或 `localhost`，可附有效端口。若请求提供 Origin，应用按同一回环来源校验。
+API 下的 POST、PUT、PATCH、DELETE 需要 `Content-Type: application/json`。项目范围路由需要项目 ID。若模式要求 `revision`，应使用正在编辑记录的修订号。
 
-The local application has no user accounts, API token or role-based access control. A reviewer name in a report or proposal approval records who the operator names in that workflow.
-See the [server entry point](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/apps/api/__main__.py) and [request middleware and exception handlers](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/apps/api/main.py).
+本地应用不提供用户账户、API 令牌或角色访问控制。报告或提案审批中的评审人是操作人员填写的工作流记录。
+[服务入口](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/apps/api/__main__.py) · [请求中间件与异常处理](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/apps/api/main.py)
 
-## Request and response schemas
+## 请求与响应模式
 
-The OpenAPI download contains type, parameter, status and schema information from the registered routes.
-Customer, project and stakeholder responses have concrete Pydantic models. Other responses use object or array schemas where the handlers return a plain `dict` or `list[dict]`.
-Refer to the linked endpoint handlers and their core functions for those fields and for state-dependent business rules.
-Some Pydantic custom validator logic, such as selecting exactly one proposal option, is enforced at runtime and cannot be expressed by the generated field schemas alone.
+OpenAPI 下载列出已注册路由的类型、参数、状态和模式信息。客户、项目、干系人响应有具体的 Pydantic 模型。其他处理函数返回普通 `dict` 或 `list[dict]` 时，模式只能描述为对象或数组。字段与依赖状态的业务规则请查端点和核心函数。自定义校验规则会在运行时执行，例如提案只能选择一个选项，生成的字段模式无法单独表达。
 
-The knowledge upload endpoints read a bounded JSON stream and validate it with `DocumentInput` or `DocumentRevisionInput`.
-For a new document, send `title`, `file_name`, and `file_base64` with an optional boolean `provider_eligible` that defaults to false.
-To revise a document, also send `revision`.
-Use trusted TXT, Markdown or DOCX input with a decoded file size at most 2 MiB.
-The generated OpenAPI overlays these upload schemas, the file media types and global response rules that FastAPI cannot infer directly.
-[Upload handlers](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/apps/api/knowledge.py) · [Knowledge validation](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/core/knowledge.py) · [Proposal validators](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/apps/api/solutions.py)
+知识上传端点读取有界 JSON 流，以 `DocumentInput` 或 `DocumentRevisionInput` 校验。新文档提供 `title`、`file_name`、`file_base64`，可选布尔值 `provider_eligible` 默认为 false。修订还需提供 `revision`。使用可信 TXT、Markdown 或 DOCX，解码文件上限 2 MiB。
+生成的 OpenAPI 补注 FastAPI 无法直接推导的上传模式、媒体类型和全局响应规则。
+[上传处理](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/apps/api/knowledge.py) · [知识校验](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/core/knowledge.py) · [提案校验](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/apps/api/solutions.py)
 
-| File response | Runtime media types |
+| 文件响应 | 运行时媒体类型 |
 | --- | --- |
-| Report exports | `text/csv`, `text/markdown`, `text/html` |
-| Trace exports | `text/plain` attachment with an `.sdoc` extension |
-| Process diagrams | `image/svg+xml` |
-| Proposal files | DOCX, `text/html`, or `image/svg+xml` |
+| 报告导出 | `text/csv`、`text/markdown`、`text/html` |
+| 追溯导出 | 扩展名为 `.sdoc` 的 `text/plain` 附件 |
+| 流程图 | `image/svg+xml` |
+| 提案文件 | DOCX、`text/html` 或 `image/svg+xml` |
 
-## Errors
+## 错误
 
-The middleware and exception handlers documented here return the following envelope.
+中间件与异常处理使用下列结构。
 
 ```json
 {"error":{"code":"invalid_request","message":"One or more request fields are invalid"}}
 ```
 
-| HTTP status | Code or source | Meaning |
+| HTTP 状态 | 代码或来源 | 含义 |
 | --- | --- | --- |
-| 400 | `invalid_host`, `incomplete_request` | The Host failed the local authority check, or the buffered request body was incomplete. |
-| 403 | `invalid_origin` | A supplied Origin failed the same-origin check. |
-| 404 | `not_found` | A requested record or API route does not exist. |
-| 405 | `method_not_allowed` | The route does not handle the HTTP method. |
-| 409 | Domain-specific `RecordConflict.code` | A revision or workflow-state constraint prevents the operation. |
-| 413 | `request_too_large`, `http_error` | The standard body limit or the knowledge upload limit was exceeded. |
-| 415 | `unsupported_media_type` | An API write omitted the required single JSON content-type header. |
-| 422 | `invalid_request`, `invalid_knowledge_input` | Payload, path, query or knowledge input validation failed. |
-| 500 | `database_error` | A handled SQLite error occurred. |
-| 503 | `database_busy` | SQLite reported busy or locked. The response includes `Retry-After: 2`. |
+| 400 | `invalid_host`、`incomplete_request` | Host 校验失败或缓冲请求体不完整。 |
+| 403 | `invalid_origin` | 提供的 Origin 未通过同源校验。 |
+| 404 | `not_found` | 记录或 API 路由不存在。 |
+| 405 | `method_not_allowed` | 路由不支持该 HTTP 方法。 |
+| 409 | 领域专用 `RecordConflict.code` | 修订或工作流状态约束阻止操作。 |
+| 413 | `request_too_large`、`http_error` | 超过普通请求体上限或知识上传上限。 |
+| 415 | `unsupported_media_type` | API 写操作缺少唯一的 JSON Content-Type 标头。 |
+| 422 | `invalid_request`、`invalid_knowledge_input` | 请求体、路径、查询或知识输入的校验失败。 |
+| 500 | `database_error` | 已处理的 SQLite 错误。 |
+| 503 | `database_busy` | SQLite 报告忙或锁定，响应含 `Retry-After: 2`。 |
 
-Look up per-operation domain conflicts in the route's linked implementation and the tests relevant to the operation.
-The OpenAPI file describes generated success schemas and common HTTP guards. Domain conflicts, database exceptions and unhandled internal errors remain runtime concerns.
+按操作发生的领域冲突请查对应路由实现及测试。OpenAPI 描述生成的成功模式与通用 HTTP 防护。领域冲突、数据库异常和未处理错误由运行时决定。
 
-## Endpoint index
+## 端点索引
 
-| Method | Path | Success status | Handler |
+| 方法 | 路径 | 成功状态 | 处理函数 |
 | --- | --- | --- | --- |
 | `GET` | `/api/v1/customers` | 200 | [`list_customers`](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/apps/api/projects.py) |
 | `POST` | `/api/v1/customers` | 201 | [`create_customer`](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/apps/api/projects.py) |

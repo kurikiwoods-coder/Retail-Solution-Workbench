@@ -230,12 +230,19 @@ def column_set(columns, flag):
     return {column["name"] for column in columns if column[flag]}
 
 
-def database_erd(schema):
+def database_erd(schema, locale="en"):
     # Diagram shows only declared foreign keys. The FTS association uses rowid in application SQL.
     tables = {name: table for name, table in schema["tables"].items() if table["type"] in {"table", "virtual"}}
-    lines = ["erDiagram", "    direction LR"]
+    aliases = {}
+    lines = []
+    if locale == "zh-CN":
+        aliases = json.loads((SITE_ROOT / "diagrams" / "erd-labels.zh-CN.json").read_text(encoding="utf-8"))
+        require(aliases.keys() == tables.keys(), "Chinese ERD labels must cover exactly the generated tables")
+        lines.extend(["---", "title: SQLite 实体关系图", "---"])
+    lines.extend(["erDiagram", "    direction LR"])
     for name, table in tables.items():
-        lines.append(f"    {name} {{")
+        alias = f'["{name} · {aliases[name]}"]' if name in aliases else ""
+        lines.append(f"    {name}{alias} {{")
         foreign_columns = {key["from"] for key in table["foreign_keys"]}
         for column in table["columns"]:
             if column["hidden"]:
@@ -274,7 +281,7 @@ def sorted_primary_key(table):
     return [column["name"] for column in sorted(table["columns"], key=lambda column: column["pk"]) if column["pk"]]
 
 
-def api_page(schema, routes, repository):
+def api_page(schema, routes, repository, suffix):
     rows = []
     for (path, method), endpoint in sorted(routes.items()):
         operation = schema["paths"][path][method]
@@ -282,14 +289,14 @@ def api_page(schema, routes, repository):
         module = endpoint.__module__.replace(".", "/") + ".py"
         source = repository_link(module)
         rows.append(f"| `{method.upper()}` | `{path}` | {status} | [`{endpoint.__name__}`]({source}) |")
-    template = (SITE_ROOT / "scripts" / "api-reference.md.in").read_text(encoding="utf-8")
+    template = (SITE_ROOT / "scripts" / f"api-reference{suffix}.md.in").read_text(encoding="utf-8")
     for endpoint in routes.values():
         module = repository / (endpoint.__module__.replace(".", "/") + ".py")
         require(module.is_file(), f"Cannot find application endpoint source {module.name}")
     return template.replace("@@OPERATION_COUNT@@", str(len(routes))).replace("@@ROUTE_ROWS@@", "\n".join(rows))
 
 
-def database_page(schema):
+def database_page(schema, suffix):
     rows = []
     for name, table in schema["tables"].items():
         if table["type"] == "shadow":
@@ -302,7 +309,7 @@ def database_page(schema):
         f"- [`{file}`]({repository_link('migrations/' + file)})"
         for file in schema["migrations"]
     )
-    template = (SITE_ROOT / "scripts" / "database-reference.md.in").read_text(encoding="utf-8")
+    template = (SITE_ROOT / "scripts" / f"database-reference{suffix}.md.in").read_text(encoding="utf-8")
     return (template.replace("@@SCHEMA_VERSION@@", str(schema["schema_version"]))
             .replace("@@APPLICATION_ID@@", schema["application_id"])
             .replace("@@TABLE_ROWS@@", "\n".join(rows))
@@ -325,9 +332,11 @@ def main():
         "public/reference-files/openapi.json": json_bytes(openapi),
         "public/reference-files/sqlite-schema.json": json_bytes(schema),
         "diagrams/database-erd.mmd": database_erd(schema).encode(),
-        "src/content/docs/reference/api.md": api_page(openapi, routes, repository).encode(),
-        "src/content/docs/reference/database.md": database_page(schema).encode(),
+        "diagrams/zh/database-erd.mmd": database_erd(schema, locale="zh-CN").encode(),
     }
+    for prefix, suffix in (("en/", ""), ("", ".zh-CN")):
+        outputs[f"src/content/docs/{prefix}reference/api.md"] = api_page(openapi, routes, repository, suffix).encode()
+        outputs[f"src/content/docs/{prefix}reference/database.md"] = database_page(schema, suffix).encode()
     stale = []
     for name, content in outputs.items():
         file = SITE_ROOT / name

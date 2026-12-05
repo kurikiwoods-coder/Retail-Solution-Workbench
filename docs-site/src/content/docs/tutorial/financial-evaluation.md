@@ -1,30 +1,30 @@
 ---
-title: Compare pilot costs and benefits
-description: Build a three-year value scenario, compare TCO, ROI and payback, and inspect a change to the cash-flow assumptions.
+title: 比较试点成本和收益
+description: 创建三年期的价值场景，对比总拥有成本、投资回报率和回收期，并检查现金流假设变化。
 ---
 
-Open the app using the [Windows setup guide](../../start/installation/) and start a synthetic project called **Receiving value lab**. Imagine a store evaluating time savings from a receiving pilot. This exercise uses nominal USD amounts and a three-year horizon.
+根据[在 Windows 上安装](../../start/installation/)启动应用，创建合成项目**收货价值练习**。在本练习中，一家门店要评估收货试点节省的工时。币种为 USD，按名义金额计算，测算周期为三年。
 
-## Create the baseline scenario
+## 创建基准场景
 
-1. Open the project, choose **Value scenarios** and **New scenario**. Enter **Receiving pilot value**, set **Currency** to `USD` and **Horizon (years)** to `3`. In **Assumptions**, record “Setup is paid at the start, support is paid annually, and time savings are valued at constant prices.” Record “Adoption may differ from the estimates” under **Risks**.
-2. For each variant, enter the **Initial cost**. Use **Add cost** to add an **Annual support** line and **Add benefit** to add a **Time savings** line. Enter one number in **Annual amounts** to repeat that number in each of the three years. For Base, also enter `365000` in **Annual COGS** and `5` in **Inventory days reduced**. Leave the optional inventory fields blank on Low and High.
-3. Choose **Create scenario**, then expand **Base · Annual cash flows**.
+1. 打开项目，进入**价值测算**，选择**新建场景**。场景名称填**收货试点价值**，币种为 `USD`，**测算周期（年）**为 `3`。在**假设**中写“在第 0 年支付实施成本，每年支付支持费用，节省工时按不变价格计值”。在**风险**中写“实际采用率可能有别于估计值”。
+2. 输入各方案的**初始成本**。用**添加成本**增加**年度支持**，用**添加收益**增加**节省工时**。在**年度金额**中输入单个数字，该金额会在三个年度重复。基准方案另填**年度销售成本** `365000` 和**库存周转天数减少量** `5`。低值和高值方案留空这两个可选字段。
+3. 选择**创建场景**，展开**基准 · 年度现金流**。
 
-| Variant | Initial cost | Annual support | Annual time savings |
+| 方案 | 初始成本 | 年度支持费用 | 年度工时收益 |
 | --- | ---: | ---: | ---: |
-| Low | 100000 | 10000 | 40000 |
-| Base | 100000 | 10000 | 60000 |
-| High | 100000 | 10000 | 80000 |
+| 低值 | 100000 | 10000 | 40000 |
+| 基准 | 100000 | 10000 | 60000 |
+| 高值 | 100000 | 10000 | 80000 |
 
-Base TCO is **130,000** (100,000 + 3 × 10,000). Total benefits are **180,000**. ROI is **38.4615%**, calculated as (180,000 − 130,000) ÷ 130,000. Annual net benefit is **50,000**, so the initial **100,000** is recovered in **two years**. At the end of years 1, 2 and 3, Base cumulative cash flow is **−50,000**, **0** and **50,000**. The separate inventory capital release is **5,000** (365,000 × 5 ÷ 365). Compare the Low variant, where payback is beyond the horizon, with High, where payback takes about 1.43 years.
+基准方案 TCO 为 **130,000**（100,000 + 3 × 10,000），总收益为 **180,000**，ROI 为 **38.4615%**，计算式为（180,000 − 130,000）÷ 130,000。年度净收益为 **50,000**，所以 **100,000** 初始投入在 **2 年**收回。第 1、2、3 年末的累计现金流为 **−50,000**、**0**、**50,000**。单列释放的库存资金为 **5,000**（365,000 × 5 ÷ 365）。对照低值方案的测算期内未回收和高值方案约 1.43 年的结果。
 
-## Replay the decision with uneven savings
+## 用不均匀的年度收益重新计算
 
-1. From the scenario, choose **Create revision**. Change only the Base benefit **Annual amounts** to `50000, 60000, 70000` and save.
-2. Open the Base cash-flow detail again. The total benefits and ROI stay the same. The surplus varies by year, and the cumulative series is **−60,000**, **−10,000**, then **50,000**, so payback is recorded at **year 3**.
-3. Use **Scenario history** to compare revision 1 with the current revision. Check the horizon and formula version when reading a historical result.
+1. 在场景中选择**创建新版本**。仅将基准方案收益的**年度金额**改为 `50000, 60000, 70000` 并保存。
+2. 再次展开基准现金流，总收益和 ROI 不变。每年净收益发生变化，累计现金流依次为 **−60,000**、**−10,000**、**50,000**，所以回收期记为**第 3 年**。
+3. 用**场景版本历史**比较版本 1 和当前版本。阅读历史结果时检查测算周期和计算公式版本。
 
-Treat the result as a comparison of your assumptions. The app uses undiscounted cash flows in one currency, and inventory capital release appears separately from ROI. With zero TCO, ROI is unavailable. See the [calculation rules](../../explanation/methods/#tco-roi-and-payback) for payback cases and [export a report](../../guides/workbench/#create-and-export-a-report) when the scenario is ready for review.
+结果用于比较输入假设。应用对同一币种的现金流按未折现金额计算，库存资金释放单列于 ROI 之外。TCO 为零时无法计算 ROI。回收期的分支见[计算方法](../../explanation/methods/)，情景待审阅时可按[报告导出教程](../report-export/)操作。
 
-Verification: [scenario and report browser flow](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/tests/browser/m05.mjs) · [financial calculation implementation](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/core/scenarios.py).
+验证见[价值场景与报告浏览器流程](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/tests/browser/m05.mjs) · [财务计算实现](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/core/scenarios.py)。

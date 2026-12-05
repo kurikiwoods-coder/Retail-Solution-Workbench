@@ -1,29 +1,29 @@
 ---
-title: Trace a requirement from evidence
-description: Create evidence-backed requirements, link their revisions and recheck a Fit-Gap decision after a change.
+title: 从证据追溯需求
+description: 创建有证据支持的需求，关联其版本，并在发生变化后复核适配差距评审。
 ---
 
-Use a fresh synthetic project named **Receiving traceability lab**. Follow [Install on Windows](../../start/installation/) to start the app, then open **Projects** and create the project. Use the steps below with the app in English.
+按[在 Windows 上安装](../../start/installation/)启动应用，在**项目**中创建新的合成项目**收货需求追溯练习**。以下步骤使用应用的简体中文界面。
 
-## Create the evidence and two requirements
+## 创建证据和两条需求
 
-1. In **Discovery**, choose **New source**. Call it **Receiving interview**, set **Source type** to **Interview**, **Origin** to **Synthetic tutorial**, and **Authorization** to **Local only**. Enter “The pilot store records item and quantity differences and reviews open discrepancies at shift end.” Save it.
-2. Choose **New evidence** and select the current **Receiving interview** revision. Set **Locator** to **Interview, line 1** and paste the sentence from the source into **Excerpt**. Save the evidence.
-3. In **Requirements**, choose **New requirement**. Enter **Record receiving discrepancies** in **Statement**. Set **Category** to **Inventory**, **Priority** to **High**, and **Acceptance criterion** to “Save the item, expected quantity and counted quantity.” Keep **In scope** checked and select the evidence you created.
-4. Create another in-scope **Inventory** requirement, **Review open discrepancies**, with a **Medium** priority. Use “A shift lead can list open discrepancies at shift end” as the acceptance criterion. Link the same evidence. In a fresh project the Workbench displays **REQ-0001** and **REQ-0002**, both at revision 1.
+1. 在**调研**中选择**新建来源**。标题填**收货访谈**，来源类型选**访谈**，出处填**合成教程**，授权状态选**限本地使用**。输入“试点门店记录商品和数量差异，并在班次结束时审阅未处理的差异”，然后保存。
+2. 选择**新建证据**，选中当前**收货访谈**版本。位置填**访谈第 1 行**，在**摘录**中粘贴原句并保存。
+3. 在**需求**中选择**新建需求**。在**描述**中写**登记收货差异**，类别选**库存**，优先级选**高**，验收标准填“保存商品、预期数量和实收数量”。保留**范围内**并关联刚才的证据。
+4. 创建另一条范围内的库存需求**审阅未处理的差异**，优先级选**中**，验收标准填“班组长在班次结束时可列出未处理的差异”。关联同一条证据。新项目应显示 **REQ-0001** 和 **REQ-0002**，两条均为版本 1。
 
-## Link revisions and record a review
+## 关联版本并记录评审
 
-1. In **Traceability**, choose **New trace link**. Select **Review open discrepancies** as the source, **Depends on** as the relationship and **Record receiving discrepancies** as the target. Save the link. Choose **Record receiving discrepancies** under **Changed requirement**; **Review open discrepancies** should appear in **Change impact**.
-2. In **Capabilities**, choose **New capability**. Use product **Synthetic receiving suite**, module **Inventory**, product version **1.0**, and statement **Save discrepancy item and counts**. Link the current **Receiving interview** source revision, set **Validity** to **Active** and **Verification** to **Verified**, and create the capability.
-3. In **Fit-Gap**, open **Candidates** for **Record receiving discrepancies** and add the capability as a candidate. Choose **Record review**, select the candidate, and record **Approved** and **Standard**. Use **Demo shift lead** and “Reviewed the synthetic interview against the capability.” Check the effective category is **Standard** for that requirement. With two in-scope requirements and one qualifying review, coverage is **1/2**.
+1. 在**需求追溯**中选择**新建追溯关系**。将**审阅未处理的差异**设为起点需求，关系类型选**依赖**，目标需求为**登记收货差异**，然后保存。在**发生变更的需求**中选择**登记收货差异**，**变更影响**中应出现**审阅未处理的差异**。
+2. 在**产品能力**中选择**新建能力**。产品填**合成收货套件**，模块填**库存**，产品版本填 **1.0**，描述填**保存差异商品和数量**。选择当前**收货访谈**来源版本，有效状态设为**有效**，核验状态设为**已核验**，然后创建。
+3. 在**适配差距**中打开**登记收货差异**的**候选项**，加入该能力。选择**记录评审**，选中候选项，评审决定设为**已批准**，分类设为**标准**。评审人填**示例班组长**，依据填“已对照合成访谈核验该能力”。确认该需求的生效分类为**标准**。两条范围内需求中有一条符合评审条件，覆盖为 **1/2**。
 
-## Revise and inspect the impact
+## 修订需求并检查影响
 
-1. Return to **Requirements**. Choose **Revise requirement** for **Record receiving discrepancies** and add “and the receiving timestamp” to the acceptance criterion. Keep the evidence selected and save. The stable requirement ID stays the same and the revision increases to 2. **Version history** preserves the earlier wording.
-2. Reopen **Fit-Gap** and check that the prior review is **Stale** and the effective category is **Unknown**. In **Traceability**, check that the original relationship is stale and still identifies the older revisions. Record new decisions and links against current revisions after reviewing the change.
-3. In **Traceability**, choose **Create SDoc snapshot**, then download the versioned SDoc file. The export is a snapshot of the scoped records and relationships. Compare the displayed SHA-256 with the downloaded file if you plan to share it.
+1. 返回**需求**，给**登记收货差异**选择**修订需求**，在验收标准中追加“以及收货时间”。保留已选证据并保存。稳定需求 ID 保持不变，版本升至 2。**版本历史**保留原先用语。
+2. 返回**适配差距**，确认原评审显示**已失效**，生效分类为**未知**。在**需求追溯**中确认原关系也显示**已失效**，仍指向旧版本。审阅变更后，可针对当前版本记录新评审与追溯关系。
+3. 在**需求追溯**中选择**创建 SDoc 快照**，再下载有版本的 SDoc 文件。该导出保存了范围内记录和关系的快照。分享前可将下载文件的 SHA-256 与界面所示的值比对。
 
-Requirement review in this exercise is the Fit-Gap decision on a specific revision and capability. You can trace which evidence and decisions the change affected. Continue with the [operations guide](../../guides/workbench/) for related tasks, or read [scoring and traceability](../../explanation/methods/) to understand how review status affects coverage.
+这次练习的需求评审采用针对具体需求版本与能力的适配差距决定。你可以追查受修改影响的证据与决定。相关操作见[工作台操作指南](../../guides/workbench/)，覆盖率如何受评审状态影响见[业务方法](../../explanation/methods/)。
 
-Verification: [Fit-Gap browser flow](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/tests/browser/m04.mjs) · [traceability browser flow](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/tests/browser/m06.mjs).
+验证见[适配差距浏览器流程](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/tests/browser/m04.mjs) · [需求追溯浏览器流程](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/tests/browser/m06.mjs)。
