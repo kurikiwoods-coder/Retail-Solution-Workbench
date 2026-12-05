@@ -1,0 +1,8 @@
+flowchart LR
+  Operator["Retail solution consultant<br/>Person"]
+  Workbench["Retail Solution Workbench<br/>Software system"]
+  Provider["Optional local Ollama<br/>External software system"]
+  Files["Exports and backup artifacts<br/>Private workstation files"]
+  Operator -->|Operates on the workstation| Workbench
+  Workbench -.->|Eligible citation context when configured| Provider
+  Workbench -->|Writes outputs and checked snapshots| Files

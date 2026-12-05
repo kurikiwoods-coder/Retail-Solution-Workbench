@@ -1,0 +1,16 @@
+sequenceDiagram
+  participant Operator as Operator
+  participant CLI as Workbench CLI
+  participant Source as Source SQLite database
+  participant Files as Backup and SHA-256 sidecar
+  participant Stage as Temporary SQLite copy
+  participant Target as New data directory
+  Operator->>CLI: backup
+  CLI->>Source: Inspect and snapshot with SQLite backup API
+  CLI->>Stage: Validate snapshot and calculate SHA-256
+  CLI->>Files: Publish snapshot and checksum
+  Operator->>CLI: restore
+  CLI->>Files: Read bounded checksum and copy snapshot
+  CLI->>Stage: Verify digest, inspect, migrate and verify again
+  CLI->>Target: Publish checked database
+  CLI-->>Operator: Return integrity and source digest

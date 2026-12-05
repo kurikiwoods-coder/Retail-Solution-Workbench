@@ -1,0 +1,82 @@
+:root {
+  --sl-font: 'Inter Variable', system-ui, sans-serif;
+  --sl-color-accent-low: #263d30;
+  --sl-color-accent: #70bd93;
+  --sl-color-accent-high: #b8e7c9;
+  --sl-color-bg: #101915;
+  --sl-color-bg-nav: #111c17;
+  --sl-color-bg-sidebar: #111c17;
+  --sl-content-width: 51rem;
+}
+
+:root[data-theme='light'] {
+  --sl-color-accent-low: #dcefe2;
+  --sl-color-accent: #246245;
+  --sl-color-accent-high: #174a32;
+  --sl-color-bg: #f9fcf8;
+  --sl-color-bg-nav: #f1f7f0;
+  --sl-color-bg-sidebar: #f1f7f0;
+}
+
+.hero {
+  padding-block: clamp(2.75rem, 7vw, 6.5rem) clamp(2rem, 5vw, 4rem);
+}
+
+.hero h1 {
+  max-width: 15ch;
+  letter-spacing: -0.055em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.hero img {
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 0.85rem;
+  box-shadow: 0 1.5rem 4rem #0003;
+}
+
+/* Keep only the visible Search label in the button's label comparison. */
+site-search button[data-open-modal] > kbd {
+  display: none !important;
+}
+
+.sl-markdown-content .feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 0.75rem;
+}
+
+.sl-markdown-content .feature-grid > section {
+  margin: 0;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 0.65rem;
+  background: var(--sl-color-bg-nav);
+}
+
+.sl-markdown-content .feature-grid h3 {
+  margin: 0;
+  font-size: var(--sl-text-lg);
+}
+
+.sl-markdown-content .feature-grid p {
+  margin: 0.35rem 0 0;
+}
+
+.sl-markdown-content img[src*='/diagrams/'] {
+  background: #f8fcf9;
+  border: 1px solid #b2c7b8;
+  border-radius: 0.55rem;
+  padding: clamp(0.25rem, 1.2vw, 0.9rem);
+}
+
+.sl-markdown-content table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.sl-markdown-content table:focus-visible {
+  outline: 2px solid var(--sl-color-accent);
+  outline-offset: 2px;
+}

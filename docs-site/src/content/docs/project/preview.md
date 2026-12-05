@@ -1,0 +1,43 @@
+---
+title: Preview, support and licensing
+description: Check the supported platform, preview boundaries, security reporting and software notices.
+---
+
+## What the preview covers
+
+Retail Solution Workbench is a source preview for retail ERP presales and solution design. The supported installation scope is Windows 11 x64 with the [documented pinned runtime](../../start/installation/), a single local user, and a loopback-bound application. Use trusted inputs. Production deployment and direct public internet access are outside the support scope.
+
+| Environment | Status |
+| --- | --- |
+| Windows 11 x64 with a short, writable checkout | Supported preview configuration. |
+| Windows Server hosted application CI | Engineering verification environment. |
+| Linux and WSL | Engineering regression environment outside the supported end-user installation scope. |
+| Other platforms and Windows restoration with OS long-path policy enabled | Not verified for end-user support. |
+
+## Preview scope and next decisions
+
+The preview contains the implemented discovery, maturity, Fit-Gap, value, knowledge, traceability, process, report and solution workflows. The repository [changelog](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/CHANGELOG.md) records the source snapshot and hardening changes under **Unreleased**. There is no committed future feature schedule or stable release date.
+
+Open verification includes active archive extraction, DOCX/XML references, SVG/HTML rendering, and spreadsheet formula handling. The pinned Windows builds use OpenSSL 3.5.9. The separate Node.js 24.x High advisory has undetermined applicability to the application preview as of December 5, 2026. See the current repository security notice for the vendor references and runtime status.
+
+## Frequently asked questions
+
+**Do I need an AI provider?** No. The Workbench supports manual discovery and local knowledge search with the provider unset. The optional workflow sends eligible citation context to a locally configured Ollama endpoint and retains human review.
+
+**Where are the records stored?** The application uses `workbench.sqlite3` in the selected data directory. The CLI exports a checked backup with a separate SHA-256 sidecar. Protect both files.
+
+**Can I share an approved export?** Share only records you are authorized to distribute. Preserve the artifact's version and digest when you need to verify the exact file.
+
+**Is this ready for production or internet hosting?** The current scope is the Windows 11 x64 single-user loopback preview. Keep the API private and use only trusted inputs.
+
+## Security reporting
+
+Send findings privately to the project owner through the existing contact channel during preview review. Once a public repository has enabled private vulnerability reporting, use its **Security → Advisories** workflow. Include the affected version or commit, runtime, feature and sanitized observations. Keep customer data, credentials and local paths out of reports.
+
+## License and attribution
+
+Project-owned source uses the MIT License, copyright 2026 kurikiwoods-coder. Dependencies retain their notices and attribution. The repository includes a package-specific owner-approved exception for the exact source revision mapping of `react-remove-scroll-bar@2.3.8`.
+
+Records: [MIT license](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/LICENSE) · [third-party notices](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/THIRD-PARTY-NOTICES.md) · [provenance exception](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/THIRD-PARTY-PROVENANCE-EXCEPTIONS.md) · [security and runtime notices](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/SECURITY.md).
+
+[Documentation website notices](/Retail-Solution-Workbench/licenses/README.txt).

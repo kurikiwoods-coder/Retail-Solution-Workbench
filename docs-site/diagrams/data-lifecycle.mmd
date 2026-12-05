@@ -1,0 +1,23 @@
+flowchart LR
+  Source["Discovery source revision"]
+  Evidence["Evidence locator"]
+  Requirement["Requirement revision"]
+  Acceptance["Maturity assessment"]
+  Review["Fit-Gap review"]
+  Value["Value scenario revision"]
+  Maps["AS-IS and TO-BE revisions"]
+  Report["Report draft"]
+  Proposal["Proposal draft"]
+  Approval["Reviewed output version<br/>With artifact digests"]
+  Source --> Evidence
+  Evidence --> Requirement
+  Evidence --> Acceptance
+  Requirement --> Review
+  Requirement --> Maps
+  Acceptance --> Report
+  Review --> Report
+  Value --> Report
+  Review --> Proposal
+  Maps --> Proposal
+  Report -->|Recheck then approve| Approval
+  Proposal -->|Recheck then approve| Approval

@@ -1,41 +1,38 @@
 # Retail Solution Workbench
 
-> **Early public source preview.** The supported setup is Windows 11 x64 for one user on a single workstation, with the application bound to the local loopback interface. Use trusted input files only. Do not deploy this preview in production or expose the API directly to the public internet. Some active security and runtime compatibility checks are still under review. See [installation and runtime versions](docs/INSTALLATION.md) and [security and runtime notices](SECURITY.md).
+A local workbench for retail ERP presales. Turn discovery evidence into traceable requirements, Fit-Gap decisions, financial scenarios and reviewed proposals.
 
-Retail Solution Workbench is a local-first workspace for retail solution consultants and pre-sales teams. It turns customer discovery into a traceable chain of requirements, fit-gap decisions, financial assumptions, process diagrams and proposals. It retains evidence and revision history so a reviewer can see what supported a decision and what changed after approval.
+> **Early Public Preview.** Supports a single user on Windows 11 x64, with the UI and API on the local loopback interface. Use trusted inputs and keep the API local. Production deployment is outside the support scope. Active security and Windows runtime checks remain under review. [Security and runtime notices](SECURITY.md)
 
-The application has a bilingual English and Simplified Chinese interface. It runs on a single workstation with one SQLite database. Maturity scoring, Fit-Gap coverage and TCO/ROI calculations are deterministic. Knowledge search uses SQLite FTS5, and human review controls promotion of suggested requirements and approval of exports.
+![Retail Solution Workbench showing a synthetic retail project and its process revision](docs-site/src/assets/workbench-process.png)
 
-- [Synthetic demonstration screenshots](docs/SCREENSHOT-INVENTORY.md)
-- [Windows setup and recovery](docs/INSTALLATION.md)
-- [Workflow guide](docs/USER-GUIDE.md)
-- [Architecture](docs/ARCHITECTURE.md)
-- [Development and contributions](CONTRIBUTING.md)
-- [Third-party notices](THIRD-PARTY-NOTICES.md)
+*Microsoft Edge running the packaged Workbench with synthetic store-receiving data.*
 
-## Quick start on Windows
+## What it does
 
-The supported installation target is Windows 11 x64 with PowerShell 7.5 or later and SHA3-256 support. Run these commands from a short, writable source path:
+- Trace discovery source revisions and evidence through a retail maturity assessment, requirements and Fit-Gap decisions.
+- Compare transparent TCO and ROI scenarios, model AS-IS and TO-BE processes, and assemble reviewed proposals.
+- Download versioned reports and approved artifacts where supported, and recover local data from an SQLite snapshot.
 
-~~~
+The React interface and FastAPI share one loopback origin. SQLite stores the local project, evidence and revision history. [Architecture overview](docs/ARCHITECTURE.md)
+
+## Quick start
+
+From a short, writable source directory on Windows 11 x64, run PowerShell 7.5 or later with SHA3-256 support.
+
+```powershell
 ./scripts/setup-windows.ps1
 ./scripts/start-windows.ps1
-~~~
+```
 
-Open `http://127.0.0.1:8765/`. First startup initializes the private database. The setup script verifies pinned downloads for CPython 3.14.10, SQLite 3.54.1, Node 24.23.0, pip 26.3 and pnpm 12.23.0, installs locked dependencies and builds the frontend. The browser and API use the same loopback origin.
+Open `http://127.0.0.1:8765/`. The first launch initializes the local database. [Windows installation and recovery](docs/INSTALLATION.md)
 
-For a separate demo database, pass `-DataDir .\workbench-data` to the startup script. The setup needs access to the official package sources unless the verified downloads and package artifacts are already available locally. See the [installation guide](docs/INSTALLATION.md) for configuration and CLI backup and restore.
+## Documentation
 
-## Workflow
+- [Documentation website](https://kurikiwoods-coder.github.io/Retail-Solution-Workbench/) is the planned GitHub Pages address, pending publication.
+- [Build the documentation locally](docs-site/README.md) or read the [workflow guide](docs/USER-GUIDE.md) and [synthetic screenshot inventory](docs/SCREENSHOT-INVENTORY.md) directly from the repository.
+- See [development and contributing](CONTRIBUTING.md), the [changelog](CHANGELOG.md) and the [documentation maintenance instructions](.agents/skills/oss-project-docs/SKILL.md).
 
-Customer → Project → Maturity Assessment → Requirements → Fit-Gap → TCO/ROI → Process Design → Solution Proposal → Approval → Export
+## Security and license
 
-The workspace supports scoped source revisions, evidence locators, change impact, AS-IS and TO-BE diagrams, draft and approved reports, and downloadable CSV, Markdown, HTML, SVG, DOCX and SDoc artifacts where supported by the corresponding module. It is designed for local pre-sales analysis and demonstration.
-
-## Testing and recovery
-
-Run the [backend and browser checks](CONTRIBUTING.md) against disposable data. The [installation guide](docs/INSTALLATION.md) documents the JSON body limit, optional local provider settings, and the CLI commands for creating and restoring an SQLite backup.
-
-## License
-
-Original Workbench code is available under the [MIT License](LICENSE), copyright 2026 kurikiwoods-coder. Third-party works retain their own [notices](THIRD-PARTY-NOTICES.md) and [attribution](OPEN-SOURCE-ATTRIBUTION.md). The [provenance exceptions](THIRD-PARTY-PROVENANCE-EXCEPTIONS.md) record the owner-approved scope for the locked scroll-bar dependency.
+[Security policy](SECURITY.md) · [MIT license](LICENSE) · [Third-party notices](THIRD-PARTY-NOTICES.md) · [Provenance exceptions](THIRD-PARTY-PROVENANCE-EXCEPTIONS.md)

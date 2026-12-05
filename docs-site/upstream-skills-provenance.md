@@ -1,0 +1,13 @@
+# Documentation workflow research
+
+The Workbench documentation skill, plan schema, workflow files, and maintenance instructions are original project work. The following projects were reviewed as design references. Their files, templates, scripts, skill text, and bundled assets were excluded from the Workbench repository.
+
+| Project and reviewed commit | Evidence paths | License and attribution at the reviewed commit | Idea considered |
+| --- | --- | --- | --- |
+| [Agentic Awesome Skills](https://github.com/sickn33/agentic-awesome-skills/tree/298b56af1b9af6a1bfb274ee0c7e92d8c95e1eb9) | `LICENSE`, `LICENSE-CONTENT`, `docs/sources/sources.md`, `skills/documentation/SKILL.md`, `skills/docs-architect/SKILL.md`, `skills/openapi-spec-generation/SKILL.md`, `skills/c4-context/SKILL.md`, `skills/c4-container/SKILL.md`, `skills/c4-component/SKILL.md`, `skills/readme/SKILL.md`, `skills/tutorial-engineer/SKILL.md` | MIT code and tooling (© 2026 Antigravity User). CC BY 4.0 original written content. Imported components can have other notices and rights holders. | Review the project evidence, audience and boundaries before choosing the documentation type. |
+| [agent-docs](https://github.com/garygentry/agent-docs/tree/75766440a68c87f0c4e999edf6c4283d9edcbbf0) | `skills/content-architect/references/docplan.schema.json`, `skills/doc-site/references/core.md`, `skills/doc-site/references/drift-guard.md`, `skills/diagram-generator/SKILL.md`, `skills/docs-helper/references/style-guide.md`, `skills/readme-author/references/update-policy.md`, `adapters/codex/skills/` | MIT (© 2026 Gary Gentry). | Plan pages and source evidence before rendering. Keep the site, verification, and agent workflow separate. |
+| [doc-superpowers](https://github.com/woodrowpearson/doc-superpowers/tree/7ccdfca0496a0e0cfccfb208e1afc52083edccae) | `skills/doc-superpowers/SKILL.md`, `references/doc-spec.md`, `references/release.md`, `references/tool-mappings.md`, `.codex/INSTALL.md`, `scripts/hooks/ci/doc-superpowers-steps/freshness-check.sh` | MIT (© 2026 Woodrow Pearson). | Scope reviews to changed evidence, compare source fingerprints, and refresh the baseline only after review. |
+
+**Modifications and upstream material** None. The upstream links credit the research. The Workbench has no downstream notice obligations from source reuse in this review. Dependencies installed by the site have their own licensing and attribution.
+
+The project-local skill follows the [Agent Skills format](https://agentskills.io/specification) and [Codex repository discovery convention](https://developers.openai.com/codex/skills).

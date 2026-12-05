@@ -1,0 +1,18 @@
+sequenceDiagram
+  participant User as Consultant
+  participant Web as Workbench UI
+  participant API as FastAPI and core
+  participant DB as SQLite
+  User->>Web: Record discovery evidence and requirements
+  Web->>API: Submit project-scoped records
+  API->>DB: Save source, evidence and requirement revisions
+  User->>Web: Assess maturity, review Fit-Gap and record value
+  Web->>API: Submit assessment, decision and scenario
+  API->>DB: Save revisions and result snapshots
+  User->>Web: Save process maps and create output drafts
+  Web->>API: Select source revisions and options
+  API->>DB: Save versioned draft and rendered files
+  User->>Web: Approve a current draft
+  Web->>API: Submit reviewer and rationale
+  API->>DB: Recheck current inputs and save approved version
+  API-->>Web: Return version and artifact metadata
