@@ -1,0 +1,18 @@
+---
+title: Retail presales work products
+---
+flowchart TB
+  D["Discovery revision and evidence"]
+  A["Maturity answers and coverage"]
+  R["Requirements and trace links"]
+  F["Fit-Gap decision and coverage"]
+  V["Cost and benefit scenarios"]
+  M["Process revisions"]
+  P["Proposal draft and review"]
+  E["Report draft and review"]
+  D --> A --> E
+  D --> R --> F
+  R --> M --> P
+  F --> P
+  F --> E
+  V --> E

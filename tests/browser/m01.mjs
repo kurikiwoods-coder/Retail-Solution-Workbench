@@ -240,9 +240,8 @@ try {
       await projectHeading.waitFor();
       record("Overview and Projects navigation");
 
-      const createButton = page.getByRole("button", { name: names.create, exact: true });
-      await createButton.focus();
-      await page.keyboard.press("Enter");
+      const createButton = page.getByRole("button", { name: names.create, exact: true, disabled: false });
+      await createButton.press("Enter");
       const dialog = page.getByRole("dialog", { name: names.dialog, exact: true });
       const input = dialog.getByRole("textbox", { name: names.input, exact: true });
       await dialog.waitFor();

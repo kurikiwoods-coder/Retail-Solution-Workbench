@@ -1,0 +1,24 @@
+---
+title: 工作台后端组件
+---
+flowchart TB
+  Browser["应用打包的浏览器界面"]
+  subgraph App["Python 应用"]
+    Boundary["HTTP Host、Origin 和请求体规则"]
+    Routers["FastAPI 项目与模块路由"]
+    Domain["项目、证据与修订服务"]
+    Search["知识文档导入与搜索"]
+    Render["报告、提案和流程图渲染"]
+    Database["SQLite 事务与迁移工具"]
+    Cli["CLI 检查、备份与恢复"]
+    Boundary --> Routers
+    Routers --> Domain
+    Routers --> Search
+    Domain --> Render
+    Domain --> Database
+    Search --> Database
+    Cli --> Database
+  end
+  SQLite[("SQLite 文件与 FTS5 索引")]
+  Browser --> Boundary
+  Database --> SQLite

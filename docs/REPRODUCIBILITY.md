@@ -1,3 +1,5 @@
+English | [简体中文](REPRODUCIBILITY.zh-CN.md)
+
 # Reproducibility verification
 
 The original public candidate verification used Windows 11 x64 and an independent source copy with no pre-existing application database. The runtime-only setup validated all five prescribed archive hashes. Python installed 14 locked wheel versions and verified package consistency. pnpm used a frozen lock with 88 cached packages. The browser test install used the separate Playwright Core 1.65.2 lock. TypeScript and the Vite production build passed. A fresh final-readiness installation revalidated the same approved application source and pinned runtime.

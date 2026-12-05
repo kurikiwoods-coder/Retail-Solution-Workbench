@@ -1,0 +1,13 @@
+---
+title: 可信输入与成果导出
+---
+flowchart TB
+  Source["可信本地文本、Markdown 或 DOCX"]
+  Import["从上传内容中提取支持的文本"]
+  Revision["存储文档来源修订与文本分块"]
+  Evidence["选择引用的文本作为项目证据"]
+  Output["根据所选记录创建报告或提案草稿"]
+  Review["复核当前输入并批准"]
+  Artifact["下载对应版本的成果并核对摘要"]
+  Source --> Import --> Revision --> Evidence
+  Evidence --> Output --> Review --> Artifact

@@ -1,6 +1,12 @@
+English | [简体中文](THIRD-PARTY-NOTICES.zh-CN.md)
+
 # Third-party notices
 
 The root MIT license covers project-owned Workbench code. Selected Shadcn Admin source retains its upstream copyright and permission notice. Dependencies and tools distributed by their publishers retain their applicable license terms. See [project license](LICENSE) and [open-source attribution](OPEN-SOURCE-ATTRIBUTION.md).
+
+## Community policy
+
+The English and Simplified Chinese [code of conduct](CODE_OF_CONDUCT.md) adapts Contributor Covenant 2.1 under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The adaptation condenses the source, adjusts reporting and enforcement to this repository, and adds a Simplified Chinese translation. See the [pinned policy](https://github.com/EthicalSource/contributor_covenant/blob/8a3be1350b07f38b53bbc7073f765a48c4c53ce1/content/version/2/1/code_of_conduct.md) and [upstream license](https://github.com/EthicalSource/contributor_covenant/blob/8a3be1350b07f38b53bbc7073f765a48c4c53ce1/LICENSE.md).
 
 ## Browser bundle
 

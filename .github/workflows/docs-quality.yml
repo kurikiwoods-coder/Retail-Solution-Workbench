@@ -1,0 +1,53 @@
+name: Documentation quality
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  generated-references:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install application-pinned Python environment
+        shell: pwsh
+        env:
+          PIP_CONFIG_FILE: NUL
+          PIP_DISABLE_PIP_VERSION_CHECK: '1'
+        run: |
+          ./scripts/setup-windows.ps1 -RuntimeOnly
+          & ./.runtime/python/python.exe -B -m pip install --no-cache-dir --only-binary=:all: --require-hashes --index-url https://pypi.org/simple --target ./.runtime/python/packages --requirement requirements-windows.lock
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Verify OpenAPI and migrated SQLite references
+        shell: pwsh
+        run: ./.runtime/python/python.exe -B docs-site/scripts/generate-references.py --check
+
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: docs-site
+    env:
+      ASTRO_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: docs-site/.node-version
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit
+      - run: npx --no-install playwright-core install --with-deps chromium
+      - run: npm run verify
+      - name: Check external links
+        run: npm run check:external
+        continue-on-error: true

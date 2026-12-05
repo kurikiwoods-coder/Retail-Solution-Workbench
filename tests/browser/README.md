@@ -1,5 +1,7 @@
 # M01 Windows browser acceptance
 
+[简体中文](README.zh-CN.md)
+
 Run the suite after installing the pinned backend environment and building the frontend. From the repository root in PowerShell:
 
 ```powershell

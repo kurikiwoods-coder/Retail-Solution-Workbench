@@ -1,0 +1,408 @@
+erDiagram
+    direction LR
+    assessment_evidence {
+        TEXT project_id PK,FK
+        TEXT assessment_id PK,FK
+        INTEGER revision PK,FK
+        TEXT question_id PK
+        TEXT evidence_id PK,FK
+    }
+    assessment_revisions {
+        TEXT project_id PK,FK
+        TEXT assessment_id PK,FK
+        INTEGER revision PK
+        TEXT name
+        INTEGER rubric_version FK
+        TEXT answers_json
+        TEXT priorities_json
+        TEXT result_json
+        TEXT created_at
+    }
+    assessments {
+        TEXT project_id PK,FK
+        TEXT id PK,FK
+        INTEGER revision FK
+        TEXT created_at
+        TEXT updated_at
+    }
+    capabilities {
+        TEXT project_id PK,FK
+        TEXT id PK,FK
+        INTEGER revision FK
+        TEXT created_at
+        TEXT updated_at
+    }
+    capability_revisions {
+        TEXT project_id PK,FK
+        TEXT capability_id PK,FK
+        INTEGER revision PK
+        TEXT product
+        TEXT module
+        TEXT product_version
+        TEXT statement
+        TEXT constraints
+        TEXT source_revision_id FK
+        TEXT validity
+        TEXT verification_state
+        TEXT created_at
+    }
+    customers {
+        TEXT id PK
+        TEXT name
+        TEXT status
+        INTEGER revision
+        TEXT created_at
+        TEXT updated_at
+    }
+    evidence_snippets {
+        TEXT project_id PK,FK
+        TEXT id PK
+        TEXT source_revision_id FK
+        TEXT locator
+        TEXT excerpt
+        TEXT sha256
+        TEXT status
+        TEXT created_at
+    }
+    fit_gap_candidates {
+        TEXT project_id PK,FK
+        TEXT id PK
+        TEXT requirement_id FK
+        INTEGER requirement_revision FK
+        TEXT capability_id FK
+        INTEGER capability_revision FK
+        TEXT origin
+        REAL similarity
+        TEXT created_at
+    }
+    fit_gap_invalidations {
+        TEXT project_id PK,FK
+        TEXT review_id PK,FK
+        TEXT reason
+        TEXT created_at
+    }
+    fit_gap_review_candidates {
+        TEXT project_id PK,FK
+        TEXT requirement_id FK
+        INTEGER requirement_revision FK
+        TEXT review_id PK,FK
+        TEXT candidate_id PK,FK
+    }
+    fit_gap_reviews {
+        TEXT project_id PK,FK
+        TEXT id PK
+        TEXT requirement_id FK
+        INTEGER requirement_revision FK
+        TEXT previous_review_id FK
+        TEXT status
+        TEXT category
+        TEXT reviewer
+        TEXT rationale
+        TEXT assumptions
+        TEXT constraints
+        INTEGER critical_blocker
+        TEXT created_at
+        INTEGER review_sequence
+    }
+    knowledge_attachments {
+        TEXT project_id PK,FK
+        TEXT source_revision_id PK,FK
+        TEXT file_name
+        TEXT format
+        TEXT sha256
+        BLOB content
+        INTEGER provider_eligible
+    }
+    knowledge_candidate_reviews {
+        TEXT project_id PK,FK
+        TEXT candidate_id PK,FK
+        TEXT decision
+        TEXT reviewer
+        TEXT rationale
+        TEXT statement
+        TEXT result_id
+        TEXT created_at
+    }
+    knowledge_candidates {
+        TEXT project_id PK,FK
+        TEXT id PK
+        TEXT run_id FK
+        TEXT chunk_id FK
+        TEXT source_revision_id FK
+        TEXT statement
+        TEXT capability_id FK
+        INTEGER capability_revision FK
+        TEXT created_at
+    }
+    knowledge_chunks {
+        INTEGER row_id PK
+        TEXT project_id FK
+        TEXT source_revision_id FK
+        TEXT id
+        INTEGER ordinal
+        TEXT locator
+        TEXT text
+        TEXT sha256
+    }
+    knowledge_fts {
+        ANY scope
+        ANY text
+    }
+    knowledge_runs {
+        TEXT project_id PK,FK
+        TEXT id PK
+        TEXT task
+        TEXT query
+        TEXT status
+        TEXT reason
+        TEXT requirement_id FK
+        INTEGER requirement_revision FK
+        TEXT created_at
+    }
+    process_revision_evidence {
+        TEXT project_id PK,FK
+        TEXT kind PK,FK
+        INTEGER process_revision PK,FK
+        TEXT evidence_id PK,FK
+    }
+    process_revision_requirements {
+        TEXT project_id PK,FK
+        TEXT kind PK,FK
+        INTEGER process_revision PK,FK
+        TEXT requirement_id PK,FK
+        INTEGER requirement_revision FK
+    }
+    process_revisions {
+        TEXT project_id PK,FK
+        TEXT kind PK
+        INTEGER revision PK
+        TEXT snapshot_json
+        TEXT sha256
+        BLOB diagram
+        TEXT diagram_sha256
+        TEXT created_at
+    }
+    projects {
+        TEXT id PK
+        TEXT name
+        TEXT created_at
+        INTEGER revision
+        TEXT updated_at
+        TEXT customer_id FK
+        TEXT scope
+        TEXT exclusions
+        INTEGER store_count
+        TEXT systems
+        TEXT assumptions
+        TEXT status
+    }
+    report_exports {
+        TEXT project_id PK,FK
+        TEXT id PK
+        TEXT series_id
+        INTEGER version
+        TEXT status
+        TEXT created_at
+        TEXT assessment_id FK
+        INTEGER assessment_revision FK
+        TEXT scenario_id FK
+        INTEGER scenario_revision FK
+        TEXT reviewer
+        TEXT reason
+        TEXT snapshot_json
+    }
+    report_files {
+        TEXT project_id PK,FK
+        TEXT export_id PK,FK
+        TEXT format PK
+        BLOB content
+        TEXT sha256
+    }
+    requirement_evidence {
+        TEXT project_id PK,FK
+        TEXT requirement_id PK,FK
+        INTEGER requirement_revision PK,FK
+        TEXT evidence_id PK,FK
+    }
+    requirement_revisions {
+        TEXT project_id PK,FK
+        TEXT requirement_id PK,FK
+        INTEGER revision PK
+        TEXT statement
+        TEXT category
+        TEXT stakeholder_id FK
+        TEXT priority
+        TEXT acceptance_criterion
+        INTEGER in_scope
+        TEXT created_at
+    }
+    requirements {
+        TEXT project_id PK,FK
+        TEXT id PK,FK
+        INTEGER sequence
+        INTEGER revision FK
+        TEXT created_at
+        TEXT updated_at
+    }
+    rubric_versions {
+        TEXT project_id PK,FK
+        INTEGER version PK
+        TEXT dimensions_json
+        TEXT questions_json
+        TEXT created_at
+    }
+    scenario_revisions {
+        TEXT project_id PK,FK
+        TEXT scenario_id PK,FK
+        INTEGER revision PK
+        TEXT name
+        TEXT currency
+        INTEGER horizon_years
+        TEXT assumptions
+        TEXT risks
+        TEXT variants_json
+        TEXT results_json
+        TEXT formula_version
+        TEXT created_at
+    }
+    scenarios {
+        TEXT project_id PK,FK
+        TEXT id PK
+        INTEGER revision
+        TEXT created_at
+        TEXT updated_at
+    }
+    solution_proposal_files {
+        TEXT project_id PK,FK
+        TEXT proposal_id PK,FK
+        TEXT format PK
+        TEXT sha256
+        BLOB content
+    }
+    solution_proposals {
+        TEXT project_id PK,FK
+        TEXT id PK
+        INTEGER version
+        TEXT status
+        TEXT parent_id FK
+        TEXT title
+        TEXT as_is_kind FK
+        INTEGER as_is_revision FK
+        TEXT to_be_kind FK
+        INTEGER to_be_revision FK
+        TEXT snapshot
+        TEXT reviewer
+        TEXT rationale
+        TEXT created_at
+    }
+    source_revisions {
+        TEXT project_id PK,FK
+        TEXT id PK
+        TEXT source_id FK
+        INTEGER revision
+        TEXT title
+        TEXT type
+        TEXT origin
+        TEXT authorization
+        TEXT content
+        TEXT stakeholder_id FK
+        TEXT sha256
+        TEXT created_at
+    }
+    sources {
+        TEXT project_id PK,FK
+        TEXT id PK,FK
+        INTEGER revision FK
+        TEXT status
+        TEXT created_at
+        TEXT updated_at
+    }
+    stakeholders {
+        TEXT project_id PK,FK
+        TEXT id PK
+        TEXT name
+        TEXT role
+        TEXT notes
+        TEXT status
+        INTEGER revision
+        TEXT created_at
+        TEXT updated_at
+    }
+    trace_edges {
+        TEXT project_id PK,FK
+        TEXT id PK
+        TEXT source_requirement_id FK
+        INTEGER source_revision FK
+        TEXT target_requirement_id FK
+        INTEGER target_revision FK
+        TEXT relation
+        TEXT created_at
+    }
+    trace_exports {
+        TEXT project_id PK,FK
+        TEXT id PK
+        INTEGER version
+        TEXT format_version
+        TEXT created_at
+        TEXT sha256
+        BLOB content
+    }
+    evidence_snippets ||--o{ assessment_evidence : "project_id, evidence_id"
+    assessment_revisions ||--o{ assessment_evidence : "project_id, assessment_id, revision"
+    rubric_versions ||..o{ assessment_revisions : "project_id, rubric_version"
+    assessments ||--o{ assessment_revisions : "project_id, assessment_id"
+    assessment_revisions ||..o| assessments : "project_id, id, revision"
+    projects ||--o{ assessments : "project_id"
+    capability_revisions ||..o| capabilities : "project_id, id, revision"
+    projects ||--o{ capabilities : "project_id"
+    source_revisions ||..o{ capability_revisions : "project_id, source_revision_id"
+    capabilities ||--o{ capability_revisions : "project_id, capability_id"
+    source_revisions ||..o{ evidence_snippets : "project_id, source_revision_id"
+    capability_revisions ||..o{ fit_gap_candidates : "project_id, capability_id, capability_revision"
+    requirement_revisions ||..o{ fit_gap_candidates : "project_id, requirement_id, requirement_revision"
+    fit_gap_reviews ||--o| fit_gap_invalidations : "project_id, review_id"
+    fit_gap_candidates ||..o{ fit_gap_review_candidates : "project_id, requirement_id, requirement_revision, candidate_id"
+    fit_gap_reviews ||..o{ fit_gap_review_candidates : "project_id, requirement_id, requirement_revision, review_id"
+    fit_gap_reviews |o..o{ fit_gap_reviews : "project_id, requirement_id, previous_review_id"
+    requirement_revisions ||..o{ fit_gap_reviews : "project_id, requirement_id, requirement_revision"
+    source_revisions ||--o| knowledge_attachments : "project_id, source_revision_id"
+    knowledge_candidates ||--o| knowledge_candidate_reviews : "project_id, candidate_id"
+    capability_revisions |o..o{ knowledge_candidates : "project_id, capability_id, capability_revision"
+    knowledge_chunks ||..o{ knowledge_candidates : "project_id, chunk_id, source_revision_id"
+    knowledge_runs ||..o{ knowledge_candidates : "project_id, run_id"
+    knowledge_attachments ||..o{ knowledge_chunks : "project_id, source_revision_id"
+    requirement_revisions |o..o{ knowledge_runs : "project_id, requirement_id, requirement_revision"
+    projects ||--o{ knowledge_runs : "project_id"
+    evidence_snippets ||--o{ process_revision_evidence : "project_id, evidence_id"
+    process_revisions ||--o{ process_revision_evidence : "project_id, kind, process_revision"
+    requirement_revisions ||..o{ process_revision_requirements : "project_id, requirement_id, requirement_revision"
+    process_revisions ||--o{ process_revision_requirements : "project_id, kind, process_revision"
+    projects ||--o{ process_revisions : "project_id"
+    customers |o..o{ projects : "customer_id"
+    scenario_revisions ||..o{ report_exports : "project_id, scenario_id, scenario_revision"
+    assessment_revisions ||..o{ report_exports : "project_id, assessment_id, assessment_revision"
+    projects ||--o{ report_exports : "project_id"
+    report_exports ||--o{ report_files : "project_id, export_id"
+    evidence_snippets ||--o{ requirement_evidence : "project_id, evidence_id"
+    requirement_revisions ||--o{ requirement_evidence : "project_id, requirement_id, requirement_revision"
+    stakeholders |o..o{ requirement_revisions : "project_id, stakeholder_id"
+    requirements ||--o{ requirement_revisions : "project_id, requirement_id"
+    requirement_revisions ||..o| requirements : "project_id, id, revision"
+    projects ||--o{ requirements : "project_id"
+    projects ||--o{ rubric_versions : "project_id"
+    scenarios ||--o{ scenario_revisions : "project_id, scenario_id"
+    projects ||--o{ scenarios : "project_id"
+    solution_proposals ||--o{ solution_proposal_files : "project_id, proposal_id"
+    process_revisions ||..o{ solution_proposals : "project_id, to_be_kind, to_be_revision"
+    process_revisions ||..o{ solution_proposals : "project_id, as_is_kind, as_is_revision"
+    solution_proposals |o..o| solution_proposals : "project_id, parent_id"
+    projects ||--o{ solution_proposals : "project_id"
+    stakeholders |o..o{ source_revisions : "project_id, stakeholder_id"
+    sources ||..o{ source_revisions : "project_id, source_id"
+    source_revisions ||..o| sources : "project_id, id, revision"
+    projects ||--o{ sources : "project_id"
+    projects ||--o{ stakeholders : "project_id"
+    requirement_revisions ||..o{ trace_edges : "project_id, target_requirement_id, target_revision"
+    requirement_revisions ||..o{ trace_edges : "project_id, source_requirement_id, source_revision"
+    projects ||--o{ trace_edges : "project_id"
+    projects ||--o{ trace_exports : "project_id"

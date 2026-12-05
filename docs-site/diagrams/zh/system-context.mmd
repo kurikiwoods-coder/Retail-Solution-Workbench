@@ -1,0 +1,11 @@
+---
+title: 工作台系统上下文
+---
+flowchart TB
+  Operator["零售解决方案顾问<br/>操作人员"]
+  Workbench["Retail Solution Workbench<br/>软件系统"]
+  Provider["可选的本地 Ollama<br/>外部软件系统"]
+  Files["导出文件与备份<br/>工作站私有文件"]
+  Operator -->|在本地工作站操作| Workbench
+  Workbench -.->|配置后发送符合条件的引用上下文| Provider
+  Workbench -->|写出成果文件和经校验的快照| Files

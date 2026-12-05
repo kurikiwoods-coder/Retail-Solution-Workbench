@@ -1,0 +1,21 @@
+flowchart TB
+  Browser["Packaged browser UI"]
+  subgraph App["Python application"]
+    Boundary["HTTP Host, Origin and body rules"]
+    Routers["FastAPI project and module routers"]
+    Domain["Project, evidence and revision services"]
+    Search["Knowledge ingestion and search"]
+    Render["Report, proposal and diagram rendering"]
+    Database["SQLite transaction and migration helpers"]
+    Cli["CLI check, backup and restore"]
+    Boundary --> Routers
+    Routers --> Domain
+    Routers --> Search
+    Domain --> Render
+    Domain --> Database
+    Search --> Database
+    Cli --> Database
+  end
+  SQLite[("SQLite file and FTS5 indexes")]
+  Browser --> Boundary
+  Database --> SQLite

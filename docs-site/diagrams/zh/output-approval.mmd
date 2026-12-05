@@ -1,0 +1,13 @@
+---
+title: 报告与提案的生成和审批
+---
+stateDiagram-v2
+  direction TB
+  state "引用固定输入的草稿" as Draft
+  state "当前输入已变化" as Stale
+  state "已批准的子版本" as Approved
+  [*] --> Draft: 生成草稿
+  Draft --> Stale: 修改已引用的输入
+  Stale --> Draft: 重新生成草稿
+  Draft --> Approved: 复核当前输入并批准
+  Approved --> [*]: 下载已批准的成果

@@ -1,0 +1,27 @@
+name: Feature request
+description: Propose a bounded improvement to the workbench or documentation.
+title: 'proposal: '
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use synthetic examples. Keep customer details and confidential business materials out of the issue.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Workflow and problem
+      description: Describe who is doing what, and where the current workflow falls short.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Desired outcome
+      description: Describe the result and how someone could verify it.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Alternatives or supporting context
+      description: Include workarounds, related issues, or a small synthetic example if useful.

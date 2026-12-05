@@ -1,0 +1,65 @@
+---
+title: API 参考
+description: FastAPI 路由、请求与响应模式、本机回环 HTTP 行为。
+---
+
+应用在 `/api/v1` 下注册 @@OPERATION_COUNT@@ 项操作。默认地址为 `http://127.0.0.1:8765`。
+[OpenAPI 3.1 JSON](/Retail-Solution-Workbench/reference-files/openapi.json)由实际 FastAPI 应用离线生成。已安装应用不提供 OpenAPI、Swagger UI 或 ReDoc 路由。
+
+## 调用本地 API
+
+启动工作台后调用健康检查。
+
+```powershell
+Invoke-RestMethod http://127.0.0.1:8765/api/v1/health
+```
+
+响应为 `{"status":"ok"}`。支持的配置监听 `127.0.0.1`，HTTP Host 接受 `127.0.0.1` 或 `localhost`，可附有效端口。若请求提供 Origin，应用按同一回环来源校验。
+API 下的 POST、PUT、PATCH、DELETE 需要 `Content-Type: application/json`。项目范围路由需要项目 ID。若模式要求 `revision`，应使用正在编辑记录的修订号。
+
+本地应用不提供用户账户、API 令牌或角色访问控制。报告或提案审批中的评审人是操作人员填写的工作流记录。
+[服务入口](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/apps/api/__main__.py) · [请求中间件与异常处理](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/apps/api/main.py)
+
+## 请求与响应模式
+
+OpenAPI 下载列出已注册路由的类型、参数、状态和模式信息。客户、项目、干系人响应有具体的 Pydantic 模型。其他处理函数返回普通 `dict` 或 `list[dict]` 时，模式只能描述为对象或数组。字段与依赖状态的业务规则请查端点和核心函数。自定义校验规则会在运行时执行，例如提案只能选择一个选项，生成的字段模式无法单独表达。
+
+知识上传端点读取有界 JSON 流，以 `DocumentInput` 或 `DocumentRevisionInput` 校验。新文档提供 `title`、`file_name`、`file_base64`，可选布尔值 `provider_eligible` 默认为 false。修订还需提供 `revision`。使用可信 TXT、Markdown 或 DOCX，解码文件上限 2 MiB。
+生成的 OpenAPI 补注 FastAPI 无法直接推导的上传模式、媒体类型和全局响应规则。
+[上传处理](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/apps/api/knowledge.py) · [知识校验](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/core/knowledge.py) · [提案校验](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/apps/api/solutions.py)
+
+| 文件响应 | 运行时媒体类型 |
+| --- | --- |
+| 报告导出 | `text/csv`、`text/markdown`、`text/html` |
+| 追溯导出 | 扩展名为 `.sdoc` 的 `text/plain` 附件 |
+| 流程图 | `image/svg+xml` |
+| 提案文件 | DOCX、`text/html` 或 `image/svg+xml` |
+
+## 错误
+
+中间件与异常处理使用下列结构。
+
+```json
+{"error":{"code":"invalid_request","message":"One or more request fields are invalid"}}
+```
+
+| HTTP 状态 | 代码或来源 | 含义 |
+| --- | --- | --- |
+| 400 | `invalid_host`、`incomplete_request` | Host 校验失败或缓冲请求体不完整。 |
+| 403 | `invalid_origin` | 提供的 Origin 未通过同源校验。 |
+| 404 | `not_found` | 记录或 API 路由不存在。 |
+| 405 | `method_not_allowed` | 路由不支持该 HTTP 方法。 |
+| 409 | 领域专用 `RecordConflict.code` | 修订或工作流状态约束阻止操作。 |
+| 413 | `request_too_large`、`http_error` | 超过普通请求体上限或知识上传上限。 |
+| 415 | `unsupported_media_type` | API 写操作缺少唯一的 JSON Content-Type 标头。 |
+| 422 | `invalid_request`、`invalid_knowledge_input` | 请求体、路径、查询或知识输入的校验失败。 |
+| 500 | `database_error` | 已处理的 SQLite 错误。 |
+| 503 | `database_busy` | SQLite 报告忙或锁定，响应含 `Retry-After: 2`。 |
+
+按操作发生的领域冲突请查对应路由实现及测试。OpenAPI 描述生成的成功模式与通用 HTTP 防护。领域冲突、数据库异常和未处理错误由运行时决定。
+
+## 端点索引
+
+| 方法 | 路径 | 成功状态 | 处理函数 |
+| --- | --- | --- | --- |
+@@ROUTE_ROWS@@

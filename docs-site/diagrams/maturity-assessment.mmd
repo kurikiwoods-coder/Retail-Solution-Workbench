@@ -1,0 +1,17 @@
+---
+title: Evidence-backed maturity assessment
+---
+flowchart TB
+  Rubric["Current rubric version and dimension weights"]
+  Evidence["Evidence linked to individual answers"]
+  Responses["Applicable questions, numeric answers and unknowns"]
+  Scores["Compute weighted scores from numeric answers"]
+  Coverage["Compute answered over applicable coverage"]
+  Revision["Save rubric, answers and result in assessment revision"]
+  Rubric --> Responses
+  Evidence --> Responses
+  Responses --> Scores
+  Responses --> Coverage
+  Rubric --> Scores
+  Scores --> Revision
+  Coverage --> Revision

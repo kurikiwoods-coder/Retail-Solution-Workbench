@@ -1,0 +1,15 @@
+---
+title: Project-scoped API write
+---
+sequenceDiagram
+  participant UI as Workbench UI
+  participant API as FastAPI
+  participant Core as Domain service
+  participant DB as SQLite
+  UI->>API: Submit JSON to a project route
+  API->>API: Check local origin, body and request schema
+  API->>Core: Pass validated request and project ID
+  Core->>DB: Resolve scoped records and save revision
+  DB-->>Core: Commit transaction
+  Core-->>API: Return the saved record
+  API-->>UI: Send the JSON response

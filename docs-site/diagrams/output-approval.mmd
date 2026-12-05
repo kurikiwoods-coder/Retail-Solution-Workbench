@@ -1,0 +1,13 @@
+---
+title: Report and proposal approval
+---
+stateDiagram-v2
+  direction TB
+  state "Draft with pinned inputs" as Draft
+  state "Current inputs changed" as Stale
+  state "Approved child version" as Approved
+  [*] --> Draft: Generate draft
+  Draft --> Stale: Revise a pinned input
+  Stale --> Draft: Generate a new draft
+  Draft --> Approved: Recheck inputs and approve
+  Approved --> [*]: Download approved artifacts

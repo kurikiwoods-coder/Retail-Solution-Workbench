@@ -1,0 +1,42 @@
+name: Bug report
+description: Report a reproducible application or documentation problem.
+title: 'bug: '
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use synthetic data. Remove customer data, private paths and credentials from logs or screenshots.
+        For a suspected vulnerability, follow the [security policy](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/SECURITY.md) before posting.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where did you see the problem?
+      options:
+        - Windows setup or startup
+        - Workbench workflow
+        - Backup or restore
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Version and environment
+      description: Include the commit or version, Windows version when applicable, or the documentation page URL.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the command or workflow and the minimum synthetic input.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual behavior
+      description: Include both outcomes and any relevant sanitized error text.
+    validations:
+      required: true

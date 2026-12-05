@@ -1,0 +1,1602 @@
+{
+  "schemaVersion": 1,
+  "pages": [
+    {
+      "id": "index",
+      "title": "零售解决方案工作台",
+      "audience": [
+        "user"
+      ],
+      "journey": "Discover the public preview",
+      "purpose": "Explain the verified capabilities, deployment scope, and entry points",
+      "category": "landing",
+      "sources": [
+        "README.md",
+        "SECURITY.md",
+        "docs/USER-GUIDE.md",
+        "docs/ARCHITECTURE.md",
+        "LICENSE",
+        "SUPPORT.md",
+        "ROADMAP.md",
+        "docs/security/public-preview-limitations.md",
+        "README.zh-CN.md",
+        "docs/USER-GUIDE.zh-CN.md",
+        "docs/ARCHITECTURE.zh-CN.md",
+        "docs/security/public-preview-limitations.zh-CN.md"
+      ],
+      "tests": [
+        "tests/browser/m05.mjs",
+        "tests/browser/m08.mjs"
+      ],
+      "diagrams": [],
+      "artifacts": [
+        "docs-site/src/assets/workbench-process.png",
+        "docs-site/public/product/value-scenario.png",
+        "docs-site/public/product/approved-report.png",
+        "docs/screenshots/workbench-process-demo.gif"
+      ],
+      "dependsOn": [
+        "start/installation",
+        "tutorial/first-workflow",
+        "architecture/system",
+        "project/preview",
+        "tutorial/requirements",
+        "tutorial/financial-evaluation",
+        "tutorial/backup-recovery",
+        "developer/contributing",
+        "tutorial/maturity-assessment",
+        "tutorial/fit-gap",
+        "tutorial/solution-proposal",
+        "tutorial/report-export"
+      ],
+      "verification": "VERIFIED",
+      "publication": "PUBLIC_PREVIEW"
+    },
+    {
+      "id": "start/installation",
+      "title": "在 Windows 安装",
+      "audience": [
+        "user"
+      ],
+      "journey": "Install and launch",
+      "purpose": "Run the pinned Windows setup and first project",
+      "category": "how-to",
+      "sources": [
+        "docs/INSTALLATION.md",
+        "SECURITY.md",
+        "scripts/setup-windows.ps1",
+        "scripts/start-windows.ps1",
+        "scripts/windows-runtime.lock.json",
+        "apps/api/__main__.py",
+        "apps/api/config.py",
+        "apps/api/main.py",
+        "docs/INSTALLATION.zh-CN.md"
+      ],
+      "tests": [
+        "tests/test_m01_backend.py",
+        "tests/test_p0_qa_foundation.py",
+        "tests/browser/m01.mjs"
+      ],
+      "diagrams": [],
+      "artifacts": [],
+      "dependsOn": [
+        "tutorial/first-workflow"
+      ],
+      "verification": "VERIFIED",
+      "publication": "PUBLIC_PREVIEW"
+    },
+    {
+      "id": "tutorial/first-workflow",
+      "title": "完成首个零售售前项目",
+      "audience": [
+        "user"
+      ],
+      "journey": "Learn the end-to-end workflow",
+      "purpose": "Create a synthetic receiving project and walk through report and proposal approval",
+      "category": "tutorial",
+      "sources": [
+        "docs/USER-GUIDE.md",
+        "apps/web/src/app.tsx",
+        "apps/web/src/project-detail.tsx",
+        "apps/web/src/i18n.ts",
+        "apps/web/src/assessment-data.ts",
+        "apps/web/src/fit-gap-data.ts",
+        "apps/web/src/value-data.ts",
+        "apps/web/src/solution-data.ts",
+        "apps/api/discovery.py",
+        "apps/api/solutions.py",
+        "core/maturity.py",
+        "core/fit_gap.py",
+        "core/scenarios.py",
+        "core/processes.py",
+        "core/reports.py",
+        "core/solutions.py",
+        "core/requirements.py",
+        "docs/USER-GUIDE.zh-CN.md"
+      ],
+      "tests": [
+        "tests/browser/m02.mjs",
+        "tests/browser/m03.mjs",
+        "tests/browser/m04.mjs",
+        "tests/browser/m05-api.mjs",
+        "tests/browser/m08.mjs",
+        "tests/browser/m06.mjs",
+        "tests/browser/m08-approval.mjs"
+      ],
+      "diagrams": [],
+      "artifacts": [],
+      "dependsOn": [
+        "start/installation",
+        "explanation/methods"
+      ],
+      "verification": "VERIFIED",
+      "publication": "PUBLIC_PREVIEW"
+    },
+    {
+      "id": "tutorial/requirements",
+      "title": "从证据追溯需求",
+      "audience": [
+        "user"
+      ],
+      "journey": "Practice requirements and evidence",
+      "purpose": "Register, classify and trace a requirement through Fit-Gap review",
+      "category": "tutorial",
+      "sources": [
+        "apps/web/src/discovery.tsx",
+        "apps/web/src/requirements.tsx",
+        "apps/web/src/fit-gap.tsx",
+        "apps/web/src/traceability.tsx",
+        "apps/web/src/traceability-data.ts",
+        "core/requirements.py",
+        "core/fit_gap.py",
+        "core/traceability.py",
+        "core/trace_exports.py"
+      ],
+      "tests": [
+        "tests/browser/m03.mjs",
+        "tests/browser/m04.mjs",
+        "tests/browser/m06.mjs",
+        "tests/test_m06_review_lineage.py"
+      ],
+      "diagrams": [],
+      "artifacts": [],
+      "dependsOn": [
+        "start/installation",
+        "explanation/methods"
+      ],
+      "verification": "VERIFIED",
+      "publication": "PUBLIC_PREVIEW"
+    },
+    {
+      "id": "tutorial/financial-evaluation",
+      "title": "比较试点成本和收益",
+      "audience": [
+        "user"
+      ],
+      "journey": "Practice financial evaluation",
+      "purpose": "Reproduce TCO, net value, ROI and payback using synthetic alternatives",
+      "category": "tutorial",
+      "sources": [
+        "apps/web/src/scenarios.tsx",
+        "apps/web/src/value-data.ts",
+        "core/scenarios.py",
+        "apps/api/scenarios.py"
+      ],
+      "tests": [
+        "tests/browser/m05.mjs",
+        "tests/browser/m05-api.mjs",
+        "tests/test_m05_backend.py"
+      ],
+      "diagrams": [],
+      "artifacts": [],
+      "dependsOn": [
+        "start/installation",
+        "explanation/methods"
+      ],
+      "verification": "VERIFIED",
+      "publication": "PUBLIC_PREVIEW"
+    },
+    {
+      "id": "tutorial/backup-recovery",
+      "title": "演练备份与恢复",
+      "audience": [
+        "user"
+      ],
+      "journey": "Practice verified recovery",
+      "purpose": "Retain a database snapshot and verify records after a clean restore",
+      "category": "tutorial",
+      "sources": [
+        "scripts/start-windows.ps1",
+        "apps/api/__main__.py",
+        "core/backup.py",
+        "core/database.py",
+        "core/knowledge.py",
+        "apps/web/src/knowledge.tsx",
+        "migrations/0012_knowledge.sql"
+      ],
+      "tests": [
+        "tests/test_backup_sidecar.py",
+        "tests/browser/m07.mjs",
+        "tests/test_m08_solutions.py"
+      ],
+      "diagrams": [],
+      "artifacts": [],
+      "dependsOn": [
+        "start/installation",
+        "guides/recovery"
+      ],
+      "verification": "VERIFIED",
+      "publication": "PUBLIC_PREVIEW"
+    },
+    {
+      "id": "guides/workbench",
+      "title": "工作台操作指南",
+      "audience": [
+        "user"
+      ],
+      "journey": "Complete tasks in existing projects",
+      "purpose": "Follow supported operations across modules",
+      "category": "how-to",
+      "sources": [
+        "docs/USER-GUIDE.md",
+        "apps/web/src/project-detail.tsx",
+        "apps/web/src/discovery.tsx",
+        "apps/web/src/maturity.tsx",
+        "apps/web/src/requirements.tsx",
+        "apps/web/src/fit-gap.tsx",
+        "apps/web/src/traceability.tsx",
+        "apps/web/src/knowledge.tsx",
+        "apps/web/src/scenarios.tsx",
+        "apps/web/src/processes.tsx",
+        "apps/web/src/solutions.tsx",
+        "apps/web/src/reports.tsx",
+        "core/knowledge_candidates.py",
+        "docs/USER-GUIDE.zh-CN.md"
+      ],
+      "tests": [
+        "tests/browser/m02.mjs",
+        "tests/browser/m03.mjs",
+        "tests/browser/m04.mjs",
+        "tests/browser/m05.mjs",
+        "tests/browser/m06.mjs",
+        "tests/browser/m07.mjs",
+        "tests/browser/m08-approval.mjs"
+      ],
+      "diagrams": [],
+      "artifacts": [],
+      "dependsOn": [
+        "reference/operations"
+      ],
+      "verification": "VERIFIED",
+      "publication": "PUBLIC_PREVIEW"
+    },
+    {
+      "id": "guides/recovery",
+      "title": "备份与恢复数据",
+      "audience": [
+        "user"
+      ],
+      "journey": "Protect or recover local data",
+      "purpose": "Create, verify, and restore the SQLite snapshot",
+      "category": "how-to",
+      "sources": [
+        "docs/INSTALLATION.md",
+        "apps/api/__main__.py",
+        "core/backup.py",
+        "core/database.py",
+        "core/knowledge.py",
+        "migrations/0012_knowledge.sql",
+        "docs/INSTALLATION.zh-CN.md"
+      ],
+      "tests": [
+        "tests/test_backup_sidecar.py",
+        "tests/test_m08_solutions.py",
+        "tests/test_p0_qa_foundation.py"
+      ],
+      "diagrams": [],
+      "artifacts": [],
+      "dependsOn": [
+        "reference/operations",
+        "reference/database"
+      ],
+      "verification": "VERIFIED",
+      "publication": "PUBLIC_PREVIEW"
+    },
+    {
+      "id": "reference/operations",
+      "title": "配置、命令行与格式",
+      "audience": [
+        "developer",
+        "contributor"
+      ],
+      "journey": "Look up runtime contracts",
+      "purpose": "Find variables, CLI operations, exports and errors",
+      "category": "reference",
+      "sources": [
+        ".env.example",
+        "apps/api/config.py",
+        "apps/api/__main__.py",
+        "apps/api/main.py",
+        "apps/api/knowledge.py",
+        "apps/api/reports.py",
+        "apps/api/solutions.py",
+        "apps/api/processes.py",
+        "apps/api/trace_exports.py",
+        "core/trace_exports.py",
+        "core/knowledge.py",
+        "core/knowledge_provider.py",
+        "core/backup.py",
+        "migrations/0012_knowledge.sql"
+      ],
+      "tests": [
+        "tests/test_json_body_limit.py",
+        "tests/test_p0_qa_foundation.py",
+        "tests/test_m07_provider.py",
+        "tests/test_backup_sidecar.py",
+        "tests/test_m06_trace_exports.py",
+        "tests/test_m08_solutions.py"
+      ],
+      "diagrams": [],
+      "artifacts": [],
+      "dependsOn": [
+        "reference/api"
+      ],
+      "verification": "VERIFIED",
+      "publication": "PUBLIC_PREVIEW"
+    },
+    {
+      "id": "reference/api",
+      "title": "API 参考",
+      "audience": [
+        "developer",
+        "contributor"
+      ],
+      "journey": "Integrate with the loopback API",
+      "purpose": "Inspect the current FastAPI routes and schemas",
+      "category": "reference",
+      "sources": [
+        "apps/api/__main__.py",
+        "apps/api/config.py",
+        "apps/api/discovery.py",
+        "apps/api/knowledge.py",
+        "apps/api/knowledge_candidates.py",
+        "apps/api/main.py",
+        "apps/api/processes.py",
+        "apps/api/projects.py",
+        "apps/api/reports.py",
+        "apps/api/requirements.py",
+        "apps/api/scenarios.py",
+        "apps/api/solutions.py",
+        "apps/api/trace_exports.py",
+        "apps/api/traceability.py",
+        "core/knowledge.py",
+        "core/projects.py",
+        "requirements-windows.lock",
+        "docs-site/scripts/generate-references.py",
+        "docs-site/scripts/api-reference.md.in",
+        "docs-site/scripts/api-reference.zh-CN.md.in"
+      ],
+      "tests": [
+        "tests/test_json_body_limit.py",
+        "tests/test_m01_backend.py",
+        "tests/test_m02_backend.py",
+        "tests/test_m03_backend.py",
+        "tests/test_m04_backend.py",
+        "tests/test_m05_backend.py",
+        "tests/test_m06_trace_exports.py",
+        "tests/test_m06_traceability.py",
+        "tests/test_m07_knowledge.py",
+        "tests/test_m07_provider.py",
+        "tests/test_m08_processes.py",
+        "tests/test_m08_solutions.py"
+      ],
+      "diagrams": [],
+      "artifacts": [
+        "docs-site/public/reference-files/openapi.json"
+      ],
+      "dependsOn": [],
+      "verification": "VERIFIED",
+      "publication": "PUBLIC_PREVIEW"
+    },
+    {
+      "id": "reference/database",
+      "title": "数据库模式",
+      "audience": [
+        "developer",
+        "contributor"
+      ],
+      "journey": "Inspect SQLite persistence",
+      "purpose": "Review the migrated schema, important fields, and relationships",
+      "category": "reference",
+      "sources": [
+        "apps/api/config.py",
+        "apps/api/__main__.py",
+        "core/backup.py",
+        "core/database.py",
+        "core/knowledge.py",
+        "migrations/0001_projects.sql",
+        "migrations/0002_project_revision.sql",
+        "migrations/0003_customer_and_project_scope.sql",
+        "migrations/0004_discovery_and_maturity.sql",
+        "migrations/0005_requirements_and_fit_gap.sql",
+        "migrations/0006_value_scenarios.sql",
+        "migrations/0007_reports.sql",
+        "migrations/0008_revision_heads.sql",
+        "migrations/0009_fit_gap_review_sequence.sql",
+        "migrations/0010_traceability.sql",
+        "migrations/0011_trace_exports.sql",
+        "migrations/0012_knowledge.sql",
+        "migrations/0013_knowledge_candidates.sql",
+        "migrations/0014_processes.sql",
+        "migrations/0015_solution_proposals.sql",
+        "scripts/windows-runtime.lock.json",
+        "docs-site/scripts/generate-references.py",
+        "docs-site/scripts/database-reference.md.in",
+        "docs-site/scripts/database-reference.zh-CN.md.in",
+        "docs-site/diagrams/erd-labels.zh-CN.json"
+      ],
+      "tests": [
+        "tests/test_backup_sidecar.py",
+        "tests/test_gate2_restore.py",
+        "tests/test_m06_review_lineage.py",
+        "tests/test_m06_revision_heads.py",
+        "tests/test_m06_traceability.py",
+        "tests/test_m07_knowledge.py",
+        "tests/test_m08_processes.py",
+        "tests/test_m08_solutions.py"
+      ],
+      "diagrams": [
+        "docs-site/diagrams/zh/database-erd.mmd"
+      ],
+      "artifacts": [
+        "docs-site/public/reference-files/sqlite-schema.json"
+      ],
+      "dependsOn": [],
+      "verification": "VERIFIED",
+      "publication": "PUBLIC_PREVIEW"
+    },
+    {
+      "id": "explanation/methods",
+      "title": "评分、适配与追溯原理",
+      "audience": [
+        "user"
+      ],
+      "journey": "Understand model decisions",
+      "purpose": "Explain scoring, coverage, financial calculations, lineage and approvals",
+      "category": "explanation",
+      "sources": [
+        "core/maturity.py",
+        "core/fit_gap.py",
+        "core/scenarios.py",
+        "core/requirements.py",
+        "core/discovery.py",
+        "core/traceability.py",
+        "core/reports.py",
+        "core/solutions.py"
+      ],
+      "tests": [
+        "tests/test_m03_backend.py",
+        "tests/test_m04_backend.py",
+        "tests/test_m05_backend.py",
+        "tests/test_m06_review_lineage.py",
+        "tests/test_m06_traceability.py",
+        "tests/test_m08_solutions.py"
+      ],
+      "diagrams": [],
+      "artifacts": [],
+      "dependsOn": [],
+      "verification": "VERIFIED",
+      "publication": "PUBLIC_PREVIEW"
+    },
+    {
+      "id": "architecture/system",
+      "title": "系统架构与流程",
+      "audience": [
+        "developer",
+        "contributor"
+      ],
+      "journey": "Orient to systems and boundaries",
+      "purpose": "Explain C4 boundaries, backend components, workflows and recovery",
+      "category": "explanation",
+      "sources": [
+        "docs/ARCHITECTURE.md",
+        "apps/api/main.py",
+        "apps/api/__main__.py",
+        "apps/api/config.py",
+        "apps/web/src/app.tsx",
+        "core/database.py",
+        "core/knowledge.py",
+        "core/knowledge_provider.py",
+        "core/backup.py",
+        "core/discovery.py",
+        "core/requirements.py",
+        "core/reports.py",
+        "core/solutions.py",
+        "migrations/0012_knowledge.sql",
+        "apps/api/knowledge.py",
+        "apps/api/reports.py",
+        "apps/api/solutions.py",
+        "core/maturity.py",
+        "core/fit_gap.py",
+        "core/scenarios.py",
+        "core/report_formats.py",
+        "core/traceability.py",
+        "docs/ARCHITECTURE.zh-CN.md"
+      ],
+      "tests": [
+        "tests/test_m01_backend.py",
+        "tests/test_json_body_limit.py",
+        "tests/test_backup_sidecar.py",
+        "tests/test_m07_knowledge.py",
+        "tests/test_m08_solutions.py",
+        "tests/browser/m08-approval.mjs",
+        "tests/test_m03_backend.py",
+        "tests/test_m05_backend.py",
+        "tests/test_m06_traceability.py"
+      ],
+      "diagrams": [
+        "docs-site/diagrams/zh/system-context.mmd",
+        "docs-site/diagrams/zh/containers.mmd",
+        "docs-site/diagrams/zh/backend-components.mmd",
+        "docs-site/diagrams/zh/workflow-sequence.mmd",
+        "docs-site/diagrams/zh/backup-restore.mmd",
+        "docs-site/diagrams/zh/data-lifecycle.mmd",
+        "docs-site/diagrams/zh/retail-presales.mmd",
+        "docs-site/diagrams/zh/maturity-assessment.mmd",
+        "docs-site/diagrams/zh/requirements-fit-gap.mmd",
+        "docs-site/diagrams/zh/financial-evaluation.mmd",
+        "docs-site/diagrams/zh/api-request.mmd",
+        "docs-site/diagrams/zh/import-export.mmd",
+        "docs-site/diagrams/zh/output-approval.mmd"
+      ],
+      "artifacts": [],
+      "dependsOn": [
+        "reference/database"
+      ],
+      "verification": "VERIFIED",
+      "publication": "PUBLIC_PREVIEW"
+    },
+    {
+      "id": "architecture/decisions",
+      "title": "架构决策",
+      "audience": [
+        "developer",
+        "contributor"
+      ],
+      "journey": "Understand technical choices",
+      "purpose": "Record tradeoffs for the loopback and SQLite design",
+      "category": "explanation",
+      "sources": [
+        "apps/api/__main__.py",
+        "apps/api/main.py",
+        "core/database.py",
+        "core/backup.py",
+        "migrations/0012_knowledge.sql",
+        "core/fit_gap.py",
+        "core/reports.py",
+        "core/solutions.py",
+        "SECURITY.md"
+      ],
+      "tests": [
+        "tests/test_p0_qa_foundation.py",
+        "tests/test_backup_sidecar.py",
+        "tests/test_m07_knowledge.py",
+        "tests/browser/m08-approval.mjs"
+      ],
+      "diagrams": [],
+      "artifacts": [],
+      "dependsOn": [
+        "architecture/system"
+      ],
+      "verification": "VERIFIED",
+      "publication": "PUBLIC_PREVIEW"
+    },
+    {
+      "id": "developer/contributing",
+      "title": "开发与贡献",
+      "audience": [
+        "developer",
+        "contributor"
+      ],
+      "journey": "Build and maintain changes",
+      "purpose": "Develop against the supported runtime and keep documentation in sync",
+      "category": "how-to",
+      "sources": [
+        "CONTRIBUTING.md",
+        "scripts/setup-windows.ps1",
+        "scripts/windows-runtime.lock.json",
+        ".github/workflows/windows-ci.yml",
+        "apps/web/package.json",
+        "core/database.py",
+        "tests/browser/README.md",
+        "tests/browser/package-lock.json",
+        "AGENTS.md",
+        "docs-site/package.json",
+        ".github/workflows/docs-quality.yml",
+        ".github/workflows/docs-deploy.yml",
+        "CODE_OF_CONDUCT.md",
+        "DEVELOPMENT.md",
+        "SUPPORT.md",
+        ".github/ISSUE_TEMPLATE/bug_report.yml",
+        ".github/ISSUE_TEMPLATE/feature_request.yml",
+        ".github/PULL_REQUEST_TEMPLATE.md",
+        ".agents/skills/oss-project-docs/SKILL.md",
+        ".agents/skills/oss-project-docs/references/planning-and-verification.md",
+        ".agents/skills/oss-project-docs/references/maintenance-and-release.md",
+        "CONTRIBUTING.zh-CN.md",
+        "DEVELOPMENT.zh-CN.md",
+        "tests/browser/README.zh-CN.md"
+      ],
+      "tests": [
+        "tests/browser/m05-api.mjs",
+        "tests/browser/m08.mjs",
+        "tests/test_m08_solutions.py",
+        "tests/test_p0_qa_foundation.py"
+      ],
+      "diagrams": [],
+      "artifacts": [
+        "docs-site/README.md"
+      ],
+      "dependsOn": [
+        "start/installation",
+        "reference/api",
+        "reference/database",
+        "developer/glossary"
+      ],
+      "verification": "VERIFIED",
+      "publication": "PUBLIC_PREVIEW"
+    },
+    {
+      "id": "project/preview",
+      "title": "预览范围、支持与许可",
+      "audience": [
+        "user"
+      ],
+      "journey": "Review support and governance",
+      "purpose": "Understand the public preview limits, roadmap, security, and notices",
+      "category": "project",
+      "sources": [
+        "README.md",
+        "SECURITY.md",
+        "docs/security/public-preview-limitations.md",
+        "LICENSE",
+        "THIRD-PARTY-NOTICES.md",
+        "THIRD-PARTY-PROVENANCE-EXCEPTIONS.md",
+        "CHANGELOG.md",
+        "docs/INSTALLATION.md",
+        "docs/REPRODUCIBILITY.md",
+        "apps/api/config.py",
+        "core/knowledge_provider.py",
+        "docs-site/upstream-skills-provenance.md",
+        "SUPPORT.md",
+        "ROADMAP.md",
+        "SECURITY.zh-CN.md",
+        "SUPPORT.zh-CN.md",
+        "ROADMAP.zh-CN.md",
+        "docs/security/public-preview-limitations.zh-CN.md",
+        "docs/INSTALLATION.zh-CN.md",
+        "docs/REPRODUCIBILITY.zh-CN.md"
+      ],
+      "tests": [
+        "tests/test_m07_provider.py",
+        "tests/test_m08_solutions.py",
+        "tests/test_backup_sidecar.py"
+      ],
+      "diagrams": [],
+      "artifacts": [
+        "docs-site/public/licenses/README.txt"
+      ],
+      "dependsOn": [],
+      "verification": "VERIFIED",
+      "publication": "PUBLIC_PREVIEW"
+    },
+    {
+      "id": "tutorial/maturity-assessment",
+      "title": "完成有证据支持的成熟度评估",
+      "audience": [
+        "user"
+      ],
+      "journey": "Record evidenced scores and revise an assessment",
+      "purpose": "Record evidenced scores and revise an assessment",
+      "category": "tutorial",
+      "sources": [
+        "core/maturity.py",
+        "apps/web/src/assessment-data.ts"
+      ],
+      "tests": [
+        "tests/browser/m03.mjs"
+      ],
+      "diagrams": [],
+      "artifacts": [],
+      "dependsOn": [
+        "tutorial/first-workflow"
+      ],
+      "verification": "VERIFIED",
+      "publication": "PUBLIC_PREVIEW"
+    },
+    {
+      "id": "tutorial/fit-gap",
+      "title": "在适配差距中评审需求",
+      "audience": [
+        "user"
+      ],
+      "journey": "Review a candidate and verify coverage",
+      "purpose": "Review a candidate and verify coverage",
+      "category": "tutorial",
+      "sources": [
+        "core/fit_gap.py",
+        "apps/web/src/fit-gap-data.ts"
+      ],
+      "tests": [
+        "tests/browser/m05.mjs"
+      ],
+      "diagrams": [],
+      "artifacts": [],
+      "dependsOn": [
+        "tutorial/first-workflow"
+      ],
+      "verification": "VERIFIED",
+      "publication": "PUBLIC_PREVIEW"
+    },
+    {
+      "id": "tutorial/solution-proposal",
+      "title": "编制并批准解决方案提案",
+      "audience": [
+        "user"
+      ],
+      "journey": "Create, review and download an approved proposal",
+      "purpose": "Create, review and download an approved proposal",
+      "category": "tutorial",
+      "sources": [
+        "core/solutions.py",
+        "core/processes.py"
+      ],
+      "tests": [
+        "tests/browser/m08.mjs",
+        "tests/browser/m08-approval.mjs"
+      ],
+      "diagrams": [],
+      "artifacts": [],
+      "dependsOn": [
+        "tutorial/first-workflow"
+      ],
+      "verification": "VERIFIED",
+      "publication": "PUBLIC_PREVIEW"
+    },
+    {
+      "id": "tutorial/report-export",
+      "title": "导出经审核的试点报告",
+      "audience": [
+        "user"
+      ],
+      "journey": "Approve and verify versioned downloads",
+      "purpose": "Approve and verify versioned downloads",
+      "category": "tutorial",
+      "sources": [
+        "core/reports.py",
+        "core/report_formats.py"
+      ],
+      "tests": [
+        "tests/browser/m05-api.mjs"
+      ],
+      "diagrams": [],
+      "artifacts": [],
+      "dependsOn": [
+        "tutorial/first-workflow"
+      ],
+      "verification": "VERIFIED",
+      "publication": "PUBLIC_PREVIEW"
+    },
+    {
+      "id": "developer/glossary",
+      "title": "中英文术语表",
+      "audience": [
+        "maintainer"
+      ],
+      "journey": "Keep localized terminology and technical identifiers aligned",
+      "purpose": "Keep localized terminology and technical identifiers aligned",
+      "category": "reference",
+      "sources": [
+        "apps/web/src/i18n.ts",
+        ".agents/skills/oss-project-docs/SKILL.md"
+      ],
+      "tests": [],
+      "diagrams": [],
+      "artifacts": [],
+      "dependsOn": [],
+      "verification": "VERIFIED",
+      "publication": "PUBLIC_PREVIEW"
+    },
+    {
+      "id": "en/index",
+      "title": "Retail Solution Workbench",
+      "audience": [
+        "user"
+      ],
+      "journey": "Discover the public preview",
+      "purpose": "Explain the verified capabilities, deployment scope, and entry points",
+      "category": "landing",
+      "sources": [
+        "README.md",
+        "SECURITY.md",
+        "docs/USER-GUIDE.md",
+        "docs/ARCHITECTURE.md",
+        "LICENSE",
+        "SUPPORT.md",
+        "ROADMAP.md",
+        "docs/security/public-preview-limitations.md",
+        "README.zh-CN.md"
+      ],
+      "tests": [
+        "tests/browser/m05.mjs",
+        "tests/browser/m08.mjs"
+      ],
+      "diagrams": [],
+      "artifacts": [
+        "docs-site/src/assets/workbench-process.png",
+        "docs-site/public/product/value-scenario.png",
+        "docs-site/public/product/approved-report.png",
+        "docs/screenshots/workbench-process-demo.gif"
+      ],
+      "dependsOn": [
+        "en/start/installation",
+        "en/tutorial/first-workflow",
+        "en/architecture/system",
+        "en/project/preview",
+        "en/tutorial/requirements",
+        "en/tutorial/financial-evaluation",
+        "en/tutorial/backup-recovery",
+        "en/developer/contributing",
+        "en/tutorial/maturity-assessment",
+        "en/tutorial/fit-gap",
+        "en/tutorial/solution-proposal",
+        "en/tutorial/report-export"
+      ],
+      "verification": "VERIFIED",
+      "publication": "PUBLIC_PREVIEW"
+    },
+    {
+      "id": "en/start/installation",
+      "title": "Install on Windows",
+      "audience": [
+        "user"
+      ],
+      "journey": "Install and launch",
+      "purpose": "Run the pinned Windows setup and first project",
+      "category": "how-to",
+      "sources": [
+        "docs/INSTALLATION.md",
+        "SECURITY.md",
+        "scripts/setup-windows.ps1",
+        "scripts/start-windows.ps1",
+        "scripts/windows-runtime.lock.json",
+        "apps/api/__main__.py",
+        "apps/api/config.py",
+        "apps/api/main.py"
+      ],
+      "tests": [
+        "tests/test_m01_backend.py",
+        "tests/test_p0_qa_foundation.py",
+        "tests/browser/m01.mjs"
+      ],
+      "diagrams": [],
+      "artifacts": [],
+      "dependsOn": [
+        "en/tutorial/first-workflow"
+      ],
+      "verification": "VERIFIED",
+      "publication": "PUBLIC_PREVIEW"
+    },
+    {
+      "id": "en/tutorial/first-workflow",
+      "title": "Complete your first retail engagement",
+      "audience": [
+        "user"
+      ],
+      "journey": "Learn the end-to-end workflow",
+      "purpose": "Create a synthetic receiving project and walk through report and proposal approval",
+      "category": "tutorial",
+      "sources": [
+        "docs/USER-GUIDE.md",
+        "apps/web/src/app.tsx",
+        "apps/web/src/project-detail.tsx",
+        "apps/web/src/i18n.ts",
+        "apps/web/src/assessment-data.ts",
+        "apps/web/src/fit-gap-data.ts",
+        "apps/web/src/value-data.ts",
+        "apps/web/src/solution-data.ts",
+        "apps/api/discovery.py",
+        "apps/api/solutions.py",
+        "core/maturity.py",
+        "core/fit_gap.py",
+        "core/scenarios.py",
+        "core/processes.py",
+        "core/reports.py",
+        "core/solutions.py",
+        "core/requirements.py"
+      ],
+      "tests": [
+        "tests/browser/m02.mjs",
+        "tests/browser/m03.mjs",
+        "tests/browser/m04.mjs",
+        "tests/browser/m05-api.mjs",
+        "tests/browser/m08.mjs",
+        "tests/browser/m06.mjs",
+        "tests/browser/m08-approval.mjs"
+      ],
+      "diagrams": [],
+      "artifacts": [],
+      "dependsOn": [
+        "en/start/installation",
+        "en/explanation/methods"
+      ],
+      "verification": "VERIFIED",
+      "publication": "PUBLIC_PREVIEW"
+    },
+    {
+      "id": "en/tutorial/requirements",
+      "title": "Trace a requirement from evidence",
+      "audience": [
+        "user"
+      ],
+      "journey": "Practice requirements and evidence",
+      "purpose": "Register, classify and trace a requirement through Fit-Gap review",
+      "category": "tutorial",
+      "sources": [
+        "apps/web/src/discovery.tsx",
+        "apps/web/src/requirements.tsx",
+        "apps/web/src/fit-gap.tsx",
+        "apps/web/src/traceability.tsx",
+        "apps/web/src/traceability-data.ts",
+        "core/requirements.py",
+        "core/fit_gap.py",
+        "core/traceability.py",
+        "core/trace_exports.py"
+      ],
+      "tests": [
+        "tests/browser/m03.mjs",
+        "tests/browser/m04.mjs",
+        "tests/browser/m06.mjs",
+        "tests/test_m06_review_lineage.py"
+      ],
+      "diagrams": [],
+      "artifacts": [],
+      "dependsOn": [
+        "en/start/installation",
+        "en/explanation/methods"
+      ],
+      "verification": "VERIFIED",
+      "publication": "PUBLIC_PREVIEW"
+    },
+    {
+      "id": "en/tutorial/financial-evaluation",
+      "title": "Compare pilot costs and benefits",
+      "audience": [
+        "user"
+      ],
+      "journey": "Practice financial evaluation",
+      "purpose": "Reproduce TCO, net value, ROI and payback using synthetic alternatives",
+      "category": "tutorial",
+      "sources": [
+        "apps/web/src/scenarios.tsx",
+        "apps/web/src/value-data.ts",
+        "core/scenarios.py",
+        "apps/api/scenarios.py"
+      ],
+      "tests": [
+        "tests/browser/m05.mjs",
+        "tests/browser/m05-api.mjs",
+        "tests/test_m05_backend.py"
+      ],
+      "diagrams": [],
+      "artifacts": [],
+      "dependsOn": [
+        "en/start/installation",
+        "en/explanation/methods"
+      ],
+      "verification": "VERIFIED",
+      "publication": "PUBLIC_PREVIEW"
+    },
+    {
+      "id": "en/tutorial/backup-recovery",
+      "title": "Practice backup and recovery",
+      "audience": [
+        "user"
+      ],
+      "journey": "Practice verified recovery",
+      "purpose": "Retain a database snapshot and verify records after a clean restore",
+      "category": "tutorial",
+      "sources": [
+        "scripts/start-windows.ps1",
+        "apps/api/__main__.py",
+        "core/backup.py",
+        "core/database.py",
+        "core/knowledge.py",
+        "apps/web/src/knowledge.tsx",
+        "migrations/0012_knowledge.sql"
+      ],
+      "tests": [
+        "tests/test_backup_sidecar.py",
+        "tests/browser/m07.mjs",
+        "tests/test_m08_solutions.py"
+      ],
+      "diagrams": [],
+      "artifacts": [],
+      "dependsOn": [
+        "en/start/installation",
+        "en/guides/recovery"
+      ],
+      "verification": "VERIFIED",
+      "publication": "PUBLIC_PREVIEW"
+    },
+    {
+      "id": "en/guides/workbench",
+      "title": "Run Workbench operations",
+      "audience": [
+        "user"
+      ],
+      "journey": "Complete tasks in existing projects",
+      "purpose": "Follow supported operations across modules",
+      "category": "how-to",
+      "sources": [
+        "docs/USER-GUIDE.md",
+        "apps/web/src/project-detail.tsx",
+        "apps/web/src/discovery.tsx",
+        "apps/web/src/maturity.tsx",
+        "apps/web/src/requirements.tsx",
+        "apps/web/src/fit-gap.tsx",
+        "apps/web/src/traceability.tsx",
+        "apps/web/src/knowledge.tsx",
+        "apps/web/src/scenarios.tsx",
+        "apps/web/src/processes.tsx",
+        "apps/web/src/solutions.tsx",
+        "apps/web/src/reports.tsx",
+        "core/knowledge_candidates.py"
+      ],
+      "tests": [
+        "tests/browser/m02.mjs",
+        "tests/browser/m03.mjs",
+        "tests/browser/m04.mjs",
+        "tests/browser/m05.mjs",
+        "tests/browser/m06.mjs",
+        "tests/browser/m07.mjs",
+        "tests/browser/m08-approval.mjs"
+      ],
+      "diagrams": [],
+      "artifacts": [],
+      "dependsOn": [
+        "en/reference/operations"
+      ],
+      "verification": "VERIFIED",
+      "publication": "PUBLIC_PREVIEW"
+    },
+    {
+      "id": "en/guides/recovery",
+      "title": "Back up and restore data",
+      "audience": [
+        "user"
+      ],
+      "journey": "Protect or recover local data",
+      "purpose": "Create, verify, and restore the SQLite snapshot",
+      "category": "how-to",
+      "sources": [
+        "docs/INSTALLATION.md",
+        "apps/api/__main__.py",
+        "core/backup.py",
+        "core/database.py",
+        "core/knowledge.py",
+        "migrations/0012_knowledge.sql"
+      ],
+      "tests": [
+        "tests/test_backup_sidecar.py",
+        "tests/test_m08_solutions.py",
+        "tests/test_p0_qa_foundation.py"
+      ],
+      "diagrams": [],
+      "artifacts": [],
+      "dependsOn": [
+        "en/reference/operations",
+        "en/reference/database"
+      ],
+      "verification": "VERIFIED",
+      "publication": "PUBLIC_PREVIEW"
+    },
+    {
+      "id": "en/reference/operations",
+      "title": "Configuration, CLI and formats",
+      "audience": [
+        "developer",
+        "contributor"
+      ],
+      "journey": "Look up runtime contracts",
+      "purpose": "Find variables, CLI operations, exports and errors",
+      "category": "reference",
+      "sources": [
+        ".env.example",
+        "apps/api/config.py",
+        "apps/api/__main__.py",
+        "apps/api/main.py",
+        "apps/api/knowledge.py",
+        "apps/api/reports.py",
+        "apps/api/solutions.py",
+        "apps/api/processes.py",
+        "apps/api/trace_exports.py",
+        "core/trace_exports.py",
+        "core/knowledge.py",
+        "core/knowledge_provider.py",
+        "core/backup.py",
+        "migrations/0012_knowledge.sql"
+      ],
+      "tests": [
+        "tests/test_json_body_limit.py",
+        "tests/test_p0_qa_foundation.py",
+        "tests/test_m07_provider.py",
+        "tests/test_backup_sidecar.py",
+        "tests/test_m06_trace_exports.py",
+        "tests/test_m08_solutions.py"
+      ],
+      "diagrams": [],
+      "artifacts": [],
+      "dependsOn": [
+        "en/reference/api"
+      ],
+      "verification": "VERIFIED",
+      "publication": "PUBLIC_PREVIEW"
+    },
+    {
+      "id": "en/reference/api",
+      "title": "API reference",
+      "audience": [
+        "developer",
+        "contributor"
+      ],
+      "journey": "Integrate with the loopback API",
+      "purpose": "Inspect the current FastAPI routes and schemas",
+      "category": "reference",
+      "sources": [
+        "apps/api/__main__.py",
+        "apps/api/config.py",
+        "apps/api/discovery.py",
+        "apps/api/knowledge.py",
+        "apps/api/knowledge_candidates.py",
+        "apps/api/main.py",
+        "apps/api/processes.py",
+        "apps/api/projects.py",
+        "apps/api/reports.py",
+        "apps/api/requirements.py",
+        "apps/api/scenarios.py",
+        "apps/api/solutions.py",
+        "apps/api/trace_exports.py",
+        "apps/api/traceability.py",
+        "core/knowledge.py",
+        "core/projects.py",
+        "requirements-windows.lock",
+        "docs-site/scripts/generate-references.py",
+        "docs-site/scripts/api-reference.md.in"
+      ],
+      "tests": [
+        "tests/test_json_body_limit.py",
+        "tests/test_m01_backend.py",
+        "tests/test_m02_backend.py",
+        "tests/test_m03_backend.py",
+        "tests/test_m04_backend.py",
+        "tests/test_m05_backend.py",
+        "tests/test_m06_trace_exports.py",
+        "tests/test_m06_traceability.py",
+        "tests/test_m07_knowledge.py",
+        "tests/test_m07_provider.py",
+        "tests/test_m08_processes.py",
+        "tests/test_m08_solutions.py"
+      ],
+      "diagrams": [],
+      "artifacts": [
+        "docs-site/public/reference-files/openapi.json"
+      ],
+      "dependsOn": [],
+      "verification": "VERIFIED",
+      "publication": "PUBLIC_PREVIEW"
+    },
+    {
+      "id": "en/reference/database",
+      "title": "Database schema",
+      "audience": [
+        "developer",
+        "contributor"
+      ],
+      "journey": "Inspect SQLite persistence",
+      "purpose": "Review the migrated schema, important fields, and relationships",
+      "category": "reference",
+      "sources": [
+        "apps/api/config.py",
+        "apps/api/__main__.py",
+        "core/backup.py",
+        "core/database.py",
+        "core/knowledge.py",
+        "migrations/0001_projects.sql",
+        "migrations/0002_project_revision.sql",
+        "migrations/0003_customer_and_project_scope.sql",
+        "migrations/0004_discovery_and_maturity.sql",
+        "migrations/0005_requirements_and_fit_gap.sql",
+        "migrations/0006_value_scenarios.sql",
+        "migrations/0007_reports.sql",
+        "migrations/0008_revision_heads.sql",
+        "migrations/0009_fit_gap_review_sequence.sql",
+        "migrations/0010_traceability.sql",
+        "migrations/0011_trace_exports.sql",
+        "migrations/0012_knowledge.sql",
+        "migrations/0013_knowledge_candidates.sql",
+        "migrations/0014_processes.sql",
+        "migrations/0015_solution_proposals.sql",
+        "scripts/windows-runtime.lock.json",
+        "docs-site/scripts/generate-references.py",
+        "docs-site/scripts/database-reference.md.in"
+      ],
+      "tests": [
+        "tests/test_backup_sidecar.py",
+        "tests/test_gate2_restore.py",
+        "tests/test_m06_review_lineage.py",
+        "tests/test_m06_revision_heads.py",
+        "tests/test_m06_traceability.py",
+        "tests/test_m07_knowledge.py",
+        "tests/test_m08_processes.py",
+        "tests/test_m08_solutions.py"
+      ],
+      "diagrams": [
+        "docs-site/diagrams/database-erd.mmd"
+      ],
+      "artifacts": [
+        "docs-site/public/reference-files/sqlite-schema.json"
+      ],
+      "dependsOn": [],
+      "verification": "VERIFIED",
+      "publication": "PUBLIC_PREVIEW"
+    },
+    {
+      "id": "en/explanation/methods",
+      "title": "Understand scoring and traceability",
+      "audience": [
+        "user"
+      ],
+      "journey": "Understand model decisions",
+      "purpose": "Explain scoring, coverage, financial calculations, lineage and approvals",
+      "category": "explanation",
+      "sources": [
+        "core/maturity.py",
+        "core/fit_gap.py",
+        "core/scenarios.py",
+        "core/requirements.py",
+        "core/discovery.py",
+        "core/traceability.py",
+        "core/reports.py",
+        "core/solutions.py"
+      ],
+      "tests": [
+        "tests/test_m03_backend.py",
+        "tests/test_m04_backend.py",
+        "tests/test_m05_backend.py",
+        "tests/test_m06_review_lineage.py",
+        "tests/test_m06_traceability.py",
+        "tests/test_m08_solutions.py"
+      ],
+      "diagrams": [],
+      "artifacts": [],
+      "dependsOn": [],
+      "verification": "VERIFIED",
+      "publication": "PUBLIC_PREVIEW"
+    },
+    {
+      "id": "en/architecture/system",
+      "title": "System architecture and flows",
+      "audience": [
+        "developer",
+        "contributor"
+      ],
+      "journey": "Orient to systems and boundaries",
+      "purpose": "Explain C4 boundaries, backend components, workflows and recovery",
+      "category": "explanation",
+      "sources": [
+        "docs/ARCHITECTURE.md",
+        "apps/api/main.py",
+        "apps/api/__main__.py",
+        "apps/api/config.py",
+        "apps/web/src/app.tsx",
+        "core/database.py",
+        "core/knowledge.py",
+        "core/knowledge_provider.py",
+        "core/backup.py",
+        "core/discovery.py",
+        "core/requirements.py",
+        "core/reports.py",
+        "core/solutions.py",
+        "migrations/0012_knowledge.sql",
+        "apps/api/knowledge.py",
+        "apps/api/reports.py",
+        "apps/api/solutions.py",
+        "core/maturity.py",
+        "core/fit_gap.py",
+        "core/scenarios.py",
+        "core/report_formats.py",
+        "core/traceability.py"
+      ],
+      "tests": [
+        "tests/test_m01_backend.py",
+        "tests/test_json_body_limit.py",
+        "tests/test_backup_sidecar.py",
+        "tests/test_m07_knowledge.py",
+        "tests/test_m08_solutions.py",
+        "tests/browser/m08-approval.mjs",
+        "tests/test_m03_backend.py",
+        "tests/test_m05_backend.py",
+        "tests/test_m06_traceability.py"
+      ],
+      "diagrams": [
+        "docs-site/diagrams/system-context.mmd",
+        "docs-site/diagrams/containers.mmd",
+        "docs-site/diagrams/backend-components.mmd",
+        "docs-site/diagrams/workflow-sequence.mmd",
+        "docs-site/diagrams/backup-restore.mmd",
+        "docs-site/diagrams/data-lifecycle.mmd",
+        "docs-site/diagrams/retail-presales.mmd",
+        "docs-site/diagrams/maturity-assessment.mmd",
+        "docs-site/diagrams/requirements-fit-gap.mmd",
+        "docs-site/diagrams/financial-evaluation.mmd",
+        "docs-site/diagrams/api-request.mmd",
+        "docs-site/diagrams/import-export.mmd",
+        "docs-site/diagrams/output-approval.mmd"
+      ],
+      "artifacts": [],
+      "dependsOn": [
+        "en/reference/database"
+      ],
+      "verification": "VERIFIED",
+      "publication": "PUBLIC_PREVIEW"
+    },
+    {
+      "id": "en/architecture/decisions",
+      "title": "Architecture decisions",
+      "audience": [
+        "developer",
+        "contributor"
+      ],
+      "journey": "Understand technical choices",
+      "purpose": "Record tradeoffs for the loopback and SQLite design",
+      "category": "explanation",
+      "sources": [
+        "apps/api/__main__.py",
+        "apps/api/main.py",
+        "core/database.py",
+        "core/backup.py",
+        "migrations/0012_knowledge.sql",
+        "core/fit_gap.py",
+        "core/reports.py",
+        "core/solutions.py",
+        "SECURITY.md"
+      ],
+      "tests": [
+        "tests/test_p0_qa_foundation.py",
+        "tests/test_backup_sidecar.py",
+        "tests/test_m07_knowledge.py",
+        "tests/browser/m08-approval.mjs"
+      ],
+      "diagrams": [],
+      "artifacts": [],
+      "dependsOn": [
+        "en/architecture/system"
+      ],
+      "verification": "VERIFIED",
+      "publication": "PUBLIC_PREVIEW"
+    },
+    {
+      "id": "en/developer/contributing",
+      "title": "Develop and contribute",
+      "audience": [
+        "developer",
+        "contributor"
+      ],
+      "journey": "Build and maintain changes",
+      "purpose": "Develop against the supported runtime and keep documentation in sync",
+      "category": "how-to",
+      "sources": [
+        "CONTRIBUTING.md",
+        "scripts/setup-windows.ps1",
+        "scripts/windows-runtime.lock.json",
+        ".github/workflows/windows-ci.yml",
+        "apps/web/package.json",
+        "core/database.py",
+        "tests/browser/README.md",
+        "tests/browser/package-lock.json",
+        "AGENTS.md",
+        "docs-site/package.json",
+        ".github/workflows/docs-quality.yml",
+        ".github/workflows/docs-deploy.yml",
+        "CODE_OF_CONDUCT.md",
+        "DEVELOPMENT.md",
+        "SUPPORT.md",
+        ".github/ISSUE_TEMPLATE/bug_report.yml",
+        ".github/ISSUE_TEMPLATE/feature_request.yml",
+        ".github/PULL_REQUEST_TEMPLATE.md",
+        ".agents/skills/oss-project-docs/SKILL.md",
+        ".agents/skills/oss-project-docs/references/planning-and-verification.md",
+        ".agents/skills/oss-project-docs/references/maintenance-and-release.md",
+        "CONTRIBUTING.zh-CN.md",
+        "DEVELOPMENT.zh-CN.md"
+      ],
+      "tests": [
+        "tests/browser/m05-api.mjs",
+        "tests/browser/m08.mjs",
+        "tests/test_m08_solutions.py",
+        "tests/test_p0_qa_foundation.py"
+      ],
+      "diagrams": [],
+      "artifacts": [
+        "docs-site/README.md"
+      ],
+      "dependsOn": [
+        "en/start/installation",
+        "en/reference/api",
+        "en/reference/database",
+        "en/developer/glossary"
+      ],
+      "verification": "VERIFIED",
+      "publication": "PUBLIC_PREVIEW"
+    },
+    {
+      "id": "en/project/preview",
+      "title": "Preview, support and licensing",
+      "audience": [
+        "user"
+      ],
+      "journey": "Review support and governance",
+      "purpose": "Understand the public preview limits, roadmap, security, and notices",
+      "category": "project",
+      "sources": [
+        "README.md",
+        "SECURITY.md",
+        "docs/security/public-preview-limitations.md",
+        "LICENSE",
+        "THIRD-PARTY-NOTICES.md",
+        "THIRD-PARTY-PROVENANCE-EXCEPTIONS.md",
+        "CHANGELOG.md",
+        "docs/INSTALLATION.md",
+        "docs/REPRODUCIBILITY.md",
+        "apps/api/config.py",
+        "core/knowledge_provider.py",
+        "docs-site/upstream-skills-provenance.md",
+        "SUPPORT.md",
+        "ROADMAP.md",
+        "SECURITY.zh-CN.md",
+        "SUPPORT.zh-CN.md",
+        "ROADMAP.zh-CN.md"
+      ],
+      "tests": [
+        "tests/test_m07_provider.py",
+        "tests/test_m08_solutions.py",
+        "tests/test_backup_sidecar.py"
+      ],
+      "diagrams": [],
+      "artifacts": [
+        "docs-site/public/licenses/README.txt"
+      ],
+      "dependsOn": [],
+      "verification": "VERIFIED",
+      "publication": "PUBLIC_PREVIEW"
+    },
+    {
+      "id": "en/tutorial/maturity-assessment",
+      "title": "Score an evidence-backed maturity assessment",
+      "audience": [
+        "user"
+      ],
+      "journey": "Record evidenced scores and revise an assessment",
+      "purpose": "Record evidenced scores and revise an assessment",
+      "category": "tutorial",
+      "sources": [
+        "core/maturity.py",
+        "apps/web/src/assessment-data.ts"
+      ],
+      "tests": [
+        "tests/browser/m03.mjs"
+      ],
+      "diagrams": [],
+      "artifacts": [],
+      "dependsOn": [
+        "en/tutorial/first-workflow"
+      ],
+      "verification": "VERIFIED",
+      "publication": "PUBLIC_PREVIEW"
+    },
+    {
+      "id": "en/tutorial/fit-gap",
+      "title": "Review a requirement in Fit-Gap",
+      "audience": [
+        "user"
+      ],
+      "journey": "Review a candidate and verify coverage",
+      "purpose": "Review a candidate and verify coverage",
+      "category": "tutorial",
+      "sources": [
+        "core/fit_gap.py",
+        "apps/web/src/fit-gap-data.ts"
+      ],
+      "tests": [
+        "tests/browser/m05.mjs"
+      ],
+      "diagrams": [],
+      "artifacts": [],
+      "dependsOn": [
+        "en/tutorial/first-workflow"
+      ],
+      "verification": "VERIFIED",
+      "publication": "PUBLIC_PREVIEW"
+    },
+    {
+      "id": "en/tutorial/solution-proposal",
+      "title": "Prepare and approve a solution proposal",
+      "audience": [
+        "user"
+      ],
+      "journey": "Create, review and download an approved proposal",
+      "purpose": "Create, review and download an approved proposal",
+      "category": "tutorial",
+      "sources": [
+        "core/solutions.py",
+        "core/processes.py"
+      ],
+      "tests": [
+        "tests/browser/m08.mjs",
+        "tests/browser/m08-approval.mjs"
+      ],
+      "diagrams": [],
+      "artifacts": [],
+      "dependsOn": [
+        "en/tutorial/first-workflow"
+      ],
+      "verification": "VERIFIED",
+      "publication": "PUBLIC_PREVIEW"
+    },
+    {
+      "id": "en/tutorial/report-export",
+      "title": "Export a reviewed pilot report",
+      "audience": [
+        "user"
+      ],
+      "journey": "Approve and verify versioned downloads",
+      "purpose": "Approve and verify versioned downloads",
+      "category": "tutorial",
+      "sources": [
+        "core/reports.py",
+        "core/report_formats.py"
+      ],
+      "tests": [
+        "tests/browser/m05-api.mjs"
+      ],
+      "diagrams": [],
+      "artifacts": [],
+      "dependsOn": [
+        "en/tutorial/first-workflow"
+      ],
+      "verification": "VERIFIED",
+      "publication": "PUBLIC_PREVIEW"
+    },
+    {
+      "id": "en/developer/glossary",
+      "title": "English and Simplified Chinese glossary",
+      "audience": [
+        "maintainer"
+      ],
+      "journey": "Keep localized terminology and technical identifiers aligned",
+      "purpose": "Keep localized terminology and technical identifiers aligned",
+      "category": "reference",
+      "sources": [
+        "apps/web/src/i18n.ts",
+        ".agents/skills/oss-project-docs/SKILL.md"
+      ],
+      "tests": [],
+      "diagrams": [],
+      "artifacts": [],
+      "dependsOn": [],
+      "verification": "VERIFIED",
+      "publication": "PUBLIC_PREVIEW"
+    }
+  ]
+}

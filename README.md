@@ -1,42 +1,111 @@
+[简体中文](README.zh-CN.md) | English
+
 # Retail Solution Workbench
 
-> **Public Preview.** Retail Solution Workbench is a personal open-source project for an engineering portfolio and demonstrations. It supports single-user local operation on Windows 11 x64 and binds to the loopback interface. Use trusted input files only. This preview is not production-ready and must not be deployed on the public internet. Some active security scenarios remain untested. See [security and runtime notices](SECURITY.md), [Public Preview limitations](docs/security/public-preview-limitations.md), and [Windows installation](docs/INSTALLATION.md).
+An open-source workbench for retail ERP presales and solution design. Connect store discovery evidence to requirements, Fit-Gap decisions, financial scenarios and reviewed deliverables.
 
-Retail Solution Workbench is a local-first retail ERP presales and solution design workbench. It turns customer discovery into a traceable chain of requirements, fit-gap decisions, financial assumptions, process diagrams and proposals. It retains evidence and revision history so a reviewer can see what supported a decision and what changed after approval.
+[![Windows CI on main](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/actions/workflows/windows-ci.yml/badge.svg?branch=main)](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/actions/workflows/windows-ci.yml)
+[![MIT license](https://img.shields.io/github/license/kurikiwoods-coder/Retail-Solution-Workbench)](LICENSE)
 
-The bilingual React interface and FastAPI share one loopback origin. SQLite stores project records and revision history on the workstation. Maturity scoring, Fit-Gap coverage and TCO/ROI calculations are deterministic. Knowledge search uses SQLite FTS5, and human review controls promotion of suggested requirements and approval of exports.
+**Public Preview.** For one local user on Windows 11 x64. Use trusted input files and keep the application on loopback.
 
-- [Synthetic demonstration screenshots](docs/SCREENSHOT-INVENTORY.md)
-- [Documentation website](https://kurikiwoods-coder.github.io/Retail-Solution-Workbench/) (planned GitHub Pages address, pending publication)
-- [Windows setup and recovery](docs/INSTALLATION.md)
-- [Workflow guide](docs/USER-GUIDE.md)
-- [Architecture](docs/ARCHITECTURE.md)
-- [Development and contributions](CONTRIBUTING.md)
-- [Third-party notices](THIRD-PARTY-NOTICES.md)
+[Install](#installation) · [Quick start](#quick-start) · [Tutorials](#tutorials) · [Documentation](#documentation) · [Preview limits](#security-and-known-limitations)
 
-## Quick start on Windows
+## Application screenshots
 
-The supported installation target is Windows 11 x64 with PowerShell 7.5 or later and SHA3-256 support. Run these commands from a short, writable source path:
+[![Saved AS-IS stock reconciliation process in the Workbench with its steps, revision and diagram](docs-site/src/assets/workbench-process.png)](docs-site/src/assets/workbench-process.png)
 
-~~~
+A saved stock reconciliation revision from a real Microsoft Edge session with synthetic data. [Browse nine application screens](docs/SCREENSHOT-INVENTORY.md) · [Open the seven-second store-receiving demo GIF](docs/screenshots/workbench-process-demo.gif)
+
+## Introduction
+
+Retail Solution Workbench supports retail ERP presales and solution design on one workstation. It gives consultants, solution architects and evaluators a local workspace for store walkthroughs, stakeholder interviews and pilot planning.
+
+## Purpose
+
+Retail engagements often leave discovery evidence, requirements, costs and decisions in separate files. The workbench connects those records so reviewers can see which evidence supports an assessment, why a capability was selected and which revisions inform a report or proposal. This personal open-source project is available as a source preview.
+
+## Key features
+
+- **Project scope.** Manage customers, stakeholders, store scope and assumptions.
+- **Discovery and knowledge.** Record sources and evidence, import trusted documents and search local references.
+- **Assessment and requirements.** Score maturity against a versioned rubric, check coverage and track requirement revisions and dependencies.
+- **Fit-Gap.** Evaluate candidate product capabilities against requirements and record classifications and decisions.
+- **Financial scenarios.** Compare total cost of ownership (TCO), benefits, return on investment (ROI) and payback.
+- **Design and outputs.** Save AS-IS and TO-BE process revisions, approve proposals and reports, and download versioned artifacts.
+- **Recovery.** Verify a local SQLite backup and restore it to a fresh directory with the CLI.
+
+## Architecture
+
+**Local request path** · Browser UI → FastAPI on loopback → Python domain services → SQLite
+
+The Vite-built UI and JSON API share a local HTTP origin. Domain services check project scope and pinned revisions before persisting records, evidence, attachments and artifacts in SQLite. The standard manual workflow uses these local components. Optional Ollama integration uses a separately configured local endpoint. [Repository architecture](docs/ARCHITECTURE.md) · [Architecture guide](docs-site/src/content/docs/en/architecture/system.md) · [System context diagram source](docs-site/diagrams/system-context.mmd)
+
+## Business workflow
+
+Create **Northstar Market** and a **Store receiving pilot** project. Record a fictional interview about delivery discrepancies, grade the retail maturity assessment and link the same evidence to an Inventory requirement. Review a sample capability, compare the pilot's costs and benefits, and save current and proposed process revisions. Approve a proposal and a report from the reviewed inputs before downloading the approved outputs.
+
+## Technology stack
+
+| Area | Technology |
+| --- | --- |
+| Frontend | React, TypeScript and Vite |
+| Backend and CLI | FastAPI and Python |
+| Storage | SQLite, with numbered migrations |
+| Documentation | Astro, Starlight and Mermaid |
+| Browser checks | Microsoft Edge and Playwright |
+
+## Installation
+
+Use Windows 11 x64 and PowerShell 7.5 or later with SHA3-256 support. Clone or download the source to a short, writable path. From that directory run:
+
+~~~powershell
 ./scripts/setup-windows.ps1
-./scripts/start-windows.ps1
 ~~~
 
-Open `http://127.0.0.1:8765/`. First startup initializes the private database. The setup script verifies pinned downloads for CPython 3.14.10, SQLite 3.54.1, Node 24.23.0, pip 26.3 and pnpm 12.23.0, installs locked dependencies and builds the frontend. The browser and API use the same loopback origin.
+Setup verifies the pinned runtimes, installs locked dependencies and builds the frontend. The first installation needs access to the official package sources when verified caches are unavailable. [Windows installation, settings and troubleshooting](docs-site/src/content/docs/en/start/installation.md)
 
-For a separate demo database, pass `-DataDir .\workbench-data` to the startup script. The setup needs access to the official package sources unless the verified downloads and package artifacts are already available locally. See the [installation guide](docs/INSTALLATION.md) for configuration and CLI backup and restore.
+## Quick start
 
-## Workflow
+After installation, start the application from the source directory.
 
-Customer → Project → Maturity Assessment → Requirements → Fit-Gap → TCO/ROI → Process Design → Solution Proposal → Approval → Export
+~~~powershell
+./scripts/start-windows.ps1 -DataDir ./workbench-data -Port 8765
+~~~
 
-The workspace supports scoped source revisions, evidence locators, change impact, AS-IS and TO-BE diagrams, draft and approved reports, and downloadable CSV, Markdown, HTML, SVG, DOCX and SDoc artifacts where supported by the corresponding module. It is designed for local pre-sales analysis and demonstration.
+Open [http://127.0.0.1:8765/](http://127.0.0.1:8765/) in Edge and leave PowerShell running. The first launch applies migrations and creates `workbench.sqlite3` in the selected data directory. Follow the [first presales tutorial](#tutorials) to create a synthetic project.
 
-## Testing and recovery
+## Documentation
 
-Run the [backend and browser checks](CONTRIBUTING.md) against disposable data. The [installation guide](docs/INSTALLATION.md) documents the JSON body limit, optional local provider settings, and the CLI commands for creating and restoring an SQLite backup.
+The Starlight site defaults to Simplified Chinese, with a complete English section. GitHub Pages publication is pending. Build the site locally or read the source pages on GitHub. [English documentation home](docs-site/src/content/docs/en/index.md) · [Simplified Chinese documentation home](docs-site/src/content/docs/index.md) · [Build the documentation locally](docs-site/README.md)
+
+## Tutorials
+
+- [Your first retail presales project](docs-site/src/content/docs/en/tutorial/first-workflow.md) · [Business maturity assessment](docs-site/src/content/docs/en/tutorial/maturity-assessment.md)
+- [Requirements and traceability](docs-site/src/content/docs/en/tutorial/requirements.md) · [Fit-Gap assessment](docs-site/src/content/docs/en/tutorial/fit-gap.md)
+- [Financial evaluation](docs-site/src/content/docs/en/tutorial/financial-evaluation.md) · [Solution proposal](docs-site/src/content/docs/en/tutorial/solution-proposal.md)
+- [Report export](docs-site/src/content/docs/en/tutorial/report-export.md) · [Backup and recovery](docs-site/src/content/docs/en/tutorial/backup-recovery.md)
+
+## API and database references
+
+[FastAPI operations and schemas](docs-site/src/content/docs/en/reference/api.md) · [SQLite schema, relationships and migrations](docs-site/src/content/docs/en/reference/database.md) · [Configuration, CLI and export formats](docs-site/src/content/docs/en/reference/operations.md)
+
+## Security and known limitations
+
+The preview supports single-user loopback operation on Windows 11 x64 with trusted inputs. Keep the preview out of production and the API off the public internet. Some active security checks remain untested. Keep the database and backups private. Consult the runtime disclosures and verify backup restoration before relying on a copy. [Security policy and Windows runtime disclosures](SECURITY.md) · [Public Preview scope](docs-site/src/content/docs/en/project/preview.md)
+
+## Roadmap
+
+The project tracks documentation publication, local installation and recovery, runtime maintenance and reproducible issues. The maintainer reviews priorities before scheduling work. [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md)
+
+## Contributing
+
+Use a focused branch and synthetic inputs. Include reproducible verification evidence when opening a pull request and update affected English and Chinese documentation. [Contribution guide](CONTRIBUTING.md) · [Development guide](DEVELOPMENT.md) · [Support](SUPPORT.md) · [Documentation maintenance skill](.agents/skills/oss-project-docs/SKILL.md)
 
 ## License
 
-Original Workbench code is available under the [MIT License](LICENSE), copyright 2026 kurikiwoods-coder. Third-party works retain their own [notices](THIRD-PARTY-NOTICES.md) and [attribution](OPEN-SOURCE-ATTRIBUTION.md). The [provenance exceptions](THIRD-PARTY-PROVENANCE-EXCEPTIONS.md) record the owner-approved scope for the locked scroll-bar dependency.
+Project-owned Workbench code uses the [MIT License](LICENSE), copyright 2026 kurikiwoods-coder. Third-party components and adapted materials retain their applicable terms. [Third-party notices](THIRD-PARTY-NOTICES.md) · [Provenance exceptions](THIRD-PARTY-PROVENANCE-EXCEPTIONS.md)
+
+## Acknowledgements
+
+The documentation uses Astro Starlight and Mermaid and follows Diátaxis. Workflows from agent-docs and doc-superpowers and structural ideas from Best-README-Template informed the presentation. The community policy adapts Contributor Covenant 2.1. [Documentation provenance](docs-site/upstream-skills-provenance.md) · [Open-source attribution](OPEN-SOURCE-ATTRIBUTION.md)

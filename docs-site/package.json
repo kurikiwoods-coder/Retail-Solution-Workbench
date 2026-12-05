@@ -1,0 +1,40 @@
+{
+  "name": "retail-solution-workbench-docs",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "26.14.0", "npm": "11.21.3" },
+  "packageManager": "npm@11.21.3",
+  "scripts": {
+    "dev": "npm run diagrams && astro dev",
+    "build": "npm run diagrams && astro build",
+    "preview": "astro preview",
+    "lint": "markdownlint-cli2",
+    "diagrams": "node scripts/render-diagrams.mjs",
+    "freshness": "node scripts/freshness.mjs",
+    "freshness:refresh": "node scripts/freshness.mjs --refresh",
+    "generate:reference": "node scripts/reference.mjs",
+    "check:reference": "node scripts/reference.mjs --check",
+    "check:site": "node scripts/check-site.mjs",
+    "check:external": "node scripts/check-site.mjs --external",
+    "check:browser": "node scripts/check-browser.mjs",
+    "verify": "npm run lint && npm run freshness && npm run build && npm run check:site && npm run check:browser"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "7.3.10",
+    "@astrojs/starlight": "0.43.2",
+    "@fontsource-variable/inter": "5.3.0",
+    "astro": "7.4.14",
+    "sharp": "0.35.6"
+  },
+  "devDependencies": {
+    "@apidevtools/swagger-parser": "13.1.0",
+    "@axe-core/playwright": "4.14.1",
+    "cheerio": "1.2.0",
+    "esbuild": "0.28.2",
+    "markdownlint-cli2": "0.24.2",
+    "mermaid": "12.4.1",
+    "playwright-core": "1.65.2",
+    "yaml": "2.9.1"
+  }
+}

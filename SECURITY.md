@@ -1,3 +1,5 @@
+English | [简体中文](SECURITY.zh-CN.md)
+
 # Security
 
 ## Supported versions
@@ -12,7 +14,7 @@ Node.js announced a separate High-severity issue for the 24.x release line on De
 
 ## Report a vulnerability
 
-During owner review, send findings privately to the project owner through your existing contact channel. After the public repository opens and private vulnerability reporting is enabled, use **Security → Advisories → Report a vulnerability** in that repository. Keep vulnerability details out of public issues while the report is reviewed.
+Use **Report a vulnerability** on the repository security page if the option is available. Otherwise, contact the project owner through an existing private channel. If you lack a private channel, ask for a security contact in a GitHub issue and include no vulnerability details. Keep those details out of public issues, discussions, and pull requests. Use [Support](SUPPORT.md) for ordinary setup and workflow questions.
 
 Include the candidate version or commit, Windows and runtime versions, affected feature, observed impact and relevant sanitized logs. Omit credentials, customer data, personal paths and database contents. The owner can confirm the report, coordinate remediation and agree on disclosure timing in the private conversation.
 

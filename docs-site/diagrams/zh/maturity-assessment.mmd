@@ -1,0 +1,17 @@
+---
+title: 基于证据的成熟度评估
+---
+flowchart TB
+  Rubric["当前量表版本及维度权重"]
+  Evidence["关联到各个答案的证据"]
+  Responses["适用题项、数字答案与未知项"]
+  Scores["根据数字答案计算加权得分"]
+  Coverage["计算已回答题数占适用题数的比例"]
+  Revision["将量表、答案和结果保存为评估修订"]
+  Rubric --> Responses
+  Evidence --> Responses
+  Responses --> Scores
+  Responses --> Coverage
+  Rubric --> Scores
+  Scores --> Revision
+  Coverage --> Revision

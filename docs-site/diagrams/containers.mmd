@@ -1,0 +1,8 @@
+flowchart TB
+  Operator["Retail solution consultant"]
+  Browser["React and TypeScript UI<br/>Browser container"]
+  Api["Python application<br/>FastAPI and production static assets"]
+  Store[("SQLite<br/>Workbench database")]
+  Operator -->|Uses| Browser
+  Browser -->|Requests UI assets and JSON over one loopback origin| Api
+  Api -->|Reads and writes scoped records| Store

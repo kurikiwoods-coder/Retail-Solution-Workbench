@@ -1,3 +1,5 @@
+English | [简体中文](OPEN-SOURCE-ATTRIBUTION.zh-CN.md)
+
 # Open-source attribution
 
 The MIT license at the repository root covers original Workbench code, copyright (c) 2026 kurikiwoods-coder. Each reused component retains its existing copyright and license terms. See [project license](LICENSE) and [third-party notices](THIRD-PARTY-NOTICES.md).
