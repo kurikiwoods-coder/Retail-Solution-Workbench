@@ -2,7 +2,7 @@
 
 A local workbench for retail ERP presales. Turn discovery evidence into traceable requirements, Fit-Gap decisions, financial scenarios and reviewed proposals.
 
-> **Early Public Preview.** Supports a single user on Windows 11 x64, with the UI and API on the local loopback interface. Use trusted inputs and keep the API local. Production deployment is outside the support scope. Active security and Windows runtime checks remain under review. [Security and runtime notices](SECURITY.md)
+> **Public Preview.** Retail Solution Workbench is a personal open-source project for an engineering portfolio and demonstrations. It supports single-user local operation on Windows 11 x64 and binds to the loopback interface. Use trusted input files only. This preview is not production-ready and must not be deployed on the public internet. Some active security scenarios remain untested. See [security and runtime notices](SECURITY.md) and [Windows installation](docs/INSTALLATION.md).
 
 ![Retail Solution Workbench showing a synthetic retail project and its process revision](docs-site/src/assets/workbench-process.png)
 

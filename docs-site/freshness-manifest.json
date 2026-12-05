@@ -2,7 +2,7 @@
   "index": {
     "docs-site/src/content/docs/index.md": "41142cb3f57fe828c65613b54ef55e7d0ee652fa5a6820501461b01727b5bac9",
     "LICENSE": "8c070d5e57c10fb18003d45415894d26a96c314391aaa7c8b62eb86341dddb9c",
-    "README.md": "c9e84658b0a8c095457f8e111badff05e1c79429299b7d3666fa5856cf0b99bb",
+    "README.md": "cc7cc5b20bfc10e7f85e6bf3ba9118bb3377541046a77762d706fe81c662acea",
     "SECURITY.md": "aec1c29c106b082fe35dc65c6bcd5f886b8f1ef9bdc16a14cf4584485a701dd2",
     "docs-site/public/product/approved-report.png": "1b38e915bd23e98227544a0981fc588a0f60f1ce2922a4e2c9ad2acfa6b6a440",
     "docs-site/public/product/value-scenario.png": "52c73906bed7ff6cd7f8b432da103cfd3cba595dbffa95122f3ea124158ae1be",
@@ -278,7 +278,7 @@
     "docs-site/src/content/docs/project/preview.md": "e284c0fe5379f10a5d4b2e5ef104c44053c2bb012f839e760a89d3fa661efb4e",
     "CHANGELOG.md": "1c0f53efe6e290fb34ea19d9f665bf05f7bfb0e6b7e0924d4e377a56f95140d8",
     "LICENSE": "8c070d5e57c10fb18003d45415894d26a96c314391aaa7c8b62eb86341dddb9c",
-    "README.md": "c9e84658b0a8c095457f8e111badff05e1c79429299b7d3666fa5856cf0b99bb",
+    "README.md": "cc7cc5b20bfc10e7f85e6bf3ba9118bb3377541046a77762d706fe81c662acea",
     "SECURITY.md": "aec1c29c106b082fe35dc65c6bcd5f886b8f1ef9bdc16a14cf4584485a701dd2",
     "THIRD-PARTY-NOTICES.md": "7a0721ea277229669ffaf67bc43851e453c7381b90fd0b47be6c9543c7c96398",
     "THIRD-PARTY-PROVENANCE-EXCEPTIONS.md": "f4416d9d937f28a96dfa735dd92542955895c91cf5df79ec7c47a975476a4740",
@@ -295,7 +295,7 @@
   "zh/index": {
     "docs-site/src/content/docs/zh/index.md": "43c3ad5c53c0a188cffc2c904be72d7861520246d34d2084f38b0d2ade7856da",
     "LICENSE": "8c070d5e57c10fb18003d45415894d26a96c314391aaa7c8b62eb86341dddb9c",
-    "README.md": "c9e84658b0a8c095457f8e111badff05e1c79429299b7d3666fa5856cf0b99bb",
+    "README.md": "cc7cc5b20bfc10e7f85e6bf3ba9118bb3377541046a77762d706fe81c662acea",
     "SECURITY.md": "aec1c29c106b082fe35dc65c6bcd5f886b8f1ef9bdc16a14cf4584485a701dd2",
     "docs-site/public/product/approved-report.png": "1b38e915bd23e98227544a0981fc588a0f60f1ce2922a4e2c9ad2acfa6b6a440",
     "docs-site/public/product/value-scenario.png": "52c73906bed7ff6cd7f8b432da103cfd3cba595dbffa95122f3ea124158ae1be",
