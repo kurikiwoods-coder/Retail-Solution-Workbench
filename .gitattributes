@@ -1,0 +1,9 @@
+docs/PRD_V1.1.md -text
+docs/DEVELOPMENT_POLICY.md -text
+docs/M00_CODEX_PROMPT.md -text
+docs/baseline/** -text
+evidence/m00/** -text
+evidence/m05/http/reports/** -text
+apps/web/public/licenses/*.txt -text
+evidence/qa/** -text
+evidence/p0-qa/** -text

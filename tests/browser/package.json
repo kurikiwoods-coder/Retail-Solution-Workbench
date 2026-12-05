@@ -1,0 +1,22 @@
+{
+  "name": "retail-workbench-browser-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "m01": "node m01.mjs",
+    "m02": "node m02.mjs",
+    "m02:api": "node m02-api.mjs",
+    "m03": "node m03.mjs",
+    "m03:api": "node m03-api.mjs",
+    "m04": "node m04.mjs",
+    "m04:api": "node m04-api.mjs",
+    "m05": "node m05.mjs",
+    "m05:api": "node m05-api.mjs",
+    "m06": "node m06.mjs",
+    "m07": "node m07.mjs",
+    "m08": "node m08.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.65.2"
+  }
+}

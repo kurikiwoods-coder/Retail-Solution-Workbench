@@ -1,0 +1,32 @@
+{
+  "python": {
+    "version": "3.14.10",
+    "url": "https://www.python.org/ftp/python/3.14.10/python-3.14.10-embed-amd64.zip",
+    "algorithm": "SHA256",
+    "digest": "90905e64a840557d8c1bc4f5b74db3d7ee85e3ffb217611cac1c7813acea4159"
+  },
+  "sqlite": {
+    "version": "3.54.1",
+    "url": "https://www.sqlite.org/2026/sqlite-dll-win-x64-3540100.zip",
+    "algorithm": "SHA3-256",
+    "digest": "c2d09c8babb9399277055c057c97a53f1ffd7c5f11d0c1f2118ffdfa39f2daa4"
+  },
+  "pip": {
+    "version": "26.3",
+    "url": "https://files.pythonhosted.org/packages/07/25/ee8c38ae72d66b844ce8eb9711ba905dba21ca1a8a0c960057c41cd23337/pip-26.3-py3-none-any.whl",
+    "algorithm": "SHA256",
+    "digest": "f3b60b20ffaadd4415ed7957212a38ac63fa4c5fa375bd0f4a797777940fad13"
+  },
+  "node": {
+    "version": "24.23.0",
+    "url": "https://nodejs.org/dist/v24.23.0/node-v24.23.0-win-x64.zip",
+    "algorithm": "SHA256",
+    "digest": "7f8cb5585b380e593928948c25f94dedea987f5f5a8d51fbbf3b2a1511cc8772"
+  },
+  "pnpm": {
+    "version": "12.23.0",
+    "url": "https://registry.npmjs.org/@pnpm/exe.win32-x64/-/exe.win32-x64-12.23.0.tgz",
+    "algorithm": "SHA512",
+    "digest": "3a76c1690590730df59b900f14d29c33c91d98ce87ee4f0ca1a3a70369b52ec5801d7ec064a07971d25f3708471817e45117305a4d5b9cc5c176596e8cc88217"
+  }
+}

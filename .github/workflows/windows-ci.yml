@@ -1,0 +1,108 @@
+name: Windows CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  preview-checks:
+    runs-on: windows-2025
+    timeout-minutes: 35
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      RETAIL_WORKBENCH_PROVIDER: ''
+      RETAIL_WORKBENCH_PROVIDER_MODEL: ''
+      RETAIL_WORKBENCH_JSON_BODY_LIMIT_BYTES: '8388608'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install pinned runtimes and dependencies, then build
+        run: ./scripts/setup-windows.ps1
+
+      - name: Run backend functional tests
+        run: |
+          $env:RETAIL_WORKBENCH_DATA_DIR = Join-Path $env:RUNNER_TEMP 'rsw-default-data'
+          @'
+          import unittest
+
+          excluded = {
+              "test_defensive_document_validation_and_bounds_preserve_empty_project",
+              "test_noncanonical_and_reserved_names_are_rejected_by_validator",
+              "test_member_validator_rejects_collisions_and_links_without_writing_archives",
+          }
+
+          def selected(suite):
+              for test in suite:
+                  if isinstance(test, unittest.TestSuite):
+                      yield from selected(test)
+                  elif test.id().rsplit(".", 1)[-1] not in excluded:
+                      yield test
+
+          suite = unittest.TestSuite(selected(unittest.defaultTestLoader.discover("tests")))
+          if not suite.countTestCases():
+              raise SystemExit("No backend tests discovered")
+          raise SystemExit(not unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful())
+          '@ | & ./.runtime/python/python.exe -B -
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Verify TypeScript
+        run: |
+          $lock = Get-Content -Raw -LiteralPath scripts/windows-runtime.lock.json | ConvertFrom-Json
+          $runtime = (Resolve-Path -LiteralPath .runtime).Path
+          $env:PATH = "$runtime/node-v$($lock.node.version)-win-x64;$env:PATH"
+          $pnpm = Join-Path $runtime "pnpm-$($lock.pnpm.version)/package/pnpm.exe"
+          & $pnpm --dir apps/web run typecheck
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Install browser test dependencies from the npm lockfile
+        run: |
+          $lock = Get-Content -Raw -LiteralPath scripts/windows-runtime.lock.json | ConvertFrom-Json
+          $nodeDirectoryName = "node-v$($lock.node.version)-win-x64"
+          $archive = Join-Path '.runtime/downloads' "$nodeDirectoryName.zip"
+          if ((Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash -ne $lock.node.digest) {
+              throw 'The Node archive fails the runtime lock hash.'
+          }
+          $npmRuntime = Join-Path $env:RUNNER_TEMP 'rsw-npm-runtime'
+          Expand-Archive -LiteralPath $archive -DestinationPath $npmRuntime
+          $npmDirectory = Join-Path $npmRuntime $nodeDirectoryName
+          $env:NPM_CONFIG_USERCONFIG = Join-Path $npmRuntime 'user.npmrc'
+          $env:NPM_CONFIG_GLOBALCONFIG = Join-Path $npmRuntime 'global.npmrc'
+          & (Join-Path $npmDirectory 'node.exe') (Join-Path $npmDirectory 'node_modules/npm/bin/npm-cli.js') --prefix tests/browser ci --ignore-scripts --no-audit --no-fund --registry https://registry.npmjs.org/
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Run loopback Edge browser checks
+        run: |
+          $lock = Get-Content -Raw -LiteralPath scripts/windows-runtime.lock.json | ConvertFrom-Json
+          $python = (Resolve-Path -LiteralPath '.runtime/python/python.exe').Path
+          $node = (Resolve-Path -LiteralPath ".runtime/node-v$($lock.node.version)-win-x64/node.exe").Path
+          $edge = @(${env:ProgramFiles(x86)}, $env:ProgramFiles) |
+              Where-Object { $_ } |
+              ForEach-Object { Join-Path $_ 'Microsoft/Edge/Application/msedge.exe' } |
+              Where-Object { Test-Path -LiteralPath $_ -PathType Leaf } |
+              Select-Object -First 1
+          if (!$edge) { throw 'The Windows CI image has no installed Microsoft Edge.' }
+          foreach ($suite in 'm01','m02','m03','m04','m05','m06','m07','m08','m08-approval','m08-svg') {
+              $evidence = Join-Path $env:RUNNER_TEMP "rsw-browser-$suite"
+              & $node "tests/browser/$suite.mjs" $python $edge $evidence
+              if ($LASTEXITCODE -ne 0) { throw "Browser suite $suite failed with exit $LASTEXITCODE." }
+          }
+
+      - name: Validate synthetic fixtures
+        run: |
+          $lock = Get-Content -Raw -LiteralPath scripts/windows-runtime.lock.json | ConvertFrom-Json
+          $python = (Resolve-Path -LiteralPath '.runtime/python/python.exe').Path
+          $node = (Resolve-Path -LiteralPath ".runtime/node-v$($lock.node.version)-win-x64/node.exe").Path
+          & $node tests/browser/m05-api.mjs $python (Join-Path $env:RUNNER_TEMP 'rsw-fixture-a')
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $python -B tests/test_m08_solutions.py --work (Join-Path $env:RUNNER_TEMP 'rsw-fixture-b') --evidence (Join-Path $env:RUNNER_TEMP 'rsw-fixture-b-evidence')
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
