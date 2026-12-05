@@ -1,3 +1,5 @@
+English | [简体中文](INSTALLATION.zh-CN.md)
+
 # Installation and recovery
 
 ## Windows

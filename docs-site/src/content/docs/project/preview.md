@@ -1,43 +1,41 @@
 ---
-title: Preview, support and licensing
-description: Check the supported platform, preview boundaries, security reporting and software notices.
+title: 预览范围、支持与许可
+description: 了解支持平台、公开预览使用边界、安全报告与软件声明。
 ---
 
-## What the preview covers
+## 预览支持范围
 
-Retail Solution Workbench is a source preview for retail ERP presales and solution design. The supported installation scope is Windows 11 x64 with the [documented pinned runtime](../../start/installation/), a single local user, and a loopback-bound application. Use trusted inputs. Production deployment and direct public internet access are outside the support scope.
+工作台是面向零售 ERP 售前与方案设计的源码预览。支持 Windows 11 x64、[文档指定的锁定运行时](../../start/installation/)、本地单人和回环访问。请使用可信输入。生产部署及直接暴露于公网超出支持范围。
 
-| Environment | Status |
+| 环境 | 状态 |
 | --- | --- |
-| Windows 11 x64 with a short, writable checkout | Supported preview configuration. |
-| Windows Server hosted application CI | Engineering verification environment. |
-| Linux and WSL | Engineering regression environment outside the supported end-user installation scope. |
-| Other platforms and Windows restoration with OS long-path policy enabled | Not verified for end-user support. |
+| Windows 11 x64，使用短且可写的检出路径 | 支持的预览配置。 |
+| 托管 Windows Server 应用 CI | 工程验证环境。 |
+| Linux 和 WSL | 工程回归环境，超出终端用户安装支持范围。 |
+| 其他平台及启用系统长路径策略的 Windows 恢复 | 终端用户支持尚未验证。 |
 
-## Preview scope and next decisions
+## 当前工作流与后续决定
 
-The preview contains the implemented discovery, maturity, Fit-Gap, value, knowledge, traceability, process, report and solution workflows. The repository [changelog](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/CHANGELOG.md) records the source snapshot and hardening changes under **Unreleased**. The [roadmap](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/ROADMAP.md) records priorities. There is no committed future feature schedule or stable release date. See [support](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/SUPPORT.md) for how to ask a question or report an issue.
+预览提供已实现的调研、成熟度、适配差距、价值测算、知识库、追溯、流程、报告和解决方案工作流。[更新日志](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/CHANGELOG.zh-CN.md)记录初始公开源码和加固变更。[路线图](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/ROADMAP.zh-CN.md)记录优先事项。功能时间表及稳定发布时间尚未承诺。[提问与问题报告](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/SUPPORT.zh-CN.md)
 
-CSV-06 passed in isolated LibreOffice Calc with the tested import settings. Fifteen other active archive, DOCX/XML, and SVG/HTML scenarios remain untested. The pinned Windows builds use OpenSSL 3.5.9. The application and documentation Node.js builds have unresolved vendor security concerns. See the [Public Preview limitations](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/docs/security/public-preview-limitations.md) for the tested scope, runtime versions and vendor references.
+CSV-06 在隔离 LibreOffice Calc 和已测导入设置下通过。其余 15 项主动归档、DOCX/XML 及 SVG/HTML 场景尚未测试。锁定的 Windows 构建使用 OpenSSL 3.5.9。应用与文档使用的 Node.js 构建仍有厂商安全事项待解决。[预览限制、运行时与厂商来源](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/docs/security/public-preview-limitations.zh-CN.md)
 
-## Frequently asked questions
+## 常见问题
 
-**Do I need an AI provider?** No. The Workbench supports manual discovery and local knowledge search with the provider unset. The optional workflow sends eligible citation context to a locally configured Ollama endpoint and retains human review.
+**需要 AI 提供方吗？** 手动调研和本地知识搜索无需配置提供方。可选工作流把符合条件的引文上下文发送到本机配置的 Ollama，并保留人工审核。
 
-**Where are the records stored?** The application uses `workbench.sqlite3` in the selected data directory. The CLI exports a checked backup with a separate SHA-256 sidecar. Protect both files.
+**记录存在哪里？** 应用在所选目录使用 `workbench.sqlite3`。CLI 导出经核验的备份并生成单独的 SHA-256 旁车。两份文件均需保护。
 
-**Can I share an approved export?** Share only records you are authorized to distribute. Preserve the artifact's version and digest when you need to verify the exact file.
+**可以分享已获批导出吗？** 仅分发你有权分享的记录。保留版本与摘要可核验原始字节。
 
-**Is this ready for production or internet hosting?** The current scope is the Windows 11 x64 single-user loopback preview. Keep the API private and use only trusted inputs.
+**可用于生产或公网托管吗？** 当前范围是 Windows 11 x64 的单人回环预览。保持 API 私有并仅使用可信输入。
 
-## Security reporting
+## 安全问题报告
 
-Send findings privately to the project owner through the existing contact channel when one is available. If the repository enables private vulnerability reporting, use **Security → Advisories**. See the [security policy](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/SECURITY.md) for contact options. Include the affected version or commit, runtime, feature and sanitized observations. Keep customer data, credentials and local paths out of reports.
+如已有私下联系渠道，请向项目负责人报告。若仓库启用私密漏洞报告，可在 **Security → Advisories** 中使用。[安全策略](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/SECURITY.zh-CN.md)列有联系方式。请提供受影响的版本或提交、运行时、功能与脱敏后的观察结果。请勿附带客户数据、凭据或本机路径。
 
-## License and attribution
+## 许可和归属
 
-Project-owned source uses the MIT License, copyright 2026 kurikiwoods-coder. Dependencies retain their notices and attribution. The repository includes a package-specific owner-approved exception for the exact source revision mapping of `react-remove-scroll-bar@2.3.8`.
+项目自有源码采用 MIT，版权为 2026 kurikiwoods-coder。依赖保留其通知与归属。对于 `react-remove-scroll-bar@2.3.8` 的精确源码修订映射，仓库记录了经负责人批准的特定例外。
 
-Records: [MIT license](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/LICENSE) · [third-party notices](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/THIRD-PARTY-NOTICES.md) · [provenance exception](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/THIRD-PARTY-PROVENANCE-EXCEPTIONS.md) · [security and runtime notices](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/SECURITY.md).
-
-[Documentation website notices](/Retail-Solution-Workbench/licenses/README.txt).
+[MIT 许可证](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/LICENSE) · [第三方通知](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/THIRD-PARTY-NOTICES.zh-CN.md) · [溯源例外](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/THIRD-PARTY-PROVENANCE-EXCEPTIONS.zh-CN.md) · [安全与运行时说明](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/SECURITY.zh-CN.md) · [文档站声明](/Retail-Solution-Workbench/licenses/README.zh-CN.txt)

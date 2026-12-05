@@ -1,3 +1,5 @@
+English | [简体中文](public-preview-limitations.zh-CN.md)
+
 # Public Preview limitations
 
 Retail Solution Workbench is a personal open-source portfolio project for retail ERP presales and solution design. The supported setup is Windows 11 x64 for a single user on one workstation, with the UI and API bound to the local loopback interface. Use trusted local inputs. Keep the API off the public internet and use this preview for local development, testing, and demonstrations. Production deployment is outside the support scope.

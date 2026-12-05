@@ -1,5 +1,7 @@
 # Architecture
 
+English | [简体中文](ARCHITECTURE.zh-CN.md)
+
 One Python process serves a React and TypeScript UI compiled by Vite, and a FastAPI JSON API under `/api/v1`. Both use loopback and share the same origin in the built application. The frontend controls presentation, routing, locale and forms. Domain validation, calculations, approval and report rendering live on the server. The Windows build includes notices under `dist/licenses/`.
 
 | Directory | Responsibility |

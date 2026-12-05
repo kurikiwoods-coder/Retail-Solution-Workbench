@@ -1,11 +1,11 @@
 ---
-title: Back up and restore data
-description: Create a checked SQLite snapshot and restore it to a fresh data directory.
+title: 备份与恢复数据
+description: 创建并核验 SQLite 快照，将备份恢复到新的数据目录。
 ---
 
-Run the following commands from the application source root after [Windows installation](../../start/installation/). Choose a private backup location and a fresh restore data directory. Use the [backup and recovery tutorial](../../tutorial/backup-recovery/) for a practice run with a synthetic document.
+完成 [Windows 安装](../../start/installation/)后，在应用源码根目录运行命令。选用私有备份位置和新的恢复数据目录。可先用合成文档跟做[备份与恢复教程](../../tutorial/backup-recovery/)。
 
-## Create and check a backup
+## 创建并检查备份
 
 ```powershell
 $python = './.runtime/python/python.exe'
@@ -13,9 +13,9 @@ $python = './.runtime/python/python.exe'
 & $python -B -m apps.api backup --data-dir ./workbench-data --destination ./backups/pilot.sqlite3
 ```
 
-Keep `pilot.sqlite3` and `pilot.sqlite3.sha256` together. The backup command uses SQLite's backup API, inspects the snapshot and calculates its digest. It refuses to publish over an existing backup or sidecar. The digest checks file integrity and does not establish who created the backup. Store both files with the same privacy controls as the original data. The snapshot contains uploaded knowledge attachments and stored artifact bytes in SQLite. Keep any source files or downloads stored elsewhere separately.
+将 `pilot.sqlite3` 与 `pilot.sqlite3.sha256` 放在一起。命令通过 SQLite 备份 API 创建快照，检查快照并计算摘要，拒绝覆盖已有备份或旁车。摘要用于核验文件完整性，无法证明备份创建者身份。两份文件的隐私保护级别与原数据相同。快照包含 SQLite 中已上传的知识附件和已保存的工件字节，另存的源文件与下载文件需要单独备份。
 
-## Restore and inspect the copy
+## 恢复并检查副本
 
 ```powershell
 & $python -B -m apps.api restore --source ./backups/pilot.sqlite3 --data-dir ./restored-pilot
@@ -23,6 +23,6 @@ Keep `pilot.sqlite3` and `pilot.sqlite3.sha256` together. The backup command use
 ./scripts/start-windows.ps1 -DataDir ./restored-pilot -Port 8766
 ```
 
-The restore reads a bounded sidecar, copies the database into staging, verifies the SHA-256, checks and migrates the staged database, then publishes it. The command requires a data directory that does not exist. Open [http://127.0.0.1:8766/](http://127.0.0.1:8766/) and check the expected projects and records. If you uploaded a knowledge attachment, repeat a known search and confirm the expected document and revision. On failure, read the CLI error and verify that the selected backup and sidecar match before trying again.
+恢复命令对旁车执行有界读取，将数据库复制到暂存区，校验 SHA-256，检查并迁移暂存库，再写入正式恢复路径。目标数据目录必须不存在。打开 [http://127.0.0.1:8766/](http://127.0.0.1:8766/) 检查项目和记录。若上传过知识附件，重跑已知查询并核对文档和修订。恢复失败时先阅读 CLI 错误，核对备份与旁车是否配对。
 
-Source and verification: [backup and restore implementation](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/core/backup.py) · [database checks](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/core/database.py) · [checksum regression](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/tests/test_backup_sidecar.py) · [solution fixture and recovery](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/tests/test_m08_solutions.py).
+核验：[备份和恢复源码](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/core/backup.py) · [数据库检查](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/core/database.py) · [摘要回归](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/tests/test_backup_sidecar.py) · [方案与恢复用例](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/tests/test_m08_solutions.py)

@@ -1,3 +1,5 @@
+English | [简体中文](USER-GUIDE.zh-CN.md)
+
 # User guide
 
 1. Create a customer and a scoped project. Record stakeholders and discovery sources in the project.
@@ -10,6 +12,6 @@
 8. Review and approve exports from the current inputs. If source revisions change, review the stale output and generate a fresh draft.
 9. Download the format available for that artifact. Keep the resulting file hash with the report when sharing an approved snapshot.
 
-For a repeatable demonstration, use the synthetic Fixture A and Fixture B runners described in [CONTRIBUTING.md](../CONTRIBUTING.md). They create disposable data rather than importing customer records.
+For a repeatable demonstration, use the synthetic Fixture A and Fixture B runners described in the [development guide](../DEVELOPMENT.md). They create disposable data rather than importing customer records.
 
 Historical acceptance retained two sets of Fixture A exports with verified digests. The original HTTP session database is unavailable. A new Fixture A run validates today's workflow with new synthetic data.

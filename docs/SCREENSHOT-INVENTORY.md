@@ -1,3 +1,5 @@
+English | [简体中文](SCREENSHOT-INVENTORY.zh-CN.md)
+
 # Synthetic demonstration screenshots
 
 All nine screenshots show the packaged Retail Solution Workbench in Microsoft Edge. Each workflow starts with a fresh database and creates synthetic records through the local API or UI. The browser tests block off-origin requests. The original viewport captures are 1440 × 960.

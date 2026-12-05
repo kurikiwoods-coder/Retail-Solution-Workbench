@@ -1,27 +1,27 @@
 ---
-title: Develop and contribute
-description: Set up the engineering environment, understand the repository and test changes with disposable data.
+title: 开发与贡献
+description: 配置工程环境，了解仓库结构，并用一次性数据测试变更。
 ---
 
-Start with the repository's [contribution process](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/CONTRIBUTING.md) and [development commands](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/DEVELOPMENT.md). Read the [code of conduct](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/CODE_OF_CONDUCT.md) before contributing.
+先阅读[贡献流程](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/CONTRIBUTING.zh-CN.md)、[开发命令](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/DEVELOPMENT.zh-CN.md)和[行为准则](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/CODE_OF_CONDUCT.zh-CN.md)。
 
-## Development environment
+## 开发环境
 
-Start with the [pinned application setup](../../start/installation/) on Windows 11 x64. Build and test from a short checkout path and use synthetic data in separate disposable directories. Keep application dependencies and documentation tools in their respective lockfiles.
+在 Windows 11 x64 上完成[锁定的应用安装](../../start/installation/)。在短路径下构建和测试，为合成数据准备单独的一次性目录。应用与文档工具分别使用各自的锁文件。
 
-| Path | Responsibility |
+| 路径 | 职责 |
 | --- | --- |
-| `apps/web/` | React and TypeScript routes, forms, locale, accessibility and typed HTTP client. |
-| `apps/api/` | FastAPI application assembly, configuration and routers, plus the local CLI. |
-| `core/` | Domain validation, transactions, revisions, search, artifact rendering and backup. |
-| `migrations/` | Numbered SQLite migrations. |
-| `tests/` | Backend regression and loopback API/browser checks. |
-| `scripts/` | Windows runtime setup, startup and local archive utilities. |
-| `docs-site/` | Documentation application, content, references and quality checks. |
+| `apps/web/` | React、TypeScript 路由、表单、语言、可访问性和类型化 HTTP 客户端。 |
+| `apps/api/` | FastAPI 应用装配、配置、路由和本地 CLI。 |
+| `core/` | 领域校验、事务、修订、搜索、工件生成和备份。 |
+| `migrations/` | 编号 SQLite 迁移。 |
+| `tests/` | 后端回归与本机 API、浏览器测试。 |
+| `scripts/` | Windows 运行时安装、启动及本地归档工具。 |
+| `docs-site/` | 文档应用、页面、参考产物和质量检查。 |
 
-## Work on the backend, frontend or schema
+## 修改后端、前端或模式
 
-Keep input validation and persistence changes aligned with the router contract and its affected UI forms. Use the pinned Python executable for backend work. Before running frontend commands independently from setup, put the pinned Node installation on the current PowerShell process's PATH and invoke the pinned pnpm executable.
+保持输入校验和持久化与路由契约、受影响的界面表单一致。后端使用锁定 Python。单独运行前端命令前，将锁定 Node 的路径加到当前 PowerShell 的 PATH，并使用锁定的 pnpm。
 
 ```powershell
 $python = './.runtime/python/python.exe'
@@ -36,20 +36,20 @@ $pnpm = Join-Path $runtime "pnpm-$($lock.pnpm.version)/package/pnpm.exe"
 & $pnpm --dir apps/web run build
 ```
 
-For a schema change, add the next numbered migration and validate fresh initialization and upgrade with disposable data. Check data preservation, integrity and foreign keys, and verify that backup and restore work with the changed schema. Update the database reference and ERD when their underlying evidence changes.
+模式变更使用下一编号迁移，用一次性数据验证全新初始化、升级、数据保留、完整性、外键、备份和恢复。底层依据变化时更新数据库参考和 ERD。
 
-## Test the complete workflow
+## 测试完整工作流
 
-Install the browser test dependencies from their separate npm lockfile and use the installed Edge browser. Build the frontend before running the loopback suites. Give each runner a fresh evidence directory.
+按独立 npm 锁文件安装浏览器测试依赖并使用本机 Edge。运行回环测试前先构建前端，每个 runner 使用新的证据目录。
 
-- Use Fixture A to verify discovery, maturity, Fit-Gap, financial calculations and reports.
-- Run Fixture B to verify process revisions, solution proposal approval, downloads and recovery.
-- Base contributing claims on the test you ran. Keep reported limitations when a test or environment is unavailable.
+- 合成 Fixture A 验证调研、成熟度、适配差距、财务计算及报告。
+- 合成 Fixture B 验证流程修订、提案审批、下载与恢复。
+- 报告实际执行的范围，注明不可运行的测试与环境限制。
 
-The Windows application CI installs pinned runtimes and dependencies, runs backend functional and browser suites, builds and typechecks the frontend, and validates both synthetic fixtures. The docs workflow runs the documentation checks independently. See the repository scripts for exact commands.
+Windows 应用 CI 安装锁定的运行时和依赖，执行后端功能、浏览器、前端类型与构建，并验证两套合成数据。文档工作流独立运行文档检查。具体命令见仓库脚本。
 
-## Update evidence and documentation with a change
+## 随变更更新证据和文档
 
-For public behavior, workflow, API, schema, configuration, installation or security changes, use the repository documentation skill and impact assessment. Update the affected pages, diagrams and evidence links. Regenerate affected references, run the docs checks, and review the built pages. In the proposed change include verification steps, any migration or compatibility considerations, and any claimed behavior that still needs verification.
+涉及公开行为、工作流、API、数据库、配置、安装或安全时，按项目文档技能进行影响评估。更新受影响的中英文页面、示意图和证据链接，重新生成相关引用并检查构建产物。提交说明包含验证步骤、迁移或兼容性影响，以及仍待验证的声明。
 
-Source and commands: [contributing guide](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/CONTRIBUTING.md) · [browser test guide](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/tests/browser/README.md) · [Windows CI](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/.github/workflows/windows-ci.yml) · [Fixture B runner](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/tests/test_m08_solutions.py).
+[贡献指南](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/CONTRIBUTING.zh-CN.md) · [浏览器测试](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/tests/browser/README.zh-CN.md) · [Windows CI](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/.github/workflows/windows-ci.yml) · [Fixture B 命令](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/tests/test_m08_solutions.py)

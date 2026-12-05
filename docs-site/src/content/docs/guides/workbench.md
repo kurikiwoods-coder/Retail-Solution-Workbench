@@ -1,38 +1,38 @@
 ---
-title: Run Workbench operations
-description: Create and scope projects, record evidence, review requirements, and generate versioned outputs.
+title: 工作台操作指南
+description: 创建并配置项目、记录证据、评审需求并生成带版本的输出。
 ---
 
-## Create and configure a project
+## 创建并配置项目
 
-Open **Projects** and select **New project**. Enter a name and create the record. Select **Open project**, then **Edit project** to configure its customer, scope, exclusions, store count, systems and assumptions. Add stakeholders from the project detail. Archived records can be reviewed with **Show archived** where offered by the directory. Always check the active project before making changes.
+打开**项目**，选择**新建项目**。输入名称并创建。选**打开项目**，再选**编辑项目**，配置客户、范围、排除项、门店数量、系统和假设。从项目详情添加干系人。列表若提供**显示已归档**，可查看归档记录。编辑前先确认当前项目。
 
-## Score retail maturity
+## 评估零售成熟度
 
-In **Discovery**, record the source and an evidence item that names a locator against a source revision. In **Maturity assessment**, select the rubric version and save an assessment with answers and evidence. Use **Unknown** for applicable items with insufficient evidence and **Not applicable** for excluded items. Review the coverage alongside the score. A rubric revision records new questions or weights for subsequent work while earlier assessments retain their rubric references.
+在**调研**中登记来源，并为某个来源修订创建带定位信息的证据。在**成熟度评估**中选择量表版本，录入答案与证据并保存。适用但证据不足的项目选**未知**，排除项选**不适用**。同时核对得分与覆盖率。调整问题或权重时创建新量表修订，历史评估保留原量表引用。
 
-## Capture requirements and review traceability
+## 登记需求并核对追溯
 
-In **Requirements**, enter a statement, category, priority, acceptance criterion and scope status. Link evidence from the active project. Use **Revise requirement** when the wording or decision changes so the stable identifier survives. In **Traceability**, add links between the relevant revisions, inspect downstream impact and export an SDoc snapshot when a tool-readable record is required. Recheck historical references before treating them as current. Follow the [requirement traceability tutorial](../../tutorial/requirements/) to observe how a revision affects a Fit-Gap review and existing links.
+在**需求**中填写陈述、分类、优先级、验收标准和范围状态，关联当前项目的证据。修改需求时通过修订保留稳定标识。在**需求追溯**中建立相关修订之间的链接，查看下游影响，需要机器可读记录时导出 SDoc 快照。将历史引用作为当前依据前，先复核版本。[需求追溯教程](../../tutorial/requirements/)
 
-## Review Fit-Gap
+## 评审适配差距
 
-In **Capabilities**, record the product, module, product version and constraints. Attach a current discovery source and check the capability's validity and verification state. In **Fit-Gap**, add a candidate or inspect rule-based suggestions. Choose a classification, record a reviewer and decision, and mark a critical blocker where applicable. Confirm the denominator includes all in-scope requirements. Confirm an approved decision is still current before relying on it in a proposal.
+在**产品能力**中登记产品、模块、版本和约束，关联当前调研来源，核对有效性和核验状态。进入**适配差距**，添加候选项或查看基于规则的建议。选择分类，记录评审人和决定，必要时标记关键阻塞。核对分母是否包含全部范围内需求。提案引用前，确认获批决策仍有效。
 
-## Compare TCO and ROI
+## 比较 TCO 与 ROI
 
-In **Value scenarios**, enter a currency, horizon and assumptions. Give each Low, Base and High variant its costs and benefits. Review the cash-flow series, TCO, ROI and payback side by side. Inventory capital release appears separately. Create a revision when assumptions change. See [scoring and calculation methods](../../explanation/methods/) for the denominator and calculation rules. Use the [financial evaluation tutorial](../../tutorial/financial-evaluation/) to compare a steady payback calculation with an uneven cash-flow revision.
+在**价值测算**中输入币种、年限和假设，为 Low、Base 和 High 录入各自成本与收益。并排核对现金流、总拥有成本、投资回报率和回收期。库存资金释放单列。假设改变时新建修订。[评分与计算](../../explanation/methods/) · [财务评估练习](../../tutorial/financial-evaluation/)
 
-## Save processes and generate a proposal
+## 保存流程并生成提案
 
-In **Processes**, build an **AS-IS** or **TO-BE** graph by naming steps and connecting them with transitions. Link the appropriate requirement revisions and evidence to the steps. Save both current revisions and inspect their SVG previews. In **Solutions**, create a proposal draft and choose exactly one option as the recommendation. Add the scope, exclusions, assumptions, dependencies, risks, delivery plan and acceptance criteria. Link a capability to the proposal option only when a current approved Fit-Gap decision supports it without a critical blocker. If an input changed, make a fresh draft before approving.
+在**流程**中为 AS-IS 或 TO-BE 图命名步骤并添加转换，关联对应的需求修订与证据。保存两类当前流程修订并查看 SVG 预览。在**解决方案**中创建提案草稿，选择一个推荐选项，填写范围、排除项、假设、依赖、风险、交付计划与验收标准。只有当前获批的适配差距决策支持且没有关键阻塞时，在选项中引用该能力。输入变化后重新生成草稿再审批。
 
-## Create and export a report
+## 创建并导出报告
 
-In **Reports**, choose **Create draft report** and select the current assessment and scenario revisions. Add optional risks, one per line. Review the draft's Fit-Gap and provenance content, then approve it with a reviewer and reason. Choose CSV, Markdown or HTML from that report version. For solution proposals use the DOCX, HTML or process SVG links, and use **Traceability** for SDoc. Compare the downloaded bytes with the recorded digest before sharing an approved snapshot.
+在**报告**中创建草稿，选择当前成熟度评估及价值测算修订。可选风险每行一项。核对适配差距和来源后填写评审人和理由进行审批。从该报告版本下载 CSV、Markdown 或 HTML。提案提供 DOCX、HTML 或流程 SVG，需求追溯提供 SDoc。分享获批快照前，把下载文件的散列与记录对照。
 
-## Search project knowledge
+## 搜索项目知识
 
-In **Knowledge**, add a trusted text, Markdown or DOCX document, then search for a project term. Use a citation from a returned chunk to create evidence and keep its source revision. When the optional provider is configured, its generated candidates still need human review before promotion. Manual discovery and search work with the provider unset.
+在**知识库**中上传可信文本、Markdown 或 DOCX，然后搜索项目术语。根据返回文段的引文创建证据，保留来源修订。配置可选提供方后，生成候选仍需人工审核才可采纳。未配置提供方时可以手动调研与检索。
 
-Verification: [project views and sections](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/apps/web/src/project-detail.tsx) · [traceability browser test](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/tests/browser/m06.mjs) · [knowledge browser test](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/tests/browser/m07.mjs) · [proposal approval browser test](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/tests/browser/m08-approval.mjs).
+核验：[项目页面](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/apps/web/src/project-detail.tsx) · [追溯测试](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/tests/browser/m06.mjs) · [知识库测试](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/tests/browser/m07.mjs) · [提案审批测试](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/tests/browser/m08-approval.mjs)
