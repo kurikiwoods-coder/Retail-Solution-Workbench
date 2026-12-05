@@ -1,0 +1,21 @@
+---
+title: 财务测算方案计算
+---
+flowchart TB
+  Inputs["币种、期限及 Low、Base、High 方案假设"]
+  Cost["汇总初始及经常性成本得到总拥有成本"]
+  Benefits["汇总期限内的测算收益"]
+  Roi["总拥有成本为正时计算投资回报率"]
+  Payback["根据初始成本及年度净现金流计算回收期"]
+  Inventory["可选的库存资金释放单独列示"]
+  Revision["保存测算输入与结果的修订"]
+  Inputs --> Cost
+  Inputs --> Benefits
+  Cost --> Roi
+  Benefits --> Roi
+  Cost --> Payback
+  Benefits --> Payback
+  Inputs --> Inventory
+  Roi --> Revision
+  Payback --> Revision
+  Inventory --> Revision

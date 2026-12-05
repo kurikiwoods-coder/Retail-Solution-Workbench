@@ -1,0 +1,21 @@
+---
+title: Financial scenario calculations
+---
+flowchart TB
+  Inputs["Currency, horizon and Low, Base, High assumptions"]
+  Cost["Sum initial and recurring costs for TCO"]
+  Benefits["Sum modeled benefits over the horizon"]
+  Roi["ROI when TCO is positive"]
+  Payback["Payback from initial cost and annual net cash flows"]
+  Inventory["Optional inventory release, reported separately"]
+  Revision["Save scenario inputs and results in a revision"]
+  Inputs --> Cost
+  Inputs --> Benefits
+  Cost --> Roi
+  Benefits --> Roi
+  Cost --> Payback
+  Benefits --> Payback
+  Inputs --> Inventory
+  Roi --> Revision
+  Payback --> Revision
+  Inventory --> Revision

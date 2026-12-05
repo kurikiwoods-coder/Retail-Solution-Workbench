@@ -1,0 +1,17 @@
+---
+title: 需求追溯与适配差距评审
+---
+flowchart TB
+  Source["来源修订与证据定位"]
+  Requirement["具有稳定标识及当前修订的需求"]
+  Links["类型化追溯关系引用具体需求修订"]
+  Candidate["候选项关联受评审的需求和能力修订"]
+  Review["评审人记录决策和依据"]
+  Changed["被引用的输入变化后评审变为过期"]
+  Matrix["有效分类和项目覆盖率"]
+  Source --> Requirement
+  Requirement --> Links
+  Requirement --> Candidate --> Review
+  Review -->|当前已批准的决策| Matrix
+  Review -->|被引用的输入变化| Changed
+  Changed -->|有效分类为未知| Matrix

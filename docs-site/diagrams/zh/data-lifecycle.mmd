@@ -1,0 +1,26 @@
+---
+title: 项目数据生命周期
+---
+flowchart LR
+  Source["调研来源修订"]
+  Evidence["证据定位"]
+  Requirement["需求修订"]
+  Acceptance["成熟度评估"]
+  Review["适配差距评审"]
+  Value["价值测算修订"]
+  Maps["AS-IS 与 TO-BE 修订"]
+  Report["报告草稿"]
+  Proposal["提案草稿"]
+  Approval["经评审的成果版本<br/>附成果摘要"]
+  Source --> Evidence
+  Evidence --> Requirement
+  Evidence --> Acceptance
+  Requirement --> Review
+  Requirement --> Maps
+  Acceptance --> Report
+  Review --> Report
+  Value --> Report
+  Review --> Proposal
+  Maps --> Proposal
+  Report -->|复核后批准| Approval
+  Proposal -->|复核后批准| Approval

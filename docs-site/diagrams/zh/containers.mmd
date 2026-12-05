@@ -1,0 +1,11 @@
+---
+title: 工作台运行容器
+---
+flowchart LR
+  Operator["零售解决方案顾问"]
+  Browser["React 与 TypeScript 界面<br/>浏览器容器"]
+  Api["Python 应用<br/>FastAPI 和生产静态资源"]
+  Store[("SQLite<br/>工作台数据库")]
+  Operator -->|操作| Browser
+  Browser -->|从同一回环来源请求界面资源与 JSON| Api
+  Api -->|读写项目范围内的记录| Store

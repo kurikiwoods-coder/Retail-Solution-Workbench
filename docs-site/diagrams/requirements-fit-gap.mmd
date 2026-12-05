@@ -1,0 +1,17 @@
+---
+title: Requirement traceability and Fit-Gap review
+---
+flowchart TB
+  Source["Source revision and evidence locator"]
+  Requirement["Stable requirement with current revision"]
+  Links["Typed trace edges pin requirement revisions"]
+  Candidate["Candidate links reviewed requirement and capability revisions"]
+  Review["Reviewer records decision and rationale"]
+  Changed["Review marked stale when a pinned input changes"]
+  Matrix["Effective classification and project coverage"]
+  Source --> Requirement
+  Requirement --> Links
+  Requirement --> Candidate --> Review
+  Review -->|Current approved decision| Matrix
+  Review -->|Pinned input changes| Changed
+  Changed -->|Effective classification is Unknown| Matrix

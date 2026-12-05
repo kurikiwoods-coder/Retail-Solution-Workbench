@@ -1,0 +1,19 @@
+---
+title: SQLite 备份与恢复
+---
+sequenceDiagram
+  participant Operator as 操作人员
+  participant CLI as 工作台 CLI
+  participant Source as 源 SQLite 数据库
+  participant Files as 备份与 SHA-256 旁车
+  participant Stage as 临时 SQLite 副本
+  participant Target as 新数据目录
+  Operator->>CLI: backup
+  CLI->>Source: 检查并通过 SQLite 备份 API 生成快照
+  CLI->>Stage: 核验快照并计算 SHA-256
+  CLI->>Files: 写出快照与校验和
+  Operator->>CLI: restore
+  CLI->>Files: 有界读取校验和并复制快照
+  CLI->>Stage: 核对摘要、检查、迁移并再次核验
+  CLI->>Target: 写入已校验数据库
+  CLI-->>Operator: 返回完整性状态与源摘要

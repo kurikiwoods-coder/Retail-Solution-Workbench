@@ -1,0 +1,15 @@
+---
+title: 项目范围内的 API 写入
+---
+sequenceDiagram
+  participant UI as 工作台界面
+  participant API as FastAPI
+  participant Core as 领域服务
+  participant DB as SQLite
+  UI->>API: 向项目路由提交 JSON
+  API->>API: 检查本地来源、请求体与请求结构
+  API->>Core: 传递已验证的请求和项目 ID
+  Core->>DB: 解析项目相关记录并保存修订
+  DB-->>Core: 提交事务
+  Core-->>API: 返回已保存记录
+  API-->>UI: 发送 JSON 响应

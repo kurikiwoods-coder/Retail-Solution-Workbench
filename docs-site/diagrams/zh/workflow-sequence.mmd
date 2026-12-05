@@ -1,0 +1,21 @@
+---
+title: 零售售前工作流程
+---
+sequenceDiagram
+  participant User as 顾问
+  participant Web as 工作台界面
+  participant API as FastAPI 与领域模块
+  participant DB as SQLite
+  User->>Web: 记录调研证据和需求
+  Web->>API: 提交项目范围内的记录
+  API->>DB: 保存来源、证据与需求修订
+  User->>Web: 评估成熟度、评审适配差距并录入财务测算
+  Web->>API: 提交评估、决策与测算方案
+  API->>DB: 保存修订与结果快照
+  User->>Web: 保存流程图并创建输出草稿
+  Web->>API: 指定来源修订与方案选项
+  API->>DB: 保存版本化草稿和渲染文件
+  User->>Web: 批准当前草稿
+  Web->>API: 提交评审人和依据
+  API->>DB: 复核当前输入并保存批准版本
+  API-->>Web: 返回版本和成果元数据
