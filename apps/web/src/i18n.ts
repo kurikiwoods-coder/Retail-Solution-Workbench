@@ -1,4 +1,24 @@
+import { readPreference } from './preferences'
+
+export const localeNames = { 'zh-CN': '简体中文', 'en-US': 'English' } as const
+export type Locale = keyof typeof localeNames
+export const defaultLocale: Locale = 'zh-CN'
+
+export function resolveLocale(value: string): Locale {
+  return value === 'en-US' ? value : defaultLocale
+}
+
+export function currentLocale(): Locale {
+  return resolveLocale(document.documentElement.lang)
+}
+
+export function initializeLocale() {
+  document.documentElement.lang = resolveLocale(readPreference('locale'))
+}
+
 const english = {
+  close: 'Close',
+  documentLanguage: 'Document language',
   product: 'Retail Solution Workbench',
   skip: 'Skip to main content',
   mainNavigation: 'Main navigation',
@@ -83,9 +103,9 @@ const english = {
   pageNotFound: 'Page not found',
 } as const
 
-export type Locale = 'en-US' | 'zh-CN'
-
 const chinese: Record<keyof typeof english, string> = {
+  close: '关闭',
+  documentLanguage: '文档语言',
   product: '零售数字化售前咨询工作台',
   skip: '跳到主要内容',
   mainNavigation: '主导航',

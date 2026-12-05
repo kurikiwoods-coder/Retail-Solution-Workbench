@@ -1,3 +1,5 @@
+import { currentLocale, type Locale } from './i18n'
+
 export interface DirectoryRecord {
   id: string
   name: string
@@ -42,7 +44,9 @@ export const stakeholdersPath = (projectId: string) => `${projectPath(projectId)
 export const recordPath = (collection: string, id: string) => `${collection}/${encodeURIComponent(id)}`
 
 async function request<T>(path: string, options?: RequestInit): Promise<T> {
-  const response = await fetch(`/api/v1${path}`, options)
+  const headers = new Headers(options?.headers)
+  if (!headers.has('Accept-Language')) headers.set('Accept-Language', currentLocale())
+  const response = await fetch(`/api/v1${path}`, { ...options, headers })
   if (!response.ok) throw new ApiError(response.status)
   return response.json()
 }
@@ -63,10 +67,12 @@ export function getRecord<T>(path: string, signal: AbortSignal) {
   return request<T>(path, { signal })
 }
 
-export function writeRecord<T>(path: string, method: 'POST' | 'PATCH', body: object) {
+export function writeRecord<T>(path: string, method: 'POST' | 'PATCH', body: object, locale?: Locale) {
+  const headers = new Headers({ 'Content-Type': 'application/json' })
+  if (locale) headers.set('Accept-Language', locale)
   return request<T>(path, {
     method,
-    headers: { 'Content-Type': 'application/json' },
+    headers,
     body: JSON.stringify(body),
   })
 }

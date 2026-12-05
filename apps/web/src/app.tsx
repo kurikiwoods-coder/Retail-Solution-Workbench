@@ -1,4 +1,4 @@
-import { useEffect, useState, type MouseEvent } from 'react'
+import { useEffect, useLayoutEffect, useState, type MouseEvent } from 'react'
 import { ArrowRight, Building2, FolderOpen, LayoutGrid, Moon, Sun } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
@@ -19,7 +19,7 @@ import { fitGapText } from './fit-gap-data'
 import { valueText } from './value-data'
 import { CustomersPage } from './customers'
 import { upsertRecord } from './directory'
-import { translations, type Locale, type Messages } from './i18n'
+import { currentLocale, translations, type Locale, type Messages } from './i18n'
 import { readPreference, writePreference } from './preferences'
 import { ProjectDetailPage, projectSections } from './project-detail'
 import { ProjectsPage } from './projects'
@@ -165,7 +165,7 @@ function Overview({ active, messages, onNavigate }: OverviewProps) {
 
 export function App() {
   const [pathname, setPathname] = useState(window.location.pathname.replace(/\/$/, '') || '/')
-  const [locale, setLocale] = useState<Locale>(readPreference('locale') === 'zh-CN' ? 'zh-CN' : 'en-US')
+  const [locale, setLocale] = useState(currentLocale)
   const [dark, setDark] = useState(readPreference('theme') === 'dark')
   const [sidebarOpen, setSidebarOpen] = useState(readPreference('sidebar') !== 'closed')
   const [selectedId, setSelectedId] = useState(readPreference('project'))
@@ -207,11 +207,14 @@ export function App() {
     return () => controller.abort()
   }, [request])
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.documentElement.lang = locale
-    document.title = `${title} | ${messages.product}`
     writePreference('locale', locale)
-  }, [locale, messages.product, title])
+  }, [locale])
+
+  useEffect(() => {
+    document.title = `${title} | ${messages.product}`
+  }, [messages.product, title])
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', dark)

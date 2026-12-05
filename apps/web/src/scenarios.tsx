@@ -6,6 +6,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { ApiError, listRecords, recordPath, scenariosPath, writeRecord, type Project } from './api'
 import { useResource } from './assessment-data'
 import { ListState, RecordDialog, TextField, readText } from './directory'
+import { currencyFormat, numberFormat, percentFormat } from './format'
 import type { Locale, Messages } from './i18n'
 import { lineKinds, variantKeys, type CashLine, type LineKind, type Scenario, type ScenarioInput, type ScenarioResult, type ScenarioRevision, type ValueText, type VariantKey } from './value-data'
 
@@ -159,13 +160,16 @@ function ScenarioEditor({ collection, scenario, text, messages, refresh }: {
   </RecordDialog>
 }
 
-function payback(result: ScenarioResult, text: ValueText) {
-  if (result.payback_years !== null) return `${result.payback_years} ${text.years}`
+function payback(result: ScenarioResult, text: ValueText, decimal: Intl.NumberFormat) {
+  if (result.payback_years !== null) return `${decimal.format(result.payback_years as `${number}`)} ${text.years}`
   return result.payback_status === 'NON_POSITIVE_NET' ? text.nonPositiveNet : text.notReached
 }
 
 function ScenarioResultView({ revision, text, locale }: { revision: ScenarioRevision; text: ValueText; locale: Locale }) {
-  const percent = new Intl.NumberFormat(locale, { style: 'percent', maximumFractionDigits: 4, roundingMode: 'halfEven' })
+  const percent = percentFormat(locale, 4)
+  const decimal = numberFormat(locale, { maximumFractionDigits: 20 })
+  const currency = currencyFormat(locale, revision.currency)
+  const money = (value: string) => currency.format(value as `${number}`)
   return <>
     <Table>
       <caption className="sr-only">{revision.name} · {text.revision} {revision.revision}</caption>
@@ -177,12 +181,12 @@ function ScenarioResultView({ revision, text, locale }: { revision: ScenarioRevi
         const result = revision.results[key]
         return <TableRow key={key}>
           <th scope="row" className="text-left font-medium">{text[key]}</th>
-          <TableCell>{result.tco}</TableCell>
-          <TableCell>{result.total_benefits}</TableCell>
-          <TableCell>{result.annual_net_benefit ?? text.varies}</TableCell>
+          <TableCell>{money(result.tco)}</TableCell>
+          <TableCell>{money(result.total_benefits)}</TableCell>
+          <TableCell>{result.annual_net_benefit === null ? text.varies : money(result.annual_net_benefit)}</TableCell>
           <TableCell>{result.roi_ratio === null ? text.zeroTco : percent.format(result.roi_ratio)}</TableCell>
-          <TableCell>{payback(result, text)}</TableCell>
-          <TableCell>{result.inventory_capital_release ?? '—'}</TableCell>
+          <TableCell>{payback(result, text, decimal)}</TableCell>
+          <TableCell>{result.inventory_capital_release === null ? '—' : money(result.inventory_capital_release)}</TableCell>
         </TableRow>
       })}</TableBody>
     </Table>
@@ -202,19 +206,19 @@ function ScenarioResultView({ revision, text, locale }: { revision: ScenarioRevi
             <TableHeader><TableRow>{[text.year, text.recurring_benefits, text.recurring_costs, text.netBenefit, text.cumulativeCashFlow].map((label) => <TableHead key={label} scope="col">{label}</TableHead>)}</TableRow></TableHeader>
             <TableBody>{result.annual_cash_flows.map((flow) => <TableRow key={flow.year}>
               <th scope="row" className="text-left font-medium">{flow.year}</th>
-              <TableCell>{flow.benefits}</TableCell><TableCell>{flow.recurring_costs}</TableCell>
-              <TableCell>{flow.net_benefit}</TableCell><TableCell>{flow.cumulative_cash_flow}</TableCell>
+              <TableCell>{money(flow.benefits)}</TableCell><TableCell>{money(flow.recurring_costs)}</TableCell>
+              <TableCell>{money(flow.net_benefit)}</TableCell><TableCell>{money(flow.cumulative_cash_flow)}</TableCell>
             </TableRow>)}</TableBody>
           </Table>
           <div className="grid gap-2 px-3 py-2">
             <h5 className="font-semibold">{text.inputs}</h5>
-            <p>{text.initialCost} · {variant.initial_cost}</p>
+            <p>{text.initialCost} · {money(variant.initial_cost)}</p>
             <p>{text.payback} · {result.payback_method === 'STABLE' ? text.stable : text.yearEnd}</p>
-            {variant.inventory && <p>{text.annualCogs} · {variant.inventory.annual_cogs} / {text.daysReduced} · {variant.inventory.days_reduced}</p>}
+            {variant.inventory && <p>{text.annualCogs} · {money(variant.inventory.annual_cogs)} / {text.daysReduced} · {decimal.format(variant.inventory.days_reduced as `${number}`)}</p>}
             {lineKinds.map((kind) => !!variant[kind].length && <div key={kind}>
               <p className="font-medium">{text[kind]}</p>
               <ul className="ml-5 list-disc break-words">{variant[kind].map((line) => <li key={line.id}>
-                {line.label} · {line.amounts.join(', ')}{line.assumption && ` · ${line.assumption}`}
+                {line.label} · {line.amounts.map(money).join(' · ')}{line.assumption && ` · ${line.assumption}`}
               </li>)}</ul>
             </div>)}
           </div>
