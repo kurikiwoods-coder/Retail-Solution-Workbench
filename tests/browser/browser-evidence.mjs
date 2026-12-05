@@ -70,7 +70,7 @@ export function screenshots(python, directory) {
   };
 }
 
-export async function withBrowser(edge, origin, env, operation) {
+export async function withBrowser(edge, origin, env, operation, { storedLocale = "en-US" } = {}) {
   const browser = await chromium.launch({
     executablePath: path.resolve(edge), headless: true, args: ["--disable-background-networking"], env,
   });
@@ -78,6 +78,11 @@ export async function withBrowser(edge, origin, env, operation) {
     const context = await browser.newContext({
       viewport: { width: 1440, height: 960 }, locale: "en-US", serviceWorkers: "block",
     });
+    if (storedLocale) {
+      await context.addInitScript(locale => {
+        if (!localStorage.getItem("retail-workbench.locale")) localStorage.setItem("retail-workbench.locale", locale);
+      }, storedLocale);
+    }
     const offOrigin = [];
     const webSockets = [];
     const pageErrors = [];

@@ -28,7 +28,7 @@ async function allocatePort() {
   return port;
 }
 
-export async function withInstance(python, run) {
+export async function withInstance(python, run, { webDirectory } = {}) {
   const scratch = await mkdtemp(path.join(os.tmpdir(), "retail-m02-"));
   const env = runtimeEnvironment(scratch);
   const dataDir = path.join(scratch, "instance");
@@ -37,6 +37,7 @@ export async function withInstance(python, run) {
     const port = await allocatePort();
     const origin = `http://127.0.0.1:${port}`;
     const args = ["-m", "apps.api", "serve", "--data-dir", dataDir, "--port", String(port)];
+    if (webDirectory) args.push("--web-dir", path.resolve(webDirectory));
     const server = spawn(path.resolve(python), args, {
       cwd: root,
       env: { ...env, ...environment },

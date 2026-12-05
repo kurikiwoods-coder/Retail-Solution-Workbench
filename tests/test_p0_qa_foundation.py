@@ -23,8 +23,8 @@ class FoundationAuditTests(unittest.TestCase):
 
     def command(self, *arguments):
         return subprocess.run(
-            [sys.executable, "-m", "apps.api", *arguments],
-            cwd=test_m01_backend.ROOT, capture_output=True, text=True, timeout=20,
+            [sys.executable, "-X", "utf8", "-m", "apps.api", *arguments],
+            cwd=test_m01_backend.ROOT, capture_output=True, encoding="utf-8", timeout=20,
         )
 
     def test_occupied_port_fails_before_opening_data_directory(self):
@@ -42,14 +42,15 @@ class FoundationAuditTests(unittest.TestCase):
         snapshot = self.root / "preexisting-backup.sqlite3"
         snapshot.with_suffix(".sqlite3.sha256").write_bytes(bytes([255]))
         destination = self.root / "restore-target"
-        result = self.command(
-            "restore", "--source", str(snapshot), "--data-dir", str(destination),
-        )
-        self.assertEqual(result.returncode, 1)
-        self.assertEqual(
-            result.stderr.strip(),
-            "Workbench operation failed: The backup checksum file is invalid",
-        )
+        for options, expected in [
+            (["--locale", "en-US"], "Workbench operation failed: The backup checksum file is invalid"),
+            ([], "工作台操作失败：备份校验和文件无效。"),
+        ]:
+            result = self.command(
+                "restore", "--source", str(snapshot), "--data-dir", str(destination), *options,
+            )
+            self.assertEqual(result.returncode, 1)
+            self.assertEqual(result.stderr.strip(), expected)
         self.assertFalse(destination.exists())
 
     def test_concurrent_edit_checks_revision_after_taking_write_lock(self):

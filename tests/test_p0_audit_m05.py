@@ -2,6 +2,7 @@ import csv
 import hashlib
 import io
 import unittest
+from codecs import BOM_UTF8
 from concurrent.futures import ThreadPoolExecutor
 from decimal import Decimal
 from pathlib import Path
@@ -11,6 +12,7 @@ from threading import Barrier
 from core import discovery, maturity, projects, reports, requirements, scenarios
 from core.backup import backup, restore
 from core.database import migrate, transaction
+from gate1_load_recovery import request, server
 
 
 def scenario_fields(**changes):
@@ -174,6 +176,51 @@ class M05Audit(unittest.TestCase):
                 for file in stale["files"]:
                     payload = reports.get_file(connection, self.project, stale["id"], file["format"])
                     self.assertEqual(hashlib.sha256(payload).hexdigest(), file["sha256"])
+
+    def test_localized_report_quotes_data_and_preserves_draft_language_and_history(self):
+        risk = '合成 Risk, 带"引号"｜comma'
+        with transaction(self.database, write=True) as connection:
+            _, _, _, _, references = self.setup_report(connection)
+        base = f"/projects/{self.project}/exports"
+        with server(self.database.parent) as port:
+            english = request(port, "POST", base, data={**references, "risks": [risk]}, expected=201)
+            original = request(port, "GET", f'{base}/{english["id"]}/files/csv')
+            self.assertFalse(original.startswith(BOM_UTF8))
+            self.assertIn(b"Report version,Status,DRAFT", original)
+            chinese = request(
+                port, "POST", base, data={**references, "risks": [risk]}, expected=201,
+                accept_language="fr-FR,zh-Hans;q=0.9,en-US;q=0.5",
+            )
+            self.assertEqual(chinese["status"], "DRAFT")
+            self.assertNotIn("export_locale", chinese)
+            draft = f'{base}/{chinese["id"]}'
+            self.assertEqual(request(port, "GET", draft)["status"], "DRAFT")
+            approved = request(
+                port, "POST", draft + "/approve", data={"reviewer": "审核员 Reviewer", "reason": "合成签核"},
+                expected=201, accept_language="en-US",
+            )
+            self.assertEqual(approved["status"], "APPROVED")
+            files = {
+                record["format"]: request(port, "GET", f'{base}/{approved["id"]}/files/{record["format"]}')
+                for record in approved["files"]
+            }
+            self.assertEqual(
+                {record["format"]: record["sha256"] for record in approved["files"]},
+                {name: hashlib.sha256(data).hexdigest() for name, data in files.items()},
+            )
+            self.assertTrue(files["csv"].startswith(BOM_UTF8))
+            rows = list(csv.reader(io.StringIO(files["csv"].decode("utf-8-sig"))))
+            self.assertEqual(rows[0], ["section", "field", "value"])
+            self.assertIn(["风险", "报告风险 1", risk], rows)
+            self.assertIn(["报告版本", "状态", "已批准"], rows)
+            self.assertIn(["成熟度评分与覆盖率", "维度 采购（PROCUREMENT）", "权重 1"], rows)
+            self.assertIn("各门店对供应商采购", files["md"].decode("utf-8"))
+            html = files["html"].decode("utf-8")
+            self.assertIn('lang="zh-CN"', html)
+            self.assertIn("审核员 Reviewer", html)
+            self.assertEqual(
+                request(port, "GET", f'{base}/{english["id"]}/files/csv', accept_language="zh-CN"), original,
+            )
 
     def test_report_completeness_escaping_concurrent_approval_and_restore(self):
         with transaction(self.database, write=True) as connection:

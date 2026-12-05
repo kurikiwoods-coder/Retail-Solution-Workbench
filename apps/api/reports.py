@@ -4,9 +4,11 @@ from fastapi import APIRouter, Request, Response, status
 from pydantic import Field
 
 from apps.api.discovery import MediumText, Pagination, Version
+from apps.api.localization import request_locale
 from apps.api.projects import Identifier, Input, Name
 from core import reports
 from core.database import transaction
+from core.localization import ENGLISH_LOCALE
 
 router = APIRouter(prefix="/projects/{project_id}/exports")
 FileFormat = Literal["csv", "md", "html"]
@@ -35,7 +37,10 @@ def list_exports(project_id: str, request: Request, page: Pagination) -> list[di
 @router.post("", status_code=status.HTTP_201_CREATED)
 def create_export(project_id: str, payload: ExportInput, request: Request) -> dict:
     with transaction(request.app.state.settings.database, write=True) as connection:
-        return reports.create_export(connection, project_id, payload.model_dump(exclude={"risks"}), payload.risks)
+        return reports.create_export(
+            connection, project_id, payload.model_dump(exclude={"risks"}), payload.risks,
+            locale=request_locale(request, default=ENGLISH_LOCALE),
+        )
 
 
 @router.get("/{export_id}")

@@ -117,6 +117,13 @@ await withInstance(python, async ({ withServer, env }) => {
       assert.equal(imported.citations[0].locator, "v1:paragraph:3:part:1");
       assert.equal(imported.citations[0].source_revision_id, source.current_revision.id);
       await region(page, "Search document text").getByText("仓库库存 Stock", { exact: true }).waitFor();
+      const highlighted = region(page, "Search document text").locator("blockquote");
+      assert.equal(await highlighted.textContent(), "仓库库存\tStock");
+      assert.deepEqual(await highlighted.locator("mark").allTextContents(), ["库存", "Stock"]);
+      const joined = await search(page, route, "库存sToCk");
+      assert.deepEqual(joined.citations, imported.citations);
+      await highlighted.locator("mark").filter({ hasText: /库存\s+Stock/ }).waitFor();
+      assert.equal(await highlighted.textContent(), imported.citations[0].text);
       assert.deepEqual((await search(page, route, "foreignmarker")).citations, []);
       await region(page, "Search document text").getByText("No matching citations.", { exact: true }).waitFor();
       pass("Upload DOCX, Markdown and TXT by keyboard and verify a scoped bilingual citation");

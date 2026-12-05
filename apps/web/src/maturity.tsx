@@ -5,7 +5,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { listRecords, projectPath, recordPath, writeRecord, type Project } from './api'
-import { dimensionIds, priorityLevels, useResource, type AnswerValue, type Assessment, type AssessmentRevision, type DimensionId, type DiscoveryText, type Evidence, type PriorityLevel, type Rubric, type RubricQuestion } from './assessment-data'
+import { dimensionIds, priorityLevels, questionText, useResource, type AnswerValue, type Assessment, type AssessmentRevision, type DimensionId, type DiscoveryText, type Evidence, type PriorityLevel, type Rubric, type RubricQuestion } from './assessment-data'
 import { ListState, RecordDialog, TextField, readText } from './directory'
 import type { Locale, Messages } from './i18n'
 
@@ -29,7 +29,7 @@ function MissingDimensions({ dimensions, text }: { dimensions?: DimensionId[]; t
   return <p className="text-sm"><strong>{text.incompleteCoverage}</strong> · {text.missingDimensions} · {dimensions.map((id) => text[id]).join(' · ')}</p>
 }
 
-function RubricEditor({ rubric, path, text, messages, refresh }: { rubric: Rubric; path: string; text: DiscoveryText; messages: Messages; refresh: () => void }) {
+function RubricEditor({ rubric, path, text, locale, messages, refresh }: { rubric: Rubric; path: string; text: DiscoveryText; locale: Locale; messages: Messages; refresh: () => void }) {
   return <RecordDialog title={text.editRubric} submitLabel={text.saveRubricVersion} messages={messages}
     trigger={<Button variant="outline" size="sm">{text.editRubric}</Button>}
     onSubmit={async (data) => {
@@ -41,11 +41,11 @@ function RubricEditor({ rubric, path, text, messages, refresh }: { rubric: Rubri
       await writeRecord(path, 'POST', { version: rubric.version, dimensions, questions })
       refresh()
     }}>
-    <RubricFields rubric={rubric} text={text} />
+    <RubricFields rubric={rubric} text={text} locale={locale} />
   </RecordDialog>
 }
 
-function RubricFields({ rubric, text }: { rubric: Rubric; text: DiscoveryText }) {
+function RubricFields({ rubric, text, locale }: { rubric: Rubric; text: DiscoveryText; locale: Locale }) {
   const [questions, setQuestions] = useState(rubric.questions)
 
   function addQuestion(dimensionId: DimensionId) {
@@ -62,12 +62,21 @@ function RubricFields({ rubric, text }: { rubric: Rubric; text: DiscoveryText })
       <NumericField name={`dimension-${dimension.id}`} label={`${text[dimension.id]} ${text.weight}`} weight={dimension.weight} />
       {dimensionQuestions.map((question, index) => {
         const label = question.prompt ? question.id : `${text[dimension.id]} ${index + 1}`
+        const prompt = questionText(question, 'prompt', locale)
         return <div key={question.id} className="grid gap-3 border-t pt-3">
           <input name="question" type="hidden" value={question.id} />
           <input name={`belongs-${question.id}`} type="hidden" value={dimension.id} />
           <TextField name={`prompt-${question.id}`} label={`${text.question} ${label}`} value={question.prompt} maxLength={400} required />
+          {prompt !== question.prompt && <p className="text-sm text-muted-foreground">{prompt}</p>}
           <NumericField name={`weight-${question.id}`} label={`${label} ${text.weight}`} weight={question.weight} />
-          {anchors.map((score) => <TextField key={score} name={`anchor-${score}-${question.id}`} label={`${text.anchor} ${score} · ${label}`} value={question[`anchor_${score}`]} maxLength={400} required />)}
+          {anchors.map((score) => {
+            const field = `anchor_${score}` as const
+            const anchor = questionText(question, field, locale)
+            return <div key={score} className="grid gap-2">
+              <TextField name={`anchor-${score}-${question.id}`} label={`${text.anchor} ${score} · ${label}`} value={question[field]} maxLength={400} required />
+              {anchor !== question[field] && <p className="text-sm text-muted-foreground">{anchor}</p>}
+            </div>
+          })}
           <Button type="button" variant="outline" size="sm" className="justify-self-start" disabled={dimensionQuestions.length === 1} onClick={() => setQuestions((current) => current.filter(({ id }) => id !== question.id))}>{text.removeQuestion}</Button>
         </div>
       })}
@@ -76,7 +85,7 @@ function RubricFields({ rubric, text }: { rubric: Rubric; text: DiscoveryText })
   })}</>
 }
 
-function AssessmentFields({ rubrics, assessment, evidence, text }: { rubrics: Rubric[]; assessment?: AssessmentRevision; evidence: Evidence[]; text: DiscoveryText }) {
+function AssessmentFields({ rubrics, assessment, evidence, text, locale }: { rubrics: Rubric[]; assessment?: AssessmentRevision; evidence: Evidence[]; text: DiscoveryText; locale: Locale }) {
   const [version, setVersion] = useState(assessment?.rubric_version ?? rubrics[0]?.version)
   const rubric = rubrics.find((item) => item.version === version)
   return <>
@@ -92,13 +101,13 @@ function AssessmentFields({ rubrics, assessment, evidence, text }: { rubrics: Ru
       {rubric.questions.filter((question) => question.dimension_id === dimension.id).map((question) => {
         const answer = assessment?.answers[question.id]
         return <div key={question.id} className="grid gap-2">
-          <label className="grid gap-2 text-sm font-medium">{question.prompt}
+          <label className="grid gap-2 text-sm font-medium">{questionText(question, 'prompt', locale)}
             <select name={`answer-${question.id}`} defaultValue={answer?.value ?? 'UNKNOWN'} className="record-input">
               <option value="UNKNOWN">{text.unknown}</option><option value="N/A">{text.notApplicable}</option>
               {scores.map((score) => <option key={score} value={score}>{score}</option>)}
             </select>
           </label>
-          <ul className="space-y-1 text-xs text-muted-foreground">{anchors.map((score) => <li key={score}>{score} · {question[`anchor_${score}`]}</li>)}</ul>
+          <ul className="space-y-1 text-xs text-muted-foreground">{anchors.map((score) => <li key={score}>{score} · {questionText(question, `anchor_${score}`, locale)}</li>)}</ul>
           <p className="text-xs text-muted-foreground">{text.weight} {question.weight}</p>
           {evidence.length > 0 && <label className="grid gap-2 text-sm font-medium">{text.evidence} · {question.id}
             <select name={`evidence-${question.id}`} className="record-input" multiple size={Math.min(4, evidence.length)} defaultValue={answer?.evidence_ids ?? []}>
@@ -220,14 +229,14 @@ export function MaturityPage({ project, messages, text, locale }: MaturityProps)
         else await writeRecord(assessmentPath, 'POST', fields)
         assessments.refresh()
       }}>
-      <AssessmentFields rubrics={rubrics.value ?? []} assessment={revision} text={text} evidence={evidence.value ?? []} />
+      <AssessmentFields rubrics={rubrics.value ?? []} assessment={revision} text={text} locale={locale} evidence={evidence.value ?? []} />
     </RecordDialog>
   }
 
   return <div className="grid gap-5">
     <section className="surface" aria-labelledby="rubric-heading">
       <div className="section-toolbar"><h2 id="rubric-heading">{text.rubric}</h2>
-        {writable && latestRubric && <RubricEditor rubric={latestRubric} path={rubricPath} text={text} messages={messages} refresh={rubrics.refresh} />}
+        {writable && latestRubric && <RubricEditor rubric={latestRubric} path={rubricPath} text={text} locale={locale} messages={messages} refresh={rubrics.refresh} />}
       </div>
       {!rubrics.value ? <ListState status={rubrics.failed ? 'failed' : 'loading'} retry={rubrics.refresh} messages={messages} /> : (
         <details className="p-4 text-sm"><summary>{text.rubricHistory}{latestRubric && ` · ${text.current} ${latestRubric.version}`}</summary>
@@ -236,7 +245,10 @@ export function MaturityPage({ project, messages, text, locale }: MaturityProps)
             <MissingDimensions dimensions={rubric.missing_dimensions} text={text} />
             <div className="mt-3 grid gap-3">{rubric.dimensions.map((dimension) => <div key={dimension.id}>
               <h3 className="font-medium">{text[dimension.id]} · {text.weight} {dimension.weight}</h3>
-              <ul className="mt-1 space-y-1">{rubric.questions.filter((question) => question.dimension_id === dimension.id).map((question) => <li key={question.id}>{question.prompt} · {text.weight} {question.weight}</li>)}</ul>
+              <ul className="mt-1 space-y-2">{rubric.questions.filter((question) => question.dimension_id === dimension.id).map((question) => <li key={question.id}>
+                {questionText(question, 'prompt', locale)} · {text.weight} {question.weight}
+                <ul className="text-muted-foreground">{anchors.map((score) => <li key={score}>{score} · {questionText(question, `anchor_${score}`, locale)}</li>)}</ul>
+              </li>)}</ul>
             </div>)}</div>
           </details>)}</div>
         </details>

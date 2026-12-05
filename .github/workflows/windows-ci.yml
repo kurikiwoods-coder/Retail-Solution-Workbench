@@ -63,6 +63,8 @@ jobs:
           $pnpm = Join-Path $runtime "pnpm-$($lock.pnpm.version)/package/pnpm.exe"
           & $pnpm --dir apps/web run typecheck
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & (Join-Path $runtime "node-v$($lock.node.version)-win-x64/node.exe") tests/browser/08j-translation-coverage.mjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Install browser test dependencies from the npm lockfile
         run: |
@@ -91,7 +93,7 @@ jobs:
               Where-Object { Test-Path -LiteralPath $_ -PathType Leaf } |
               Select-Object -First 1
           if (!$edge) { throw 'The Windows CI image has no installed Microsoft Edge.' }
-          foreach ($suite in 'm01','m02','m03','m04','m05','m06','m07','m08','m08-approval','m08-svg') {
+          foreach ($suite in 'm01','m02','m03','m04','m05','m06','m07','m08','m08-approval','m08-svg','08j-locales','08j-content') {
               $evidence = Join-Path $env:RUNNER_TEMP "rsw-browser-$suite"
               & $node "tests/browser/$suite.mjs" $python $edge $evidence
               if ($LASTEXITCODE -ne 0) { throw "Browser suite $suite failed with exit $LASTEXITCODE." }

@@ -6,6 +6,8 @@ import re
 from textwrap import wrap
 
 from core import discovery
+from core.export_text import process_kind
+from core.localization import ENGLISH_LOCALE
 from core.projects import RecordConflict, RecordNotFound, now, require_project
 
 
@@ -216,7 +218,7 @@ def _text_lines(text, left, baseline, size, available_width):
     ]
 
 
-def render_diagram(record):
+def render_diagram(record, *, locale=ENGLISH_LOCALE):
     nodes, edges = record["nodes"], record["edges"]
     canvas_width = 650 + len(edges) * 10
     sidebar_left = canvas_width - 232
@@ -256,10 +258,11 @@ def render_diagram(record):
         sidebar.extend(labels)
         sidebar_top += 25 + len(labels) * 16
     canvas_height = max(top, sidebar_top + 12) + 12
-    title = f"{record['kind'].replace('_', '-')} · v{record['revision']}"
+    title = f"{process_kind(locale, record['kind'])} · v{record['revision']}"
+    language = "" if locale == ENGLISH_LOCALE else f' xml:lang="{locale}"'
     elements = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{canvas_width}" height="{canvas_height}" '
-        f'viewBox="0 0 {canvas_width} {canvas_height}" role="img" aria-labelledby="{definition}-title">',
+        f'viewBox="0 0 {canvas_width} {canvas_height}" role="img" aria-labelledby="{definition}-title"{language}>',
         f'<title id="{definition}-title">{escape(title + " " + record["title"])}</title>',
         f'<defs><marker id="{definition}-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">'
         '<path d="M0 0 L8 4 L0 8 Z" fill="#37587d"/></marker></defs>',

@@ -33,8 +33,8 @@ OFFICE_RELATIONSHIP = "http://schemas.openxmlformats.org/officeDocument/2006/rel
 
 def build_fixture(data_dir, restored_dir, output=None):
     with patch.dict(os.environ, {"RETAIL_WORKBENCH_PROVIDER": "fixture"}), server(data_dir) as port:
-        def post(path, body, expected=201):
-            return request(port, "POST", path, data=body, expected=expected)
+        def post(path, body, expected=201, accept_language=None):
+            return request(port, "POST", path, data=body, expected=expected, accept_language=accept_language)
 
         project = post("/projects", {"name": "PROJ-B — specialty retail", "store_count": 20,
                                     "scope": "Receiving pilot and inventory exception handling"})
@@ -146,6 +146,28 @@ def build_fixture(data_dir, restored_dir, output=None):
                 assert target == f'media/{kind.lower().replace("_", "-")}-v1.svg'
                 assert office.read(f"word/{target}") == original[kind + "_SVG"]
         assert original["HTML"].count(b"<svg ") == 2
+        localized = post(proposals, {**fields, "title": "门店收货试点 · Receiving pilot"}, accept_language="zh-CN")
+        assert not localized["stale"] and "export_locale" not in localized
+        localized_approval = post(f'{proposals}/{localized["id"]}/approve', approval, accept_language="en-US")
+        localized_paths = {
+            file["format"]: f'{proposals}/{localized_approval["id"]}/files/{file["format"]}'
+            for file in localized_approval["files"]
+        }
+        localized_files = {label: request(port, "GET", path) for label, path in localized_paths.items()}
+        assert {file["format"]: file["sha256"] for file in localized_approval["files"]} == {
+            label: sha256(content).hexdigest() for label, content in localized_files.items()
+        }
+        assert b'lang="zh-CN"' in localized_files["HTML"]
+        assert '已批准 | 版本' in localized_files["HTML"].decode("utf-8")
+        assert "现状流程图" in localized_files["HTML"].decode("utf-8")
+        assert "Scan carton labels" in localized_files["TO_BE_SVG"].decode("utf-8")
+        assert original["TO_BE_SVG"] == request(port, "GET", f"{base}/processes/TO_BE/revisions/1/diagram.svg")
+        with ZipFile(BytesIO(localized_files["DOCX"])) as office:
+            assert office.testzip() is None
+            document = ET.fromstring(office.read("word/document.xml"))
+            text = "".join(document.itertext())
+            assert all(phrase in text for phrase in ("门店收货试点 · Receiving pilot", "已批准", "验收标准", "选定方案"))
+            assert office.read("word/media/to-be-v1.svg") == localized_files["TO_BE_SVG"]
         request(port, "GET", paths["DOCX"].replace(base, foreign, 1), expected=404)
         post(proposals, {**fields, "as_is_revision": 999}, expected=404)
         losing_draft = post(proposals, fields)
@@ -188,6 +210,8 @@ def build_fixture(data_dir, restored_dir, output=None):
                 assert request(serving, "GET", f"{draft_path}/files/{label}") == content
             for label, path in paths.items():
                 assert request(serving, "GET", path) == original[label]
+            for label, path in localized_paths.items():
+                assert request(serving, "GET", path) == localized_files[label]
             assert request(serving, "GET", f'{base}/traceability/exports/{trace["id"]}/file') == trace_bytes
     with transaction(restored_dir / "workbench.sqlite3") as connection:
         blobs = connection.execute(

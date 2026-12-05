@@ -68,6 +68,12 @@ class KnowledgeTests(unittest.TestCase):
             self.assertEqual(citation["locator"], "v1:paragraph:3:part:1")
             self.assertEqual(citation["text"], "仓库库存\tStock")
             self.assertEqual(citation["sha256"], sha256("仓库库存\tStock".encode()).hexdigest())
+            for query in ("库存", "sToCk", "  库存\tSTOCK  ", "库存stock"):
+                with self.subTest(query=query):
+                    self.assertEqual(knowledge.search(connection, self.project, query), [citation])
+                    self.assertEqual(knowledge.search(connection, self.project, query, source_id=created["id"],
+                                                      revision=1), [citation])
+            self.assertEqual(knowledge.search(connection, self.project, "stock库存"), [])
             evidence = knowledge.create_evidence(connection, self.project, citation["chunk_id"])
             self.assertEqual(knowledge.create_evidence(connection, self.project, citation["chunk_id"]), evidence)
             self.assertEqual((evidence["locator"], evidence["source_revision_id"], evidence["excerpt"]),

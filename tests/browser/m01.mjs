@@ -110,6 +110,9 @@ async function withBrowser(origin, operation) {
       locale: "en-US",
       serviceWorkers: "block",
     });
+    await context.addInitScript(() => {
+      if (!localStorage.getItem("retail-workbench.locale")) localStorage.setItem("retail-workbench.locale", "en-US");
+    });
     const offOrigin = [];
     const pageErrors = [];
     const badResponses = [];

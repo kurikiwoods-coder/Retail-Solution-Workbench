@@ -6,8 +6,9 @@ import { ApiError, getRecord, listRecords, projectPath, recordPath, writeRecord,
 import { useResource, type Evidence } from './assessment-data'
 import { ListState, RecordDialog, TextField, readText } from './directory'
 import type { Capability, Requirement } from './fit-gap-data'
-import type { Locale, Messages } from './i18n'
-import { CatalogOptions } from './requirements'
+import { formatDate, numberFormat } from './format'
+import { localeNames, resolveLocale, type Locale, type Messages } from './i18n'
+import { CatalogOptions, CatalogSelect } from './requirements'
 import { processPath, proposalSections, solutionText, type ProcessRevision, type Proposal, type ProposalDraft, type ProposalOption, type RevisionPin, type SolutionText } from './solution-data'
 
 interface Props {
@@ -24,11 +25,12 @@ interface Inputs {
 }
 type Details = Proposal & ProposalDraft
 
-function DraftDialog({ inputs, path, text, messages, refresh }: {
+function DraftDialog({ inputs, path, text, messages, locale, refresh }: {
   inputs: Inputs
   path: string
   text: SolutionText
   messages: Messages
+  locale: Locale
   refresh: () => void
 }) {
   const [options, setOptions] = useState([1])
@@ -76,11 +78,14 @@ function DraftDialog({ inputs, path, text, messages, refresh }: {
         title: readText(data, 'title'), as_is_revision: asIs.revision, to_be_revision: toBe.revision, options: selectedOptions,
         ...Object.fromEntries(proposalSections.map((section) => [section, readText(data, section)])),
       }
-      await writeRecord(path, 'POST', draft)
+      await writeRecord(path, 'POST', draft, resolveLocale(readText(data, 'document_locale')))
       refresh()
     }}
   >
     <TextField name="title" label={text.title} required />
+    <CatalogSelect name="document_locale" label={messages.documentLanguage} value={locale} required>
+      {Object.entries(localeNames).map(([code, name]) => <option key={code} value={code} lang={code}>{name}</option>)}
+    </CatalogSelect>
     <div className="grid gap-1 text-sm text-muted-foreground wrap-anywhere">
       <p>{text.AS_IS} · {text.revision} {asIs.revision} · {asIs.title}</p>
       <p>{text.TO_BE} · {text.revision} {toBe.revision} · {toBe.title}</p>
@@ -166,7 +171,7 @@ function ProposalFiles({ record, path, text, locale }: { record: Proposal; path:
         href={'/api/v1' + path + '/files/' + file.format} download>
         <Download className="size-4" aria-hidden="true" />{text[file.format]}
       </a></TableCell>
-      <TableCell>{new Intl.NumberFormat(locale).format(file.byte_count)}</TableCell>
+      <TableCell>{numberFormat(locale).format(file.byte_count)}</TableCell>
       <TableCell className="max-w-60 whitespace-normal"><code className="break-all">{file.sha256}</code></TableCell>
     </TableRow>)}</TableBody>
   </Table>
@@ -191,7 +196,7 @@ function ProposalCard({ record, path, text, messages, locale, approve, refresh }
       <div className="grid gap-1">
         <h3 className="font-semibold wrap-anywhere">{label}</h3>
         <p className="text-sm text-muted-foreground">
-          {text[record.status]}{record.stale && record.status !== 'STALE' && ' · ' + text.STALE} · <time dateTime={record.created_at}>{new Date(record.created_at).toLocaleString(locale)}</time>
+          {text[record.status]}{record.stale && record.status !== 'STALE' && ' · ' + text.STALE} · <time dateTime={record.created_at}>{formatDate(locale, record.created_at, true)}</time>
         </p>
         {approvedVersion !== null && <p className="text-sm text-muted-foreground">{text.approvedAsVersion} {approvedVersion}</p>}
       </div>
@@ -240,7 +245,7 @@ export function SolutionsPage({ project, messages, locale }: Props) {
     <div className="section-toolbar">
       <h2>{text.proposals}</h2>
       {project.status === 'ACTIVE' && inputs.value &&
-        <DraftDialog inputs={inputs.value} path={path} text={text} messages={messages} refresh={proposals.refresh} />}
+        <DraftDialog inputs={inputs.value} path={path} text={text} messages={messages} locale={locale} refresh={proposals.refresh} />}
     </div>
     {project.status === 'ACTIVE' && (inputs.value === null ?
       <p className="workspace-state">{text.prerequisites}</p> :

@@ -76,6 +76,9 @@ async function withBrowser(origin, env, operation) {
       return socket.close({ code: 1008, reason: "Unused by packaged app" });
     });
     const page = await context.newPage();
+    await page.addInitScript(() => {
+      if (!localStorage.getItem("retail-workbench.locale")) localStorage.setItem("retail-workbench.locale", "en-US");
+    });
     page.setDefaultTimeout(9000);
     page.on("pageerror", error => pageErrors.push(error.message));
     page.on("response", response => {

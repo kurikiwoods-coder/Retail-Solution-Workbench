@@ -87,8 +87,10 @@ def seed(database):
     return fixtures
 
 
-def request(port, method, path, *, data=None, expected=200):
+def request(port, method, path, *, data=None, expected=200, accept_language=None):
     headers = {"Content-Type": "application/json", "Origin": f"http://127.0.0.1:{port}"} if data is not None else {}
+    if accept_language is not None:
+        headers["Accept-Language"] = accept_language
     with closing(http.client.HTTPConnection("127.0.0.1", port, timeout=30)) as client:
         client.request(method, f"/api/v1{path}", None if data is None else json.dumps(data), headers)
         response = client.getresponse()

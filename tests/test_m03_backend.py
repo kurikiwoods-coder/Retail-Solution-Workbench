@@ -159,6 +159,45 @@ class DiscoveryMaturityTests(unittest.TestCase):
             self.assertEqual(maturity.list_assessment_revisions(connection, self.project, assessment["id"], 20, 0),
                              [revised, first])
 
+    def test_default_question_localization_preserves_stored_history_and_scores(self):
+        fields = {
+            "name": "双语历史评估 Bilingual assessment", "rubric_version": 1,
+            "priorities": {}, "answers": {"PROCUREMENT-1": {"value": 1}, "INVENTORY-1": {"value": 5}},
+        }
+        with transaction(self.database, write=True) as connection:
+            original = maturity.require_rubric(connection, self.project, 1)
+            assessment = maturity.create_assessment(connection, self.project, fields)
+            customized = [{**original["questions"][0], "prompt": "门店自定义问题", "anchor_3": "Custom anchor"},
+                          *original["questions"][1:]]
+            maturity.revise_rubric(connection, self.project, 1, original["dimensions"], customized)
+
+        database_before = sha256(self.database.read_bytes()).hexdigest()
+        with transaction(self.database) as connection:
+            stored = maturity.require_rubric(connection, self.project, 1)
+            self.assertEqual(stored, original)
+            localized = [maturity.localized_question(question, "zh-CN") for question in stored["questions"]]
+            self.assertEqual([question["id"] for question in localized], [
+                "PROCUREMENT-1", "INVENTORY-1", "WAREHOUSE-1", "STORE_OPERATIONS-1",
+                "CRM-1", "FINANCE-1", "DATA_BI-1", "INTEGRATION-1",
+            ])
+            self.assertEqual([question["weight"] for question in localized], [1] * 8)
+            for source, display in zip(stored["questions"], localized, strict=True):
+                self.assertEqual(maturity.localized_question(source, "en-US"), source)
+                for field in ("prompt", "anchor_1", "anchor_3", "anchor_5"):
+                    self.assertNotEqual(source[field], display[field])
+                    self.assertRegex(display[field], r"[\u3400-\u9fff]")
+            custom = maturity.require_rubric(connection, self.project, 2)["questions"][0]
+            custom_display = maturity.localized_question(custom, "zh-CN")
+            self.assertEqual(custom_display["prompt"], "门店自定义问题")
+            self.assertEqual(custom_display["anchor_3"], "Custom anchor")
+            self.assertEqual(custom_display["anchor_1"], localized[0]["anchor_1"])
+            renamed = {**stored["questions"][0], "id": "USER-QUESTION"}
+            self.assertEqual(maturity.localized_question(renamed, "zh-CN"), renamed)
+            self.assertEqual(maturity.score_assessment({**stored, "questions": localized}, fields["answers"]),
+                             maturity.score_assessment(stored, fields["answers"]))
+            self.assertEqual(maturity.require_assessment(connection, self.project, assessment["id"]), assessment)
+        self.assertEqual(sha256(self.database.read_bytes()).hexdigest(), database_before)
+
     def test_dimension_weights_ignore_unscored_dimensions_and_keep_unweighted_coverage(self):
         with transaction(self.database) as connection:
             rubric = maturity.require_rubric(connection, self.project, 1)

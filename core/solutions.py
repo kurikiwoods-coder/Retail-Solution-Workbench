@@ -3,6 +3,7 @@ import json
 from uuid import uuid4
 
 from core import discovery, fit_gap, processes, projects, requirements, solution_formats
+from core.localization import ENGLISH_LOCALE
 from core.projects import RecordConflict, RecordNotFound
 
 
@@ -88,11 +89,12 @@ def _snapshot_json(snapshot):
 
 def _is_fresh(connection, record):
     previous = json.loads(record["snapshot"])
+    previous.pop("export_locale", None)
     try:
         current = _snapshot(connection, record["project_id"], previous["input"])
     except (RecordConflict, RecordNotFound):
         return False
-    return record["snapshot"] == _snapshot_json(current)
+    return _snapshot_json(previous) == _snapshot_json(current)
 
 
 def _files(connection, record):
@@ -143,9 +145,13 @@ def _store(connection, project_id, snapshot, *, parent_id=None, reviewer=None, r
         "to_be_revision": fields["to_be_revision"], "snapshot": _snapshot_json(snapshot), "reviewer": reviewer,
         "rationale": rationale, "created_at": projects.now(),
     }
-    diagrams = {graph["kind"]: processes.get_diagram(connection, project_id, graph["kind"], graph["revision"])
-                for graph in snapshot["processes"]}
-    artifacts = solution_formats.render(record, snapshot, diagrams)
+    locale = snapshot.get("export_locale", ENGLISH_LOCALE)
+    if locale == ENGLISH_LOCALE:
+        diagrams = {graph["kind"]: processes.get_diagram(connection, project_id, graph["kind"], graph["revision"])
+                    for graph in snapshot["processes"]}
+    else:
+        diagrams = {graph["kind"]: processes.render_diagram(graph, locale=locale) for graph in snapshot["processes"]}
+    artifacts = solution_formats.render(record, snapshot, diagrams, locale=locale)
     connection.execute(
         """
         INSERT INTO solution_proposals
@@ -165,8 +171,11 @@ def _store(connection, project_id, snapshot, *, parent_id=None, reviewer=None, r
     return _metadata(connection, record, detail=True, fresh=True)
 
 
-def create(connection, project_id, fields):
-    return _store(connection, project_id, _snapshot(connection, project_id, fields))
+def create(connection, project_id, fields, *, locale=ENGLISH_LOCALE):
+    snapshot = _snapshot(connection, project_id, fields)
+    if locale != ENGLISH_LOCALE:
+        snapshot["export_locale"] = locale
+    return _store(connection, project_id, snapshot)
 
 
 def approve(connection, project_id, proposal_id, reviewer, rationale):

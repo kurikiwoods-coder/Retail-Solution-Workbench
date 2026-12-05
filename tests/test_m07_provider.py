@@ -7,9 +7,14 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from threading import Thread
 import time
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
+from starlette.requests import Request
+
+from apps.api.config import Settings
+from apps.api.knowledge_candidates import RunInput, run_provider
 from core import knowledge, knowledge_candidates as candidates, knowledge_provider, projects, requirements
 from core.database import migrate, transaction
 from core.projects import RecordConflict, RecordNotFound
@@ -111,7 +116,7 @@ class ProviderWorkflowTests(unittest.TestCase):
             unsupported = self.run_provider("Receiving")
         self.assertEqual(unsupported["reason"], "unsupported")
 
-        def revise_during_run(kind, model, task, query, citations):
+        def revise_during_run(kind, model, task, query, citations, *, locale):
             with transaction(self.database, write=True) as connection:
                 knowledge.revise_document(connection, self.project, citations[0]["source_id"], 1,
                                           document("New workshop", "Receiving is being reviewed.", False))
@@ -136,6 +141,31 @@ class ProviderWorkflowTests(unittest.TestCase):
         self.assertCountEqual(outcomes, ["APPROVED", "already_reviewed"])
         with transaction(self.database) as connection:
             self.assertEqual(len(requirements.list_requirements(connection, self.project, 100, 0)), 1)
+
+    def test_api_language_switch_reaches_provider_without_rewriting_candidate(self):
+        passed_locales = []
+
+        def exact_quote(kind, model, task, query, citations, *, locale):
+            passed_locales.append(locale)
+            return {"candidates": [{"citation": 1, "statement": citations[0]["text"]}]}
+
+        settings = Settings(data_dir=self.database.parent, provider_mode="ollama", provider_model="synthetic")
+        app = SimpleNamespace(state=SimpleNamespace(settings=settings))
+        payload = RunInput(**run_input("manual inspection"))
+        outputs = []
+        with patch.object(knowledge_provider, "generate", side_effect=exact_quote):
+            for locale in ("zh-CN", "en-US"):
+                request = Request({
+                    "type": "http", "app": app, "headers": [(b"accept-language", locale.encode("ascii"))],
+                })
+                outputs.append(run_provider(self.project, payload, request))
+
+        self.assertEqual(passed_locales, ["zh-CN", "en-US"])
+        for run in outputs:
+            candidate, = run["candidates"]
+            self.assertEqual(run["status"], "COMPLETED")
+            self.assertEqual(candidate["statement"], "Receiving requires a manual inspection.")
+            self.assertEqual(candidate["citation"]["chunk_id"], outputs[0]["candidates"][0]["citation"]["chunk_id"])
 
     def test_fit_gap_candidate_requires_unique_verified_source_match_and_preserves_manual_decision(self):
         seed = self.run_provider("manual inspection")["candidates"][0]
@@ -201,3 +231,33 @@ class OllamaTransportTests(unittest.TestCase):
         self.assertEqual(path, "/api/generate")
         self.assertEqual(json.loads(body["prompt"])["documents"], [{"citation": 1, "text": "Exact quote"}])
         self.assertFalse(body["stream"])
+
+    def test_localized_instructions_preserve_mixed_source_and_output_schema(self):
+        with patch.object(knowledge_provider.http.client, "HTTPConnection") as connection:
+            http = connection.return_value
+            response = http.getresponse.return_value
+            response.status = 200
+            for locale, task, query, source, instruction in [
+                ("zh-CN", "REQUIREMENT", "库存", "门店应复核库存。", "保留原文"),
+                ("en-US", "FIT_GAP", "Count", "Count inventory daily.", "Preserve the original wording"),
+                ("zh-CN", "REQUIREMENT", "Inventory", "Count inventory daily.", "保留原文"),
+                ("en-US", "FIT_GAP", "门店复核", "门店应复核库存。", "Preserve the original wording"),
+                ("zh-CN", "REQUIREMENT", "Inventory 复核", "Inventory cycle count 须由门店复核。", "保留原文"),
+            ]:
+                with self.subTest(locale=locale, query=query):
+                    citations = [{"text": source, "source_revision_id": "synthetic-revision"}]
+                    quoted = {"candidates": [{"citation": 1, "statement": source}]}
+                    response.read1.side_effect = [
+                        json.dumps({"response": json.dumps(quoted)}).encode("utf-8"), b"",
+                    ]
+                    output = knowledge_provider.generate("OLLAMA", "synthetic:1", task, query, citations, locale=locale)
+                    self.assertEqual(knowledge_provider.validate(output, citations), [(citations[0], source)])
+                    payload = json.loads(http.request.call_args.kwargs["body"])
+                    self.assertIn(instruction, payload["system"])
+                    self.assertEqual(payload["format"], knowledge_provider.OUTPUT_SCHEMA)
+                    self.assertEqual(json.loads(payload["prompt"]), {
+                        "task": task, "query": query, "documents": [{"citation": 1, "text": source}],
+                    })
+            response.read1.side_effect = [b'{"response":"not JSON"}', b""]
+            with self.assertRaisesRegex(knowledge_provider.ProviderError, "malformed"):
+                knowledge_provider.generate("OLLAMA", "synthetic:1", "REQUIREMENT", "库存", [{"text": "库存"}])

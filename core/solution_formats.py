@@ -1,8 +1,12 @@
+from functools import partial
 from html import escape
 from io import BytesIO
 import re
 from xml.etree import ElementTree
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+
+from core.export_text import option_label, process_kind, translate
+from core.localization import ENGLISH_LOCALE
 
 
 SECTIONS = {
@@ -27,17 +31,18 @@ _MAX_DIAGRAM_HEIGHT = 5486400
 _EMU_PER_PIXEL = 9525
 
 
-def _sections(metadata, snapshot):
-    yield "Review", [
-        f'{metadata["status"]} | Version {metadata["version"]}',
+def _sections(metadata, snapshot, locale):
+    tr = partial(translate, locale)
+    yield tr("Review"), [
+        tr("{status} | Version {version}", status=option_label(locale, metadata["status"]), version=metadata["version"]),
         snapshot["project"]["name"],
-        *([f'Reviewed by {metadata["reviewer"]}', metadata["rationale"]] if metadata["reviewer"] else []),
+        *([tr("Reviewed by {reviewer}", reviewer=metadata["reviewer"]), metadata["rationale"]] if metadata["reviewer"] else []),
     ]
     for key, label in SECTIONS.items():
-        yield label, snapshot[key].splitlines()
+        yield tr(label), snapshot[key].splitlines()
     for option in snapshot["options"]:
         yield option["title"], [
-            "Selected option" if option["selected"] else "Alternative",
+            tr("Selected option" if option["selected"] else "Alternative"),
             option["description"],
             *[f'{pin["uid"]} v{pin["revision"]} — {pin["statement"]}' for pin in option["requirements"]],
             *[f'{pin["product"]} / {pin["module"]} v{pin["revision"]} — {pin["statement"]}'
@@ -45,27 +50,30 @@ def _sections(metadata, snapshot):
         ]
     for process in snapshot["processes"]:
         nodes = {item["id"]: item["label"] for item in process["nodes"]}
-        yield f'{process["kind"].replace("_", "-")} v{process["revision"]} — {process["title"]}', [
+        yield f'{process_kind(locale, process["kind"])} v{process["revision"]} — {process["title"]}', [
             *nodes.values(),
             *[f'{nodes[edge["source"]]} → {nodes[edge["target"]]}' for edge in process["edges"]],
         ]
-    yield "Evidence", [
-        f'{item["title"]}, revision {item["revision"]}, {item["locator"]}: {item["excerpt"]}'
+    yield tr("Evidence"), [
+        tr("{title}, revision {revision}, {locator}: {excerpt}",
+           title=item["title"], revision=item["revision"], locator=item["locator"], excerpt=item["excerpt"])
         for item in snapshot["evidence"]
     ]
 
 
-def _html(metadata, snapshot, diagrams):
+def _html(metadata, snapshot, diagrams, locale):
     title = escape(metadata["title"])
+    language = "en" if locale == ENGLISH_LOCALE else locale
     sections = [
         f"<section><h2>{escape(heading)}</h2>" + "".join(f"<p>{escape(line)}</p>" for line in lines) + "</section>"
-        for heading, lines in _sections(metadata, snapshot)
+        for heading, lines in _sections(metadata, snapshot, locale)
     ]
     for kind, diagram in diagrams.items():
-        sections.append(f'<section><h2>{kind.replace("_", "-")} diagram</h2>'
+        label = translate(locale, "{process} diagram", process=process_kind(locale, kind))
+        sections.append(f'<section><h2>{label}</h2>'
                         f'<div class="diagram">{diagram.decode("utf-8")}</div></section>')
     html = (
-        '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" '
+        f'<!doctype html><html lang="{language}"><meta charset="utf-8"><meta name="viewport" '
         'content="width=device-width,initial-scale=1"><title>' + title + '</title>'
         '<style>body{margin:40px auto;max-width:800px;padding:0 20px;font:16px/1.55 system-ui;color:#152538}'
         'h1{line-height:1.15}h2{margin-top:2rem;color:#183f5f}p{overflow-wrap:anywhere}'
@@ -81,12 +89,12 @@ def _paragraph(text, style="Normal"):
             f'<w:r><w:t xml:space="preserve">{value}</w:t></w:r></w:p>')
 
 
-def _diagram_paragraph(diagram, description, number, relationship):
+def _diagram_paragraph(diagram, description, number, relationship, locale):
     svg = ElementTree.fromstring(diagram)
     width, height = int(svg.attrib["width"]), int(svg.attrib["height"])
     extent_width = min(width * _EMU_PER_PIXEL, _MAX_DIAGRAM_WIDTH, _MAX_DIAGRAM_HEIGHT * width // height)
     extent_height = extent_width * height // width
-    picture_name = f"Process diagram {number}"
+    picture_name = translate(locale, "Process diagram {number}", number=number)
     description = escape(_INVALID_XML.sub("\ufffd", description))
     return (
         '<w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:drawing>'
@@ -106,9 +114,9 @@ def _diagram_paragraph(diagram, description, number, relationship):
     )
 
 
-def _docx(metadata, snapshot, diagrams):
+def _docx(metadata, snapshot, diagrams, locale):
     paragraphs = [_paragraph(metadata["title"], "Title")]
-    for heading, lines in _sections(metadata, snapshot):
+    for heading, lines in _sections(metadata, snapshot, locale):
         paragraphs.append(_paragraph(heading, "Heading1"))
         paragraphs.extend(_paragraph(line) for item in lines for line in item.splitlines() if line.strip())
     relationships = [f'<Relationship Id="rId1" Type="{_OFFICE}/styles" Target="styles.xml"/>']
@@ -116,14 +124,14 @@ def _docx(metadata, snapshot, diagrams):
     for number, process in enumerate(snapshot["processes"], start=1):
         kind = process["kind"]
         revision = process["revision"]
-        label = f'{kind.replace("_", "-")} v{revision}'
+        label = f'{process_kind(locale, kind)} v{revision}'
         relationship = f"rId{number + 1}"
         target = f'media/{kind.lower().replace("_", "-")}-v{revision}.svg'
         diagram = diagrams[kind]
         media[f"word/{target}"] = diagram
         relationships.append(f'<Relationship Id="{relationship}" Type="{_OFFICE}/image" Target="{target}"/>')
-        paragraphs.append(_paragraph(f"{label} diagram", "Heading1"))
-        paragraphs.append(_diagram_paragraph(diagram, f'{label} — {process["title"]}', number, relationship))
+        paragraphs.append(_paragraph(translate(locale, "{process} diagram", process=label), "Heading1"))
+        paragraphs.append(_diagram_paragraph(diagram, f'{label} — {process["title"]}', number, relationship, locale))
     document = (
         f'<w:document xmlns:w="{_WORD}" xmlns:r="{_OFFICE}" xmlns:wp="{_WORD_DRAWING}" '
         f'xmlns:a="{_DRAWING}" xmlns:pic="{_PICTURE}" xmlns:asvg="{_SVG_DRAWING}"><w:body>'
@@ -136,7 +144,7 @@ def _docx(metadata, snapshot, diagrams):
         f'<w:styles xmlns:w="{_WORD}"><w:style w:type="paragraph" w:default="1" w:styleId="Normal">'
         '<w:name w:val="Normal"/><w:pPr><w:spacing w:after="120" w:line="264" w:lineRule="auto"/></w:pPr>'
         '<w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Microsoft YaHei"/>'
-        '<w:sz w:val="24"/><w:lang w:val="en-US" w:eastAsia="zh-CN"/></w:rPr></w:style>'
+        f'<w:sz w:val="24"/><w:lang w:val="{locale}" w:eastAsia="zh-CN"/></w:rPr></w:style>'
         '<w:style w:type="paragraph" w:styleId="Title"><w:name w:val="Title"/><w:basedOn w:val="Normal"/>'
         '<w:pPr><w:keepNext/></w:pPr><w:rPr><w:b/><w:sz w:val="38"/></w:rPr></w:style>'
         '<w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/>'
@@ -169,10 +177,10 @@ def _docx(metadata, snapshot, diagrams):
     return output.getvalue()
 
 
-def render(metadata, snapshot, diagrams):
+def render(metadata, snapshot, diagrams, *, locale=ENGLISH_LOCALE):
     return {
-        "DOCX": _docx(metadata, snapshot, diagrams),
-        "HTML": _html(metadata, snapshot, diagrams),
+        "DOCX": _docx(metadata, snapshot, diagrams, locale),
+        "HTML": _html(metadata, snapshot, diagrams, locale),
         "AS_IS_SVG": diagrams["AS_IS"],
         "TO_BE_SVG": diagrams["TO_BE"],
     }

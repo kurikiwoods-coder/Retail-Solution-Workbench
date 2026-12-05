@@ -4,7 +4,8 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { ApiError, exportsPath, listRecords, projectPath, recordPath, scenariosPath, writeRecord, type Project } from './api'
 import { useResource, type Assessment } from './assessment-data'
 import { ListState, RecordDialog, TextField, readText } from './directory'
-import type { Locale, Messages } from './i18n'
+import { formatDate, numberFormat } from './format'
+import { localeNames, resolveLocale, type Locale, type Messages } from './i18n'
 import { CatalogSelect } from './requirements'
 import type { Scenario, ValueText } from './value-data'
 
@@ -39,13 +40,14 @@ interface ReportProps {
 
 const fileLabels = { csv: 'CSV', md: 'Markdown', html: 'HTML' } satisfies Record<ReportFile['format'], string>
 
-function DraftDialog({ assessments, scenarios, path, refresh, text, messages }: {
+function DraftDialog({ assessments, scenarios, path, refresh, text, messages, locale }: {
   assessments: Assessment[]
   scenarios: Scenario[]
   path: string
   refresh: () => void
   text: ValueText
   messages: Messages
+  locale: Locale
 }) {
   return <RecordDialog title={text.createDraft} submitLabel={text.createDraft} messages={messages}
     trigger={<Button className="primary-action"><Plus aria-hidden="true" />{text.createDraft}</Button>}
@@ -57,10 +59,13 @@ function DraftDialog({ assessments, scenarios, path, refresh, text, messages }: 
       await writeRecord<ReportExport>(path, 'POST', {
         assessment_id: assessment.id, assessment_revision: assessment.current_revision.revision,
         scenario_id: scenario.id, scenario_revision: scenario.current_revision.revision, risks,
-      })
+      }, resolveLocale(readText(data, 'document_locale')))
       refresh()
     }}
   >
+    <CatalogSelect name="document_locale" label={messages.documentLanguage} value={locale} required>
+      {Object.entries(localeNames).map(([code, name]) => <option key={code} value={code} lang={code}>{name}</option>)}
+    </CatalogSelect>
     <CatalogSelect name="assessment_id" label={text.assessmentRevision} value="" required>
       <option value="" disabled>{text.chooseAssessment}</option>
       {assessments.map(({ id, current_revision: revision }) => <option key={id} value={id}>
@@ -109,7 +114,7 @@ function FileTable({ files, path, locale, text }: { files: ReportFile[]; path: s
       <TableCell><a className="font-medium underline underline-offset-4" href={`/api/v1${path}/files/${file.format}`} download>
         {fileLabels[file.format]}
       </a></TableCell>
-      <TableCell>{new Intl.NumberFormat(locale).format(file.byte_count)}</TableCell>
+      <TableCell>{numberFormat(locale).format(file.byte_count)}</TableCell>
       <TableCell className="whitespace-normal"><code className="break-all">{file.sha256}</code></TableCell>
     </TableRow>)}</TableBody>
   </Table>
@@ -128,7 +133,7 @@ export function ReportsPage({ project, text, messages, locale }: ReportProps) {
     <div className="section-toolbar">
       <h2>{text.reports}</h2>
       {project.status === 'ACTIVE' && !!assessments.value?.length && !!scenarios.value?.length &&
-        <DraftDialog assessments={assessments.value} scenarios={scenarios.value} path={path} text={text} messages={messages} refresh={reports.refresh} />}
+        <DraftDialog assessments={assessments.value} scenarios={scenarios.value} path={path} text={text} messages={messages} locale={locale} refresh={reports.refresh} />}
     </div>
     {project.status === 'ACTIVE' && <>
       {!assessments.value && <ListState status={assessments.failed ? 'failed' : 'loading'} retry={assessments.refresh} messages={messages} />}
@@ -147,7 +152,7 @@ export function ReportsPage({ project, text, messages, locale }: ReportProps) {
           <div className="section-toolbar">
             <div>
               <h3 className="font-semibold">{label}</h3>
-              <time className="text-sm text-muted-foreground" dateTime={report.created_at}>{new Date(report.created_at).toLocaleString(locale)}</time>
+              <time className="text-sm text-muted-foreground" dateTime={report.created_at}>{formatDate(locale, report.created_at, true)}</time>
             </div>
             {canApprove && <ApprovalDialog path={reportPath} text={text} messages={messages} refresh={reports.refresh} />}
           </div>

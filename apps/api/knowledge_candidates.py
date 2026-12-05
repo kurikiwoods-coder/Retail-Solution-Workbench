@@ -4,6 +4,7 @@ from fastapi import APIRouter, Request, status
 from pydantic import StrictBool, StringConstraints, model_validator
 
 from apps.api.discovery import Dimension, MediumText, Pagination, Version
+from apps.api.localization import request_locale
 from apps.api.projects import Identifier, Input, Name
 from core import knowledge_candidates, knowledge_provider
 from core.database import transaction
@@ -59,7 +60,10 @@ def list_runs(project_id: str, request: Request, page: Pagination) -> list[dict]
 def run_provider(project_id: str, payload: RunInput, request: Request) -> dict:
     settings = request.app.state.settings
     kind = knowledge_provider.provider_kind(settings.provider_mode, settings.provider_model)
-    return knowledge_candidates.run(settings.database, project_id, payload.model_dump(), kind, settings.provider_model)
+    return knowledge_candidates.run(
+        settings.database, project_id, payload.model_dump(), kind, settings.provider_model,
+        locale=request_locale(request),
+    )
 
 
 @router.get("/candidates")

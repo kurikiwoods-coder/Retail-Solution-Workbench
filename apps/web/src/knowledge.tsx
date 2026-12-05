@@ -164,12 +164,12 @@ function EvidenceAction({ path, messages, text }: DocumentAreaProps) {
     />
 }
 
-function SearchResults({ path, messages, text, citationPath }: DocumentAreaProps & { citationPath?: string }) {
+function SearchResults({ path, messages, text, query, citationPath }: DocumentAreaProps & { query: string; citationPath?: string }) {
   const results = useResource((signal) => getRecord<KnowledgeCitation[]>(path, signal), path)
   if (!results.value) return <ListState status={results.failed ? 'failed' : 'loading'} retry={results.refresh} messages={messages} />
   if (!results.value.length) return <p role="status" className="text-sm text-muted-foreground">{text.noResults}</p>
   return <ul className="grid gap-3">{results.value.map((entry) => <li key={entry.chunk_id} className="grid justify-items-start gap-3 rounded-md border p-3">
-    <Citation entry={entry} text={text} />
+    <Citation entry={entry} text={text} query={query} />
     {citationPath && <EvidenceAction path={recordPath(citationPath, entry.chunk_id) + '/evidence'} messages={messages} text={text} />}
   </li>)}</ul>
 }
@@ -180,7 +180,7 @@ export function KnowledgePage({ project, messages, locale }: KnowledgeProps) {
   const searchId = useId()
   const searchInput = useRef<HTMLInputElement>(null)
   const [pin, setPin] = useState<DocumentRevision>()
-  const [search, setSearch] = useState<{ path: string; sequence: number }>()
+  const [search, setSearch] = useState<{ path: string; query: string; sequence: number }>()
   const [update, setUpdate] = useState(0)
 
   function submitSearch(event: FormEvent<HTMLFormElement>) {
@@ -192,7 +192,7 @@ export function KnowledgePage({ project, messages, locale }: KnowledgeProps) {
       params.set('source_id', pin.source_id)
       params.set('revision', String(pin.revision))
     }
-    setSearch((previous) => ({ path: path + '/search?' + params, sequence: (previous?.sequence ?? 0) + 1 }))
+    setSearch((previous) => ({ path: path + '/search?' + params, query: q, sequence: (previous?.sequence ?? 0) + 1 }))
   }
 
   return <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-5">
@@ -214,7 +214,7 @@ export function KnowledgePage({ project, messages, locale }: KnowledgeProps) {
           <p className="text-sm text-muted-foreground wrap-anywhere">{text.pinnedSearch} · {pin.title} · {text.revision} {pin.revision}</p>
           <Button variant="outline" size="sm" onClick={() => { setPin(undefined); setSearch(undefined); searchInput.current?.focus() }}>{text.searchCurrent}</Button>
         </div> : <p className="text-sm text-muted-foreground">{text.currentSearch}</p>}
-        {search && <SearchResults key={search.sequence} path={search.path} messages={messages} text={text}
+        {search && <SearchResults key={search.sequence} path={search.path} messages={messages} text={text} query={search.query}
           citationPath={!pin && project.status === 'ACTIVE' ? path + '/citations' : undefined} />}
       </div>
     </section>

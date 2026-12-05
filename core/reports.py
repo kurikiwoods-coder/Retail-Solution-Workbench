@@ -3,6 +3,7 @@ import json
 from uuid import uuid4
 
 from core import discovery, fit_gap, maturity, projects, report_formats, requirements, scenarios
+from core.localization import ENGLISH_LOCALE
 from core.projects import RecordConflict, RecordNotFound
 
 
@@ -105,13 +106,14 @@ def _assessment_evidence_is_current(snapshot):
 
 def _fresh(connection, record):
     saved = json.loads(record["snapshot_json"])
+    saved.pop("export_locale", None)
     if not _assessment_evidence_is_current(saved):
         return False
     try:
         current = _snapshot(connection, record["project_id"], record, saved["risks"])
     except RecordConflict:
         return False
-    return _serialize(current) == record["snapshot_json"]
+    return _serialize(current) == _serialize(saved)
 
 
 def _insert(connection, record, *, artifact_status=None):
@@ -125,7 +127,9 @@ def _insert(connection, record, *, artifact_status=None):
     )
     snapshot = json.loads(record["snapshot_json"])
     presentation = {**record, "status": artifact_status or record["status"]}
-    for format_name, payload in report_formats.render(snapshot, presentation).items():
+    for format_name, payload in report_formats.render(
+        snapshot, presentation, locale=snapshot.get("export_locale", ENGLISH_LOCALE),
+    ).items():
         connection.execute(
             "INSERT INTO report_files (project_id, export_id, format, content, sha256) VALUES (?, ?, ?, ?, ?)",
             (record["project_id"], record["id"], format_name, payload, sha256(payload).hexdigest()),
@@ -133,9 +137,11 @@ def _insert(connection, record, *, artifact_status=None):
     return _metadata(connection, presentation)
 
 
-def create_export(connection, project_id, references, risks):
+def create_export(connection, project_id, references, risks, *, locale=ENGLISH_LOCALE):
     projects.require_project(connection, project_id, active=True)
     snapshot = _snapshot(connection, project_id, references, risks)
+    if locale != ENGLISH_LOCALE:
+        snapshot["export_locale"] = locale
     identifier = str(uuid4())
     return _insert(connection, {
         **references, "project_id": project_id, "id": identifier, "series_id": identifier, "version": 1,

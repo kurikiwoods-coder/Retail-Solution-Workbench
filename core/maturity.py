@@ -1,26 +1,27 @@
 import json
 from fractions import Fraction
+from pathlib import Path
 from uuid import uuid4
 
 from core.discovery import require_evidence
 from core.projects import RecordConflict, RecordNotFound, now, require_project
 
 
-DIMENSION_PROMPTS = {
-    "PROCUREMENT": "How consistently are supplier purchasing and terms managed across stores?",
-    "INVENTORY": "How reliably can stores see available stock and act on replenishment needs?",
-    "WAREHOUSE": "How consistently are warehouse receiving, picking, and dispatch tracked?",
-    "STORE_OPERATIONS": "How consistently do stores execute and monitor operating procedures?",
-    "CRM": "How consistently are customer records and loyalty activity linked across channels?",
-    "FINANCE": "How reliably are retail transactions reconciled and reflected in financial reports?",
-    "DATA_BI": "How reliably do teams use governed retail data and reports for decisions?",
-    "INTEGRATION": "How reliably do critical systems exchange data, surface errors, and recover?",
-}
-DEFAULT_ANCHORS = {
-    "anchor_1": "Manual, fragmented records or procedures.",
-    "anchor_3": "Standardized procedures with partial system integration.",
-    "anchor_5": "Integrated and measured processes with continuous improvement.",
-}
+_QUESTION_TEXT = json.loads(Path(__file__).with_name("maturity_text.json").read_text(encoding="utf-8"))
+DIMENSION_PROMPTS = {dimension: text["en-US"] for dimension, text in _QUESTION_TEXT["prompts"].items()}
+DEFAULT_ANCHORS = {field: text["en-US"] for field, text in _QUESTION_TEXT["anchors"].items()}
+
+
+def localized_question(question, locale):
+    display = dict(question)
+    dimension = question["dimension_id"]
+    prompt = _QUESTION_TEXT["prompts"].get(dimension)
+    if locale == "en-US" or prompt is None or question["id"] != f"{dimension}-1":
+        return display
+    for field, text in {"prompt": prompt, **_QUESTION_TEXT["anchors"]}.items():
+        if display[field] == text["en-US"]:
+            display[field] = text.get(locale, display[field])
+    return display
 
 
 class InvalidAssessment(ValueError):

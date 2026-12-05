@@ -4,9 +4,11 @@ from fastapi import APIRouter, Request, Response, status
 from pydantic import Field, StrictBool, StringConstraints, model_validator
 
 from apps.api.discovery import MediumText, Pagination, Version
+from apps.api.localization import request_locale
 from apps.api.projects import Identifier, Input, Name
 from core import solutions
 from core.database import transaction
+from core.localization import ENGLISH_LOCALE
 
 
 router = APIRouter(prefix="/projects/{project_id}/solutions/proposals")
@@ -77,7 +79,10 @@ def list_proposals(project_id: str, request: Request, page: Pagination) -> list[
 @router.post("", status_code=status.HTTP_201_CREATED)
 def create_proposal(project_id: str, payload: ProposalInput, request: Request) -> dict:
     with transaction(request.app.state.settings.database, write=True) as connection:
-        return solutions.create(connection, project_id, payload.model_dump())
+        return solutions.create(
+            connection, project_id, payload.model_dump(),
+            locale=request_locale(request, default=ENGLISH_LOCALE),
+        )
 
 
 @router.get("/{proposal_id}")

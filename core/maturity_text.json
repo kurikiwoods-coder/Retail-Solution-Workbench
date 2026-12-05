@@ -1,0 +1,50 @@
+{
+  "prompts": {
+    "PROCUREMENT": {
+      "en-US": "How consistently are supplier purchasing and terms managed across stores?",
+      "zh-CN": "各门店对供应商采购和采购条款的管理有多一致？"
+    },
+    "INVENTORY": {
+      "en-US": "How reliably can stores see available stock and act on replenishment needs?",
+      "zh-CN": "各门店能否可靠地掌握可用库存并根据补货需求采取行动？"
+    },
+    "WAREHOUSE": {
+      "en-US": "How consistently are warehouse receiving, picking, and dispatch tracked?",
+      "zh-CN": "仓库对收货、拣货和发货的跟踪有多一致？"
+    },
+    "STORE_OPERATIONS": {
+      "en-US": "How consistently do stores execute and monitor operating procedures?",
+      "zh-CN": "各门店执行和监控运营流程的方式有多一致？"
+    },
+    "CRM": {
+      "en-US": "How consistently are customer records and loyalty activity linked across channels?",
+      "zh-CN": "各渠道关联客户档案和会员活动的方式有多一致？"
+    },
+    "FINANCE": {
+      "en-US": "How reliably are retail transactions reconciled and reflected in financial reports?",
+      "zh-CN": "零售交易能否得到可靠的对账并反映在财务报表中？"
+    },
+    "DATA_BI": {
+      "en-US": "How reliably do teams use governed retail data and reports for decisions?",
+      "zh-CN": "各团队能否可靠地使用经过治理的零售数据和报表进行决策？"
+    },
+    "INTEGRATION": {
+      "en-US": "How reliably do critical systems exchange data, surface errors, and recover?",
+      "zh-CN": "关键系统能否可靠地交换数据、报告错误并恢复运行？"
+    }
+  },
+  "anchors": {
+    "anchor_1": {
+      "en-US": "Manual, fragmented records or procedures.",
+      "zh-CN": "记录或流程以人工处理为主，且较为分散。"
+    },
+    "anchor_3": {
+      "en-US": "Standardized procedures with partial system integration.",
+      "zh-CN": "流程已标准化，系统已部分集成。"
+    },
+    "anchor_5": {
+      "en-US": "Integrated and measured processes with continuous improvement.",
+      "zh-CN": "流程已集成，设有衡量指标并持续改进。"
+    }
+  }
+}

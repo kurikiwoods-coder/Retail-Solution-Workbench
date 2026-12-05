@@ -2,6 +2,7 @@ from uuid import uuid4
 
 from core import fit_gap, knowledge, knowledge_provider, requirements
 from core.database import transaction
+from core.localization import DEFAULT_LOCALE, Locale
 from core.projects import RecordConflict, RecordNotFound, now, require_project
 
 
@@ -119,14 +120,14 @@ def _run_inputs(connection, project_id, fields, kind):
     return knowledge.search(connection, project_id, fields["query"], 5, provider_only=True)
 
 
-def _generate(kind, model, fields, citations):
+def _generate(kind, model, fields, citations, locale: Locale):
     if kind is None:
         return "DISABLED", "no_provider", []
     fixture_failure = kind == "FIXTURE" and fields["query"].casefold() in {"timeout fixture", "malformed fixture"}
     if not citations and not fixture_failure:
         return "ABSTAINED", "no_evidence", []
     try:
-        guessed = knowledge_provider.generate(kind, model, fields["task"], fields["query"], citations)
+        guessed = knowledge_provider.generate(kind, model, fields["task"], fields["query"], citations, locale=locale)
         found = knowledge_provider.validate(guessed, citations)
     except knowledge_provider.ProviderError as exc:
         reason = str(exc)
@@ -153,12 +154,12 @@ def _confirmed_rows(connection, project_id, fields, found):
     return rows
 
 
-def run(database, project_id, fields, kind, model):
+def run(database, project_id, fields, kind, model, *, locale: Locale = DEFAULT_LOCALE):
     if fields["authorized"] is not True:
         raise RecordConflict("provider_authorization_required", "Authorize this run before using a provider.")
     with transaction(database) as connection:
         citations = _run_inputs(connection, project_id, fields, kind)
-    status, reason, found = _generate(kind, model, fields, citations)
+    status, reason, found = _generate(kind, model, fields, citations, locale)
     identifier, timestamp = str(uuid4()), now()
     with transaction(database, write=True) as connection:
         require_project(connection, project_id, active=True)

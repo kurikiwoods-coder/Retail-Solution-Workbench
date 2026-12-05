@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import maturityText from '../../../core/maturity_text.json'
 import type { Locale } from './i18n'
 
 export type SourceType = 'INTERVIEW' | 'NOTE' | 'REPORT' | 'OTHER'
@@ -57,6 +58,14 @@ export interface RubricQuestion {
   anchor_1: string
   anchor_3: string
   anchor_5: string
+}
+
+type QuestionTextField = 'prompt' | keyof typeof maturityText.anchors
+
+export function questionText(question: RubricQuestion, field: QuestionTextField, locale: Locale) {
+  if (question.id !== `${question.dimension_id}-1`) return question[field]
+  const translation = field === 'prompt' ? maturityText.prompts[question.dimension_id] : maturityText.anchors[field]
+  return translation?.['en-US'] === question[field] ? translation[locale] : question[field]
 }
 
 export interface Rubric {

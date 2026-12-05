@@ -1,4 +1,5 @@
 import argparse
+import errno
 import json
 import socket
 import sqlite3
@@ -11,6 +12,24 @@ from apps.api.config import DEFAULT_PORT, Settings, default_data_directory
 from apps.api.main import create_app
 from core.backup import backup, restore
 from core.database import DatabaseError, inspect_database
+from core.localization import DEFAULT_LOCALE, ENGLISH_LOCALE
+from core.localized_messages import localize_message
+
+
+_OS_FAILURES = {
+    errno.EACCES: "The operating system denied access",
+    errno.EADDRINUSE: "The requested port is already in use",
+    errno.ENOENT: "The requested file or directory does not exist",
+    errno.ENOSPC: "Local storage is full",
+}
+
+
+def _operation_failure(failure: DatabaseError | OSError | sqlite3.Error) -> str:
+    if isinstance(failure, DatabaseError) or isinstance(failure, FileExistsError) and failure.errno is None:
+        return str(failure)
+    if isinstance(failure, OSError):
+        return _OS_FAILURES.get(failure.errno, "A local system operation failed")
+    return "Local storage encountered a database error"
 
 
 def port_number(value: str) -> int:
@@ -27,7 +46,9 @@ def main() -> int:
     parser = argparse.ArgumentParser(prog="python -m apps.api")
     commands = parser.add_subparsers(dest="command", required=True)
     for command in ("serve", "check", "backup", "restore"):
-        commands.add_parser(command).add_argument("--data-dir", type=Path)
+        command_parser = commands.add_parser(command)
+        command_parser.add_argument("--data-dir", type=Path)
+        command_parser.add_argument("--locale", choices=(DEFAULT_LOCALE, ENGLISH_LOCALE), default=DEFAULT_LOCALE)
 
     commands.choices["serve"].add_argument("--port", type=port_number, default=DEFAULT_PORT)
     commands.choices["serve"].add_argument("--web-dir", type=Path)
@@ -59,7 +80,11 @@ def main() -> int:
         else:
             result = restore(arguments.source, settings.database)
     except (DatabaseError, OSError, sqlite3.Error) as failure:
-        print(f"Workbench operation failed: {failure}", file=sys.stderr)
+        detail = localize_message(arguments.locale, _operation_failure(failure), code="cli_error")
+        if arguments.locale == DEFAULT_LOCALE:
+            print(f"工作台操作失败：{detail}", file=sys.stderr)
+        else:
+            print(f"Workbench operation failed: {detail}", file=sys.stderr)
         return 1
     print(json.dumps(result, sort_keys=True))
     return 0

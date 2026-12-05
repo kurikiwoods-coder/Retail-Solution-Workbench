@@ -6,6 +6,7 @@ import subprocess
 import sys
 import time
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -212,7 +213,7 @@ class HttpFoundationTests(unittest.TestCase):
             "Origin": origin, "Content-Type": "text/plain",
         }, body=payload)[0], 415)
         self.assertEqual(self.request("POST", path, headers={
-            "Origin": origin, "Content-Type": "application/json",
+            "Origin": origin, "Content-Type": "application/json", "Accept-Language": "en-US",
         }, body='{"name":" "}')[:2], (422, {
             "error": {"code": "invalid_request", "message": "One or more request fields are invalid"},
         }))
@@ -224,8 +225,53 @@ class HttpFoundationTests(unittest.TestCase):
         self.assertIn(b"Synthetic M01", body)
         self.assertIn("connect-src 'self'", headers["content-security-policy"])
         self.assertEqual(self.request("GET", "/assets/missing.js")[0], 404)
-        self.assertEqual(self.request("GET", "/api/v1/missing", headers={"Accept": "text/html"})[:2],
+        self.assertEqual(self.request("GET", "/api/v1/missing", headers={
+            "Accept": "text/html", "Accept-Language": "en-US",
+        })[:2],
                          (404, {"error": {"code": "not_found", "message": "API route not found"}}))
+
+    def test_localized_errors_are_isolated_across_requests(self):
+        preferences = [
+            (None, "zh-CN"), ("zh-CN", "zh-CN"), ("en-US", "en-US"),
+            ("fr-FR, en-GB;q=0.9, zh-CN;q=0.2", "en-US"), ("fr-FR, en;q=invalid", "zh-CN"),
+        ]
+        messages = {"zh-CN": "未找到项目。", "en-US": "Project not found"}
+
+        def check(pair):
+            header, _locale = pair
+            return self.request("GET", "/api/v1/projects/synthetic-missing", headers={
+                "Accept-Language": header,
+            } if header else {})
+
+        cases = preferences * 4
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            responses = list(pool.map(check, cases))
+        for (header, locale), (status, payload, headers) in zip(cases, responses, strict=True):
+            with self.subTest(header=header):
+                self.assertEqual(status, 404)
+                self.assertEqual(payload, {"error": {"code": "not_found", "message": messages[locale]}})
+                self.assertEqual(headers["content-language"], locale)
+                self.assertIn("Accept-Language", headers["vary"])
+
+    def test_localized_validation_conflict_and_early_rejection(self):
+        path = "/api/v1/projects"
+        headers = {"Content-Type": "application/json", "Accept-Language": "zh-CN"}
+        status, invalid, _ = self.request("POST", path, headers=headers, body='{"name":""}')
+        self.assertEqual((status, invalid["error"]), (
+            422, {"code": "invalid_request", "message": "一个或多个请求字段无效。"},
+        ))
+        status, project, _ = self.request("POST", path, headers=headers, body='{"name":"Synthetic locale"}')
+        self.assertEqual(status, 201)
+        status, conflict, _ = self.request(
+            "PATCH", f"{path}/{project['id']}", headers=headers, body='{"name":"Changed","revision":2}',
+        )
+        self.assertEqual((status, conflict["error"]), (
+            409, {"code": "stale_revision", "message": "记录已变更，请重新加载后再保存。"},
+        ))
+        status, rejection, _ = self.request("GET", path, headers={**headers, "Host": "example.invalid"})
+        self.assertEqual((status, rejection["error"]), (
+            400, {"code": "invalid_host", "message": "请使用本机回环地址访问工作台。"},
+        ))
 
 
 if __name__ == "__main__":

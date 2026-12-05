@@ -66,17 +66,19 @@ await withInstance(python, async ({ withServer, env }) => {
       const scenarioPath = scope + "/scenarios/" + scenario.id;
       const article = scenarioArticle(page);
       const result = baseResult(article);
-      for (const value of ["130000", "180000", "38.4615%", "2 years"]) await control(result, "cell", value).waitFor();
-      assert.equal(await control(result, "cell", "50000").count(), 2);
+      for (const value of ["USD 130,000.00", "USD 180,000.00", "38.4615%", "2 years"]) await control(result, "cell", value).waitFor();
+      assert.equal(await control(result, "cell", "USD 50,000.00").count(), 2);
       await article.locator("summary").filter({ hasText: /^Base · Annual cash flows$/ }).click();
       await control(article, "table", "Base · Annual cash flows").waitFor();
       await images.capture(page, "m05-scenario.png");
       pass("Create and display the golden scenario, validate negative and uneven-length inputs, and show cash flows");
 
       await control(page, "link", "Reports").click();
-      async function createDraft() {
+      async function createDraft(locale) {
         await control(page, "button", "Create draft report").click();
         const draftForm = control(page, "dialog", "Create draft report");
+        assert.equal(await control(draftForm, "combobox", "Document language").inputValue(), "en-US");
+        if (locale) await control(draftForm, "combobox", "Document language").selectOption(locale);
         await control(draftForm, "combobox", "Assessment revision").selectOption(assessment.id);
         await control(draftForm, "combobox", "Scenario revision").selectOption(scenario.id);
         await control(draftForm, "textbox", "Additional risks, one per line").fill("Fixture rollout risk");
@@ -108,8 +110,16 @@ await withInstance(python, async ({ withServer, env }) => {
       await images.capture(page, "m05-approved-report.png");
       pass("Approve an immutable report version and verify all three browser downloads against displayed metadata");
 
-      const pendingDraft = await createDraft();
+      const pendingDraft = await createDraft("zh-CN");
       assert.equal(pendingDraft.status, "DRAFT");
+      const pendingHtml = page.waitForEvent("download");
+      await reportArticle(page, "Draft", 1).filter({
+        has: page.locator(`a[href="/api/v1${scope}/exports/${pendingDraft.id}/files/html"]`),
+      }).getByRole("link", { name: "HTML", exact: true }).click();
+      const chineseHtml = await readFile(await (await pendingHtml).path(), "utf8");
+      assert.match(chineseHtml, /<html lang="zh-CN">/);
+      assert.match(chineseHtml, /成熟度评分与覆盖率/);
+      assert.match(chineseHtml, /Fixture rollout risk/);
       await control(page, "link", "Value scenarios").click();
       await control(scenarioArticle(page), "button", "Create revision").click();
       const reviseForm = control(page, "dialog", "Create revision");
