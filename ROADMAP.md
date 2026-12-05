@@ -1,3 +1,5 @@
+English | [简体中文](ROADMAP.zh-CN.md)
+
 # Roadmap
 
 The workbench is a personal open-source Public Preview for local retail ERP presales and solution design. Plans depend on maintainer time and review.

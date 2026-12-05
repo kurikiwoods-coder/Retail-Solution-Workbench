@@ -1,6 +1,8 @@
 Retail Solution Workbench documentation site
 Third-party notices
 
+Simplified Chinese: README.zh-CN.txt
+
 The Workbench's own source is covered by the repository's MIT license.
 The components below retain their copyright and license terms. Exact dependency
 versions are recorded in docs-site/package-lock.json.

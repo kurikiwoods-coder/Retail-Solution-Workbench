@@ -1,3 +1,5 @@
+English | [简体中文](DEVELOPMENT.zh-CN.md)
+
 # Development
 
 Use a short writable checkout path on Windows 11 x64 and PowerShell 7.5 or later with SHA3-256 support. The application and documentation have separate toolchains and locks. The [Windows installation guide](docs/INSTALLATION.md) explains the application runtimes, local data directory, and recovery commands. The [documentation guide](docs-site/README.md) describes the Astro and Starlight toolchain.

@@ -1,3 +1,5 @@
+English | [简体中文](LICENSE-COMPATIBILITY-REPORT.zh-CN.md)
+
 # Project license compatibility review
 
 **Approved project license** MIT, `Copyright (c) 2026 kurikiwoods-coder`, approved December 5, 2026. The [root license](LICENSE) covers original project-owned code.

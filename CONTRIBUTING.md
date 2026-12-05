@@ -1,3 +1,5 @@
+English | [简体中文](CONTRIBUTING.zh-CN.md)
+
 # Contributing
 
 Open a [GitHub issue](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/issues/new/choose) for a reproducible bug or a proposal that changes project scope. Use [Support](SUPPORT.md) for setup and workflow questions, and follow the [security policy](SECURITY.md) for suspected vulnerabilities.

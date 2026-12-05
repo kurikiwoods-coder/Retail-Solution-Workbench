@@ -1,0 +1,42 @@
+name: 缺陷报告
+description: 报告可以复现的应用或文档问题
+title: 'bug: '
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请使用合成数据，并从日志和截图中移除客户数据、私有路径及凭据。
+        疑似漏洞请先阅读[安全政策](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/SECURITY.zh-CN.md)。
+  - type: dropdown
+    id: area
+    attributes:
+      label: 问题出现在哪里？
+      options:
+        - Windows 安装或启动
+        - 工作台操作流程
+        - 备份或恢复
+        - 文档
+        - 其他
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 版本和环境
+      description: 请注明提交号或版本。适用时提供 Windows 版本或文档页面地址。
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 请提供命令或操作流程，以及能复现问题的最小合成输入。
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 预期与实际表现
+      description: 请分别描述预期和实际表现，并附上清理后的相关错误信息。
+    validations:
+      required: true

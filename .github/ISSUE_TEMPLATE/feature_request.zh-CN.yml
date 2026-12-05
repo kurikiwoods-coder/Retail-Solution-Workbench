@@ -1,0 +1,27 @@
+name: 功能建议
+description: 提出范围明确的应用或文档改进
+title: 'proposal: '
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请使用合成示例。请勿在议题中包含客户信息或保密的业务材料。
+  - type: textarea
+    id: problem
+    attributes:
+      label: 操作流程和问题
+      description: 请说明谁在执行什么任务，以及当前流程在哪一步遇到困难。
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: 预期结果
+      description: 请说明期望的结果以及如何验证该结果。
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: 替代方案或相关背景
+      description: 可提供变通方法、相关议题或最小合成示例。

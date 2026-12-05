@@ -1,9 +1,11 @@
+English | [简体中文](CHANGELOG.zh-CN.md)
+
 # Changelog
 
 ## Unreleased
 
-- Add or refine the public project overview, tutorials, architecture diagrams, and developer and contributor guides.
-- Add issue forms and a pull request template with guidance for reporting synthetic reproduction details.
+- Complete the English and Simplified Chinese project overview, tutorials, architecture diagrams, and developer and contributor guides.
+- Add bilingual issue forms and a pull request template with guidance for reporting synthetic reproduction details.
 - Keep preview usage boundaries, untested security scenarios, and Windows runtime disclosures visible.
 
 ## Initial public source preview
