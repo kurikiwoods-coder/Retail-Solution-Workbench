@@ -1,5 +1,5 @@
 {
-  "globs": ["src/content/docs/**/*.md", "README.md", "upstream-skills-provenance.md", "../README.md", "../AGENTS.md", "../.agents/skills/oss-project-docs/**/*.md"],
+  "globs": ["src/content/docs/**/*.md", "README*.md", "upstream-skills-provenance*.md", "../README*.md", "../AGENTS.md", "../.agents/skills/oss-project-docs/**/*.md"],
   "config": {
     "default": true,
     "MD013": false,

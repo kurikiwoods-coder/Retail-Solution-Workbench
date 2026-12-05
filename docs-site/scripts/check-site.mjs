@@ -3,6 +3,7 @@ import { join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import SwaggerParser from '@apidevtools/swagger-parser';
 import { load } from 'cheerio';
+import { parse } from 'yaml';
 
 const site = fileURLToPath(new URL('..', import.meta.url));
 const repository = resolve(site, '..');
@@ -15,6 +16,7 @@ const repoUrl = 'https://github.com/' + owner + '/' + project;
 const external = new Set();
 const failures = [];
 const pages = new Map();
+const redirects = new Map();
 const externalMode = process.argv.includes('--external');
 
 async function isFile(path) {
@@ -37,16 +39,40 @@ function routeFor(id) {
 for (const file of await readdir(dist, { recursive: true })) {
   if (!file.endsWith('index.html')) continue;
   const slug = '/' + file.replaceAll('\\', '/').slice(0, -10);
-  pages.set(slug, load(await readFile(join(dist, file), 'utf8')));
+  const $ = load(await readFile(join(dist, file), 'utf8'));
+  const redirect = $('meta[http-equiv="refresh"]').attr('content')?.match(/url=(.*)$/i)?.[1];
+  if (redirect) redirects.set(slug, redirect);
+  else pages.set(slug, $);
 }
 const plan = JSON.parse(await readFile(join(site, 'doc-plan.json'), 'utf8'));
 const planned = new Set(plan.pages.map(({ id }) => routeFor(id)));
-const fallback = [...planned]
-  .filter((path) => path !== '/' && !path.startsWith('/zh/') && !planned.has('/zh' + path))
-  .map((path) => '/zh' + path);
-const expected = new Set([...planned, ...fallback]);
-if (pages.size !== expected.size || [...expected].some((path) => !pages.has(path))) {
-  failures.push('Built routes differ from the DocPlan with Starlight locale fallback: ' + [...pages.keys()].sort().join(', '));
+const sectionLevels = ($) => $('.sl-markdown-content :is(h2, h3, h4, h5, h6)').toArray().map((node) => node.tagName);
+for (const route of [...planned].filter((route) => !route.startsWith('/en/'))) {
+  const english = '/en' + route;
+  const chinesePage = pages.get(route);
+  const englishPage = pages.get(english);
+  if (!chinesePage || !englishPage) {
+    failures.push('Missing authored locale pair: ' + route);
+    continue;
+  }
+  if (sectionLevels(chinesePage).join(',') !== sectionLevels(englishPage).join(',')) {
+    failures.push('Section structure differs between locales: ' + route);
+  }
+  const code = ($) => $('.sl-markdown-content pre').toArray().map((node) => $(node).text().trim());
+  const chineseCode = code(chinesePage);
+  const englishCode = code(englishPage);
+  if (chineseCode.length !== englishCode.length) failures.push('Code block coverage differs: ' + route);
+}
+for (const route of [...planned].filter((route) => route.startsWith('/en/'))) {
+  if (!planned.has(route.slice(3))) failures.push('Missing Chinese locale pair: ' + route);
+}
+if (pages.size !== planned.size || [...planned].some((path) => !pages.has(path))) {
+  failures.push('Built routes differ from the authored DocPlan: ' + [...pages.keys()].sort().join(', '));
+}
+for (const [route, target] of redirects) {
+  if (!route.startsWith('/zh/') || target !== base + (route.slice(3) || '/') || !pages.has(route.slice(3) || '/')) {
+    failures.push('Unexpected legacy redirect: ' + route + ' → ' + target);
+  }
 }
 
 async function checkLink(href, current, markdownFile = '') {
@@ -59,7 +85,9 @@ async function checkLink(href, current, markdownFile = '') {
     if (href.startsWith('#')) return;
     const path = decodeURIComponent(href.split(/[#?]/, 1)[0]);
     const target = resolve(markdownFile, path);
-    if (!target.startsWith(repository + sep) || !await isFile(target)) failures.push('Missing README link: ' + href);
+    if (!target.startsWith(repository + sep) || !await stat(target).catch(() => null)) {
+      failures.push('Missing Markdown link from ' + markdownFile + ': ' + href);
+    }
     return;
   }
   const url = new URL(href, origin + base + current);
@@ -84,6 +112,7 @@ async function checkLink(href, current, markdownFile = '') {
   }
   const path = url.pathname.slice(base.length) || '/';
   const route = path.endsWith('/') ? path : path + '/';
+  if (redirects.has(route)) return;
   const page = pages.get(route);
   if (page) {
     const fragment = decodeURIComponent(url.hash.slice(1));
@@ -95,21 +124,71 @@ async function checkLink(href, current, markdownFile = '') {
   if (!await isFile(localFile(dist, path))) failures.push('Missing built link from ' + current + ': ' + href);
 }
 
+const referencedDiagrams = new Set();
 for (const [route, $] of pages) {
-  if ($('h1').length !== 1 || !$('html').attr('lang') || !$('title').text().trim()) {
+  const lang = route.startsWith('/en/') ? 'en' : 'zh-CN';
+  if ($('h1').length !== 1 || $('html').attr('lang') !== lang || !$('title').text().trim() ||
+      $('body').text().includes('\uFFFD')) {
     failures.push('Missing or ambiguous structural page metadata: ' + route);
   }
   for (const element of $('a[href], img[src], link[rel="stylesheet"][href], script[src]').toArray()) {
     const tag = $(element);
     if (tag.is('img') && !tag.attr('alt')?.trim()) failures.push('Missing image alt text: ' + route + ' ' + tag.attr('src'));
-    await checkLink(tag.attr('href') ?? tag.attr('src'), route);
+    const link = tag.attr('href') ?? tag.attr('src');
+    if (tag.is('img') && link.startsWith(base + '/diagrams/')) referencedDiagrams.add(link.slice(base.length));
+    await checkLink(link, route);
   }
 }
 
-for (const file of ['README.md', 'docs-site/README.md']) {
+for (const file of await readdir(join(site, 'diagrams'), { recursive: true })) {
+  if (!file.endsWith('.mmd')) continue;
+  const path = '/diagrams/' + file.replaceAll('\\', '/').slice(0, -4);
+  for (const variant of [path + '.svg', path + '-dark.svg']) {
+    if (!referencedDiagrams.has(variant)) failures.push('Unreferenced diagram: ' + variant);
+  }
+}
+
+const readmes = ['README.md', 'README.zh-CN.md', 'docs-site/README.md', 'docs-site/README.zh-CN.md'];
+const readmeHeadings = [];
+for (const file of readmes) {
   const markdown = await readFile(join(repository, file), 'utf8');
+  readmeHeadings.push([...markdown.matchAll(/^##\s+/gm)].length);
   const source = resolve(repository, file, '..');
   for (const match of markdown.matchAll(/\]\(([^)]+)\)/g)) await checkLink(match[1], '/', source);
+}
+if (readmeHeadings[0] !== readmeHeadings[1] || readmeHeadings[2] !== readmeHeadings[3]) {
+  failures.push('README section coverage differs between locales.');
+}
+for (const stem of ['bug_report', 'feature_request']) {
+  const directory = join(repository, '.github', 'ISSUE_TEMPLATE');
+  const contents = await Promise.all([stem + '.yml', stem + '.zh-CN.yml'].map((file) =>
+    readFile(join(directory, file), 'utf8').then(parse)));
+  const shape = (form) => form.body.map(({ type, id, validations }) => [type, id, validations?.required ?? false]);
+  if (JSON.stringify(shape(contents[0])) !== JSON.stringify(shape(contents[1]))) {
+    failures.push('Issue form fields differ between locales: ' + stem);
+  }
+}
+const repositoryPairs = [
+  'CONTRIBUTING', 'DEVELOPMENT', 'SECURITY', 'SUPPORT', 'CODE_OF_CONDUCT', 'CHANGELOG', 'ROADMAP',
+  'LICENSE-COMPATIBILITY-REPORT', 'OPEN-SOURCE-ATTRIBUTION', 'THIRD-PARTY-NOTICES',
+  'THIRD-PARTY-PROVENANCE-EXCEPTIONS',
+  'docs/ARCHITECTURE', 'docs/INSTALLATION', 'docs/REPRODUCIBILITY', 'docs/SCREENSHOT-INVENTORY',
+  'docs/USER-GUIDE', 'docs/security/public-preview-limitations',
+  'docs-site/upstream-skills-provenance', 'tests/browser/README',
+  '.agents/skills/oss-project-docs/references/maintenance-and-release',
+  '.agents/skills/oss-project-docs/references/planning-and-verification',
+];
+for (const stem of repositoryPairs) {
+  const siblings = [stem + '.md', stem + '.zh-CN.md'];
+  const contents = await Promise.all(siblings.map((file) => readFile(join(repository, file), 'utf8')));
+  const outline = (text) => [...text.matchAll(/^(#{2,6})\s+/gm)].map((match) => match[1]).join(' ');
+  if (outline(contents[0]) !== outline(contents[1])) failures.push('Bilingual document outline differs: ' + stem);
+  for (const [index, markdown] of contents.entries()) {
+    const source = resolve(repository, siblings[index], '..');
+    const counterpart = siblings[1 - index].split('/').at(-1);
+    if (!markdown.includes('](' + counterpart + ')')) failures.push('Missing language link: ' + siblings[index]);
+    for (const match of markdown.matchAll(/\]\(([^)]+)\)/g)) await checkLink(match[1], '/', source);
+  }
 }
 
 const specification = JSON.parse(await readFile(join(dist, 'reference-files/openapi.json'), 'utf8'));
@@ -117,7 +196,8 @@ await SwaggerParser.validate(specification, { resolve: { external: false } });
 if (!await isFile(join(dist, 'pagefind/pagefind.js'))) failures.push('Pagefind asset is missing from the static build.');
 
 if (failures.length) throw new Error(failures.join('\n'));
-console.log('Checked ' + planned.size + ' authored routes, ' + fallback.length + ' language fallbacks, internal paths and fragments, image alt text, README targets and OpenAPI validity.');
+console.log('Checked ' + planned.size + ' authored routes, ' + redirects.size + ' legacy redirects, ' +
+  repositoryPairs.length + ' repository document pairs, internal links, images, diagram references, README targets and OpenAPI validity.');
 
 if (externalMode) {
   let failed = 0;

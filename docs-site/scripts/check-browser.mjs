@@ -77,7 +77,7 @@ async function inspect(page, path, key, expectedTheme) {
     .analyze();
   const issues = analysis.violations.map(({ id, nodes }) => ({ id, targets: nodes.map(({ target }) => target) }));
   if (issues.length) failures.push(key + ' ' + JSON.stringify(issues));
-  if (capture && ['/', '/zh/', '/architecture/system/', '/reference/database/'].includes(path)) {
+  if (capture && ['/', '/architecture/system/', '/reference/database/'].includes(path.replace(/^\/en\//, '/'))) {
     await page.screenshot({ path: join(capture, key.replaceAll('/', '_') + '.png'), fullPage: path === '/', animations: 'disabled' });
   }
   results.push({ key, violations: issues.length });
@@ -86,12 +86,13 @@ async function inspect(page, path, key, expectedTheme) {
 try {
   if (capture) await mkdir(capture, { recursive: true });
   const plan = JSON.parse(await readFile(join(root, 'doc-plan.json'), 'utf8'));
+  const bilingual = (paths) => paths.flatMap((path) => [path, '/en' + path]);
   browser = await launchBrowser();
   for (const configuration of [
     { name: 'desktop-light', width: 1440, height: 1000, colorScheme: 'light', paths: plan.pages.map(({ id }) => pathFor(id)) },
-    { name: 'desktop-dark', width: 1440, height: 1000, colorScheme: 'dark', paths: ['/', '/architecture/system/', '/reference/database/'] },
-    { name: 'mobile-light', width: 390, height: 844, colorScheme: 'light', paths: ['/', '/zh/', '/start/installation/', '/reference/database/', '/architecture/system/', '/tutorial/requirements/', '/tutorial/financial-evaluation/', '/tutorial/backup-recovery/'] },
-    { name: 'mobile-dark', width: 390, height: 844, colorScheme: 'dark', paths: ['/', '/zh/tutorial/first-workflow/', '/architecture/system/', '/reference/database/'] },
+    { name: 'desktop-dark', width: 1440, height: 1000, colorScheme: 'dark', paths: bilingual(['/', '/architecture/system/', '/reference/database/']) },
+    { name: 'mobile-light', width: 390, height: 844, colorScheme: 'light', paths: bilingual(['/', '/start/installation/', '/reference/database/', '/architecture/system/', '/tutorial/requirements/', '/tutorial/financial-evaluation/', '/tutorial/backup-recovery/']) },
+    { name: 'mobile-dark', width: 390, height: 844, colorScheme: 'dark', paths: bilingual(['/', '/tutorial/first-workflow/', '/architecture/system/', '/reference/database/']) },
   ]) {
     const { name, width, height, colorScheme, paths } = configuration;
     const context = await browser.newContext({ viewport: { width, height }, colorScheme, serviceWorkers: 'block' });
@@ -108,14 +109,28 @@ try {
       });
       for (const path of paths) await inspect(page, path, name + path, colorScheme);
       if (name === 'desktop-light' || name === 'mobile-light') {
-        await open(page, '/');
-        await page.getByRole('button', { name: 'Search', exact: true }).click();
-        const search = page.locator('#starlight__search input').first();
-        await search.fill('SQLite');
-        const result = page.locator('.pagefind-ui__result-link[href*="/reference/database/"]').first();
-        await result.waitFor({ state: 'visible', timeout: 10000 });
-        await result.click();
-        await page.waitForURL('**/reference/database/**');
+        for (const [home, query, target] of [
+          ['/', '数据库', '/reference/database/'],
+          ['/', '成熟度评估', '/tutorial/maturity-assessment/'],
+          ['/en/', 'SQLite', '/en/reference/database/'],
+        ]) {
+          await open(page, home);
+          await page.locator('site-search button[data-open-modal]:visible').first().click();
+          await page.locator('#starlight__search input').first().fill(query);
+          const result = page.locator('.pagefind-ui__result-link[href="' + base + target + '"]').first();
+          await result.waitFor({ state: 'visible', timeout: 10000 });
+          await result.click();
+          await page.waitForURL(site + target);
+          results.push({ key: name + home + 'search', query, target, status: 'PASS' });
+        }
+        if (name === 'desktop-light') {
+          const language = page.locator('starlight-lang-select select:visible').first();
+          await language.selectOption({ label: '简体中文' });
+          await page.waitForURL(site + '/reference/database/');
+          await page.locator('starlight-lang-select select:visible').first().selectOption({ label: 'English' });
+          await page.waitForURL(site + '/en/reference/database/');
+          results.push({ key: name + '/language-switch', status: 'PASS' });
+        }
         await open(page, '/');
         const toggle = page.locator('starlight-theme-select select');
         if (await toggle.isVisible()) {
@@ -124,7 +139,6 @@ try {
           await page.reload({ waitUntil: 'networkidle' });
           assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
         }
-        results.push({ key: name + '/search', query: 'SQLite', target: '/reference/database/', status: 'PASS' });
       }
     } finally {
       await context.close();
