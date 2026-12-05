@@ -2,14 +2,20 @@
 
 # Retail Solution Workbench
 
-An open-source retail ERP presales and solution design workbench.
+An open-source workbench for retail ERP presales and solution design. Connect store discovery evidence to requirements, Fit-Gap decisions, financial scenarios and reviewed deliverables.
 
 [![Windows CI on main](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/actions/workflows/windows-ci.yml/badge.svg?branch=main)](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/actions/workflows/windows-ci.yml)
 [![MIT license](https://img.shields.io/github/license/kurikiwoods-coder/Retail-Solution-Workbench)](LICENSE)
 
 **Public Preview.** For one local user on Windows 11 x64. Use trusted input files and keep the application on loopback.
 
-[Get started](#quick-start) · [Learn a workflow](#tutorials) · [Browse the references](#api-and-database-references) · [Review known limitations](#security-and-known-limitations)
+[Install](#installation) · [Quick start](#quick-start) · [Tutorials](#tutorials) · [Documentation](#documentation) · [Preview limits](#security-and-known-limitations)
+
+## Application screenshots
+
+[![Saved AS-IS store-receiving process in the Workbench with its steps, revision and diagram](docs-site/src/assets/workbench-process.png)](docs-site/src/assets/workbench-process.png)
+
+A saved store-receiving revision from a real Microsoft Edge session with synthetic data. [Browse nine application screens](docs/SCREENSHOT-INVENTORY.md) · [Open the seven-second process demo GIF](docs/screenshots/workbench-process-demo.gif)
 
 ## Introduction
 
@@ -21,23 +27,19 @@ Retail engagements often leave discovery evidence, requirements, costs and decis
 
 ## Key features
 
-- Manage customers, stakeholders, store scope and project assumptions.
-- Record discovery sources and evidence. Import trusted documents into the local knowledge workflow and search for references.
-- Assess business maturity with a versioned rubric, evidence and coverage. Register requirements, track changes and link dependencies.
-- Review potential product capabilities against requirements and record Fit-Gap classifications and decisions.
-- Compare total cost of ownership (TCO), benefits, return on investment (ROI) and payback across scenarios.
-- Design AS-IS and TO-BE process revisions, review and approve proposals and reports, and download versioned artifacts.
-- Back up and verify the local SQLite database with the CLI and restore it into a fresh directory.
-
-## Application screenshots
-
-![Workbench in Microsoft Edge showing the steps and saved revision of a synthetic store-receiving process](docs-site/src/assets/workbench-process.png)
-
-The screenshot shows the running application with synthetic store-receiving data. [Screenshot gallery](docs/SCREENSHOT-INVENTORY.md) · [Watch the seven-second AS-IS process demo](docs/screenshots/workbench-process-demo.gif)
+- **Project scope.** Manage customers, stakeholders, store scope and assumptions.
+- **Discovery and knowledge.** Record sources and evidence, import trusted documents and search local references.
+- **Assessment and requirements.** Score maturity against a versioned rubric, check coverage and track requirement revisions and dependencies.
+- **Fit-Gap.** Evaluate candidate product capabilities against requirements and record classifications and decisions.
+- **Financial scenarios.** Compare total cost of ownership (TCO), benefits, return on investment (ROI) and payback.
+- **Design and outputs.** Save AS-IS and TO-BE process revisions, approve proposals and reports, and download versioned artifacts.
+- **Recovery.** Verify a local SQLite backup and restore it to a fresh directory with the CLI.
 
 ## Architecture
 
-The browser loads the Vite-built interface and calls the FastAPI JSON API on the same HTTP loopback origin. Python domain services validate project scope and pinned revisions. SQLite stores project records, evidence, attachments and generated artifacts locally. The standard manual workflow needs no model service. Optional Ollama integration uses a separately configured local endpoint. [Repository architecture](docs/ARCHITECTURE.md) · [Architecture guide](docs-site/src/content/docs/en/architecture/system.md) · [System context diagram source](docs-site/diagrams/system-context.mmd)
+**Local request path** · Browser UI → FastAPI on loopback → Python domain services → SQLite
+
+The Vite-built UI and JSON API share a local HTTP origin. Domain services check project scope and pinned revisions before persisting records, evidence, attachments and artifacts in SQLite. The standard manual workflow uses these local components. Optional Ollama integration uses a separately configured local endpoint. [Repository architecture](docs/ARCHITECTURE.md) · [Architecture guide](docs-site/src/content/docs/en/architecture/system.md) · [System context diagram source](docs-site/diagrams/system-context.mmd)
 
 ## Business workflow
 
@@ -65,13 +67,13 @@ Setup verifies the pinned runtimes, installs locked dependencies and builds the 
 
 ## Quick start
 
-From the source directory run:
+After installation, start the application from the source directory.
 
 ~~~powershell
 ./scripts/start-windows.ps1 -DataDir ./workbench-data -Port 8765
 ~~~
 
-Open [http://127.0.0.1:8765/](http://127.0.0.1:8765/) in Edge. The first launch applies database migrations and creates `workbench.sqlite3` in the selected data directory. Keep the PowerShell window open during use. Follow the first tutorial to create a synthetic project.
+Open [http://127.0.0.1:8765/](http://127.0.0.1:8765/) in Edge and leave PowerShell running. The first launch applies migrations and creates `workbench.sqlite3` in the selected data directory. Follow the [first presales tutorial](#tutorials) to create a synthetic project.
 
 ## Documentation
 

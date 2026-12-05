@@ -2,14 +2,20 @@
 
 # Retail Solution Workbench · 零售数字化售前咨询工作台
 
-面向零售 ERP 售前与方案设计的开源工作台。
+面向零售 ERP 售前与方案设计的开源工作台。将门店调研证据关联到需求、适配差距决策、财务情景和经评审的交付物。
 
 [![main 分支的 Windows CI](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/actions/workflows/windows-ci.yml/badge.svg?branch=main)](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/actions/workflows/windows-ci.yml)
 [![MIT 许可证](https://img.shields.io/github/license/kurikiwoods-coder/Retail-Solution-Workbench)](LICENSE)
 
 **公开预览。** 支持 Windows 11 x64 上的单用户本地运行。请使用可信输入文件，并让应用保持在本机回环地址。
 
-[快速开始](#快速开始) · [跟做教程](#教程) · [查阅技术参考](#api-与数据库参考) · [了解已知限制](#安全与已知限制)
+[安装](#安装) · [快速开始](#快速开始) · [教程](#教程) · [项目文档](#项目文档) · [预览限制](#安全与已知限制)
+
+## 应用截图
+
+[![工作台中已保存的门店收货 AS-IS 流程，显示步骤、修订和流程图](docs-site/src/assets/workbench-process.png)](docs-site/src/assets/workbench-process.png)
+
+截图为真实 Microsoft Edge 会话中保存的门店收货流程修订，使用合成数据。[浏览九张应用截图](docs/SCREENSHOT-INVENTORY.zh-CN.md) · [打开七秒流程演示 GIF](docs/screenshots/workbench-process-demo.gif)
 
 ## 项目简介
 
@@ -21,23 +27,19 @@ Retail Solution Workbench 支持在同一台工作站上进行零售 ERP 售前�
 
 ## 核心功能
 
-- 管理客户、干系人、门店范围和项目假设。
-- 保存调研来源和证据。可将可信文档导入本地知识工作流并搜索可引用的内容。
-- 用带版本的评分标准、证据与覆盖情况评估业务成熟度。登记需求、跟踪变更并关联依赖。
-- 对照需求评估候选产品能力，记录适配差距分类与评审决策。
-- 对比不同情景的总拥有成本（TCO）、收益、投资回报率（ROI）和投资回收期。
-- 设计 AS-IS 与 TO-BE 流程修订，审阅并批准解决方案建议书与报告，下载带版本的产物。
-- 使用 CLI 备份并核验本地 SQLite 数据库，再恢复到新的目录。
-
-## 应用截图
-
-![Microsoft Edge 中运行的工作台，显示合成门店收货流程的步骤与已保存修订](docs-site/src/assets/workbench-process.png)
-
-截图取自真实运行的应用，使用合成门店收货数据。[截图目录](docs/SCREENSHOT-INVENTORY.zh-CN.md) · [观看七秒 AS-IS 流程演示](docs/screenshots/workbench-process-demo.gif)
+- **项目范围。** 管理客户、干系人、门店范围和假设。
+- **调研与知识。** 保存来源和证据，导入可信文档并检索本地引用。
+- **评估与需求。** 按带版本的标准评估成熟度，核对覆盖率并追踪需求修订和依赖。
+- **适配差距。** 对照需求评估候选产品能力，记录分类和评审决策。
+- **财务情景。** 比较总拥有成本（TCO）、收益、投资回报率（ROI）和投资回收期。
+- **设计与产物。** 保存 AS-IS 与 TO-BE 流程修订，批准解决方案建议书和报告，并下载带版本的产物。
+- **恢复。** 用 CLI 核验本地 SQLite 备份并恢复到新目录。
 
 ## 系统架构
 
-浏览器加载由 Vite 构建的界面，并从相同的 HTTP 本机回环源调用 FastAPI JSON API。Python 领域服务校验项目范围和固定引用的修订版本。SQLite 在本地保存项目记录、证据、附件和生成产物。标准手工流程无需模型服务。可选的 Ollama 集成使用单独配置的本地端点。[仓库架构](docs/ARCHITECTURE.zh-CN.md) · [架构指南](docs-site/src/content/docs/architecture/system.md) · [系统上下文图源](docs-site/diagrams/zh/system-context.mmd)
+**本地请求链路** · 浏览器界面 → 本机回环 FastAPI → Python 领域服务 → SQLite
+
+Vite 构建的界面和 JSON API 共用本地 HTTP 源。领域服务在将记录、证据、附件和产物写入 SQLite 前，校验项目范围及固定引用的修订。标准手工流程使用这些本地组件。可选的 Ollama 集成使用单独配置的本地端点。[仓库架构](docs/ARCHITECTURE.zh-CN.md) · [架构指南](docs-site/src/content/docs/architecture/system.md) · [系统上下文图源](docs-site/diagrams/zh/system-context.mmd)
 
 ## 业务流程
 
@@ -65,13 +67,13 @@ Retail Solution Workbench 支持在同一台工作站上进行零售 ERP 售前�
 
 ## 快速开始
 
-在源码目录运行：
+安装完成后，在源码目录启动应用。
 
 ~~~powershell
 ./scripts/start-windows.ps1 -DataDir ./workbench-data -Port 8765
 ~~~
 
-用 Edge 打开 [http://127.0.0.1:8765/](http://127.0.0.1:8765/)。首次启动会应用数据库迁移，并在指定的数据目录创建 `workbench.sqlite3`。使用期间请保留 PowerShell 窗口。可跟做第一篇教程来建立一个合成项目。
+用 Edge 打开 [http://127.0.0.1:8765/](http://127.0.0.1:8765/)，并保持 PowerShell 运行。首次启动会应用迁移，并在指定数据目录创建 `workbench.sqlite3`。跟做[首个售前项目教程](#教程)，使用合成数据创建项目。
 
 ## 项目文档
 
