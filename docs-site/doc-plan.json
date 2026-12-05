@@ -501,6 +501,7 @@
       "sources": [
         "README.md",
         "SECURITY.md",
+        "docs/security/public-preview-limitations.md",
         "LICENSE",
         "THIRD-PARTY-NOTICES.md",
         "THIRD-PARTY-PROVENANCE-EXCEPTIONS.md",

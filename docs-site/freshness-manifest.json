@@ -2,13 +2,13 @@
   "index": {
     "docs-site/src/content/docs/index.md": "41142cb3f57fe828c65613b54ef55e7d0ee652fa5a6820501461b01727b5bac9",
     "LICENSE": "8c070d5e57c10fb18003d45415894d26a96c314391aaa7c8b62eb86341dddb9c",
-    "README.md": "cc7cc5b20bfc10e7f85e6bf3ba9118bb3377541046a77762d706fe81c662acea",
-    "SECURITY.md": "aec1c29c106b082fe35dc65c6bcd5f886b8f1ef9bdc16a14cf4584485a701dd2",
+    "README.md": "df399cb9eb40613b7dd8de27f661555768af6b3302b2e15a8f30a0d467c285ea",
+    "SECURITY.md": "382d45c9408bdcc511764757c46088aaa51fa67e442931db0df19c8df27bf92b",
     "docs-site/public/product/approved-report.png": "1b38e915bd23e98227544a0981fc588a0f60f1ce2922a4e2c9ad2acfa6b6a440",
     "docs-site/public/product/value-scenario.png": "52c73906bed7ff6cd7f8b432da103cfd3cba595dbffa95122f3ea124158ae1be",
     "docs-site/src/assets/workbench-process.png": "eb8c63a7d997e0ccc57435f77c78f903de9ad49f2c6663be16c5fd9fe4a0b720",
     "docs-site/src/content/docs/architecture/system.md": "a01a253cd55b11e92a813be5b0bd83b590ac5ece8ec0931c0f9ca20c4241fe54",
-    "docs-site/src/content/docs/project/preview.md": "e284c0fe5379f10a5d4b2e5ef104c44053c2bb012f839e760a89d3fa661efb4e",
+    "docs-site/src/content/docs/project/preview.md": "4ddd8f58cc80ef2ea005bbaaa2f1c1c4832b00f9468614dac5fa6d3817dd0626",
     "docs-site/src/content/docs/start/installation.md": "3de0feb60a42d02b608fff21d53136aa5459d767ceb13f10e069958f3a018f94",
     "docs-site/src/content/docs/tutorial/first-workflow.md": "6457968b8fa49e2ae793690bc0f2d4651e52f724c7fe78f2cdbd3a6275d38744",
     "docs/ARCHITECTURE.md": "44b30e2ad7c6624ee6451f49b6178bad7d8ca78e756ec2db5f6c7d01cd789fc9",
@@ -18,7 +18,7 @@
   },
   "start/installation": {
     "docs-site/src/content/docs/start/installation.md": "3de0feb60a42d02b608fff21d53136aa5459d767ceb13f10e069958f3a018f94",
-    "SECURITY.md": "aec1c29c106b082fe35dc65c6bcd5f886b8f1ef9bdc16a14cf4584485a701dd2",
+    "SECURITY.md": "382d45c9408bdcc511764757c46088aaa51fa67e442931db0df19c8df27bf92b",
     "apps/api/__main__.py": "ab35321eb39966ba78b52be1c7d5d287e019e7d4cfc6fb202f3dbb33bfd7f4c8",
     "apps/api/config.py": "402cb0daf5ca66d41d5a20c34cd4695fceae3b20151ea8f253052252dab5a342",
     "apps/api/main.py": "d01f64c437e2ded1f98a3dc3e2898e9564dc6931a59d1d3553385bb92e7fe98a",
@@ -236,7 +236,7 @@
   },
   "architecture/decisions": {
     "docs-site/src/content/docs/architecture/decisions.md": "b1ba64c17ef3d1eba920274bff5e2b0c5d182d5993f530e55c311b220da5ba68",
-    "SECURITY.md": "aec1c29c106b082fe35dc65c6bcd5f886b8f1ef9bdc16a14cf4584485a701dd2",
+    "SECURITY.md": "382d45c9408bdcc511764757c46088aaa51fa67e442931db0df19c8df27bf92b",
     "apps/api/__main__.py": "ab35321eb39966ba78b52be1c7d5d287e019e7d4cfc6fb202f3dbb33bfd7f4c8",
     "apps/api/main.py": "d01f64c437e2ded1f98a3dc3e2898e9564dc6931a59d1d3553385bb92e7fe98a",
     "core/backup.py": "4a9f41abc4b9dbb06db41281f1ac5573e1259e59128b30e32889b3e876d7aa59",
@@ -275,11 +275,11 @@
     "tests/test_p0_qa_foundation.py": "e20de606700a652b96c80a5fdf4180f3d8f3e927477bfec2222803e89d976153"
   },
   "project/preview": {
-    "docs-site/src/content/docs/project/preview.md": "e284c0fe5379f10a5d4b2e5ef104c44053c2bb012f839e760a89d3fa661efb4e",
+    "docs-site/src/content/docs/project/preview.md": "4ddd8f58cc80ef2ea005bbaaa2f1c1c4832b00f9468614dac5fa6d3817dd0626",
     "CHANGELOG.md": "1c0f53efe6e290fb34ea19d9f665bf05f7bfb0e6b7e0924d4e377a56f95140d8",
     "LICENSE": "8c070d5e57c10fb18003d45415894d26a96c314391aaa7c8b62eb86341dddb9c",
-    "README.md": "cc7cc5b20bfc10e7f85e6bf3ba9118bb3377541046a77762d706fe81c662acea",
-    "SECURITY.md": "aec1c29c106b082fe35dc65c6bcd5f886b8f1ef9bdc16a14cf4584485a701dd2",
+    "README.md": "df399cb9eb40613b7dd8de27f661555768af6b3302b2e15a8f30a0d467c285ea",
+    "SECURITY.md": "382d45c9408bdcc511764757c46088aaa51fa67e442931db0df19c8df27bf92b",
     "THIRD-PARTY-NOTICES.md": "7a0721ea277229669ffaf67bc43851e453c7381b90fd0b47be6c9543c7c96398",
     "THIRD-PARTY-PROVENANCE-EXCEPTIONS.md": "f4416d9d937f28a96dfa735dd92542955895c91cf5df79ec7c47a975476a4740",
     "apps/api/config.py": "402cb0daf5ca66d41d5a20c34cd4695fceae3b20151ea8f253052252dab5a342",
@@ -288,6 +288,7 @@
     "docs-site/upstream-skills-provenance.md": "10db60cc36fe2624c9c669c2b3d1048a864cae2449ad10d8f58d0cd700ea8d7b",
     "docs/INSTALLATION.md": "78087c55c1706f059baba10b757a45b0cd9c1fcdee6a4a24fca2f0bef5ecde78",
     "docs/REPRODUCIBILITY.md": "1d88ed32d022a6dbc4ea916968c322fffa7b0c65c786e9ab816589064f9794de",
+    "docs/security/public-preview-limitations.md": "6f5460d69ed08c89a2dbc5e1e7724623580102585ddd31fe2e2afd5b81432389",
     "tests/test_backup_sidecar.py": "d35c45e25d81e2a2e8355545c53d3526fb551a7117f8324d9128ce1107311642",
     "tests/test_m07_provider.py": "2ed0a03b3352fa859aa2fa0a4515fac6c09b133075d04ad6c9802517c7f9ecd9",
     "tests/test_m08_solutions.py": "e1f7994b6248d3dcd904964a6a3526a0f1e98e7a58fa53abdd913f3e83eb60b6"
@@ -295,8 +296,8 @@
   "zh/index": {
     "docs-site/src/content/docs/zh/index.md": "43c3ad5c53c0a188cffc2c904be72d7861520246d34d2084f38b0d2ade7856da",
     "LICENSE": "8c070d5e57c10fb18003d45415894d26a96c314391aaa7c8b62eb86341dddb9c",
-    "README.md": "cc7cc5b20bfc10e7f85e6bf3ba9118bb3377541046a77762d706fe81c662acea",
-    "SECURITY.md": "aec1c29c106b082fe35dc65c6bcd5f886b8f1ef9bdc16a14cf4584485a701dd2",
+    "README.md": "df399cb9eb40613b7dd8de27f661555768af6b3302b2e15a8f30a0d467c285ea",
+    "SECURITY.md": "382d45c9408bdcc511764757c46088aaa51fa67e442931db0df19c8df27bf92b",
     "docs-site/public/product/approved-report.png": "1b38e915bd23e98227544a0981fc588a0f60f1ce2922a4e2c9ad2acfa6b6a440",
     "docs-site/public/product/value-scenario.png": "52c73906bed7ff6cd7f8b432da103cfd3cba595dbffa95122f3ea124158ae1be",
     "docs-site/src/assets/workbench-process.png": "eb8c63a7d997e0ccc57435f77c78f903de9ad49f2c6663be16c5fd9fe4a0b720",
@@ -310,7 +311,7 @@
   },
   "zh/start/installation": {
     "docs-site/src/content/docs/zh/start/installation.md": "01f9249a3f663045d956865d27348df1be42bab843e0766da97532c18f3a630c",
-    "SECURITY.md": "aec1c29c106b082fe35dc65c6bcd5f886b8f1ef9bdc16a14cf4584485a701dd2",
+    "SECURITY.md": "382d45c9408bdcc511764757c46088aaa51fa67e442931db0df19c8df27bf92b",
     "apps/api/config.py": "402cb0daf5ca66d41d5a20c34cd4695fceae3b20151ea8f253052252dab5a342",
     "apps/web/src/i18n.ts": "679e821d299ca77362899e2b6aef582e81fb271d37e45a13108a657d4482e9f4",
     "docs-site/src/content/docs/start/installation.md": "3de0feb60a42d02b608fff21d53136aa5459d767ceb13f10e069958f3a018f94",

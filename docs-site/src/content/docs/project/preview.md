@@ -18,7 +18,7 @@ Retail Solution Workbench is a source preview for retail ERP presales and soluti
 
 The preview contains the implemented discovery, maturity, Fit-Gap, value, knowledge, traceability, process, report and solution workflows. The repository [changelog](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/CHANGELOG.md) records the source snapshot and hardening changes under **Unreleased**. There is no committed future feature schedule or stable release date.
 
-Open verification includes active archive extraction, DOCX/XML references, SVG/HTML rendering, and spreadsheet formula handling. The pinned Windows builds use OpenSSL 3.5.9. The separate Node.js 24.x High advisory has undetermined applicability to the application preview as of December 5, 2026. See the current repository security notice for the vendor references and runtime status.
+CSV-06 passed in isolated LibreOffice Calc with the tested import settings. Fifteen other active archive, DOCX/XML, and SVG/HTML scenarios remain untested. The pinned Windows builds use OpenSSL 3.5.9. The application and documentation Node.js builds have unresolved vendor security concerns. See the [Public Preview limitations](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/docs/security/public-preview-limitations.md) for the tested scope, runtime versions and vendor references.
 
 ## Frequently asked questions
 
