@@ -2,6 +2,8 @@
 
 [English](README.md)
 
+公开文档提供[简体中文版](https://kurikiwoods-coder.github.io/Retail-Solution-Workbench/)和[英文版](https://kurikiwoods-coder.github.io/Retail-Solution-Workbench/en/)。
+
 Starlight 文档站有独立 npm 锁文件。应用继续使用[应用安装指南](../docs/INSTALLATION.md)中的专用运行时和依赖锁。
 
 ## 本地准备和运行
@@ -27,6 +29,6 @@ npm run verify
 npm run check:external
 ```
 
-参考校验使用空白临时数据库。浏览器校验在回环地址测试桌面与移动、两种主题、语言切换、搜索和可访问性，并拦截非同源访问。通过 `DOCS_EVIDENCE_DIR` 保存截图和报告。外链状态单独记录，项目自身链接校验本地路径。公开 Pages 发布待批准。
+参考校验使用空白临时数据库。浏览器校验在回环地址测试桌面与移动、两种主题、语言切换、搜索和可访问性，并拦截非同源访问。通过 `DOCS_EVIDENCE_DIR` 保存截图和报告。外链状态单独记录，项目自身链接校验本地路径。
 
 用 `doc-plan.json` 查看覆盖、依据和页面依赖。修改后用 `npm run freshness` 找出受影响页面。复核后显式刷新中英文页面 ID，例如 `npm run freshness:refresh -- reference/api en/reference/api`。完整审阅后才使用 `--all`。API 或数据库变化时先运行 `npm run generate:reference`。图示由 `diagrams/` 下的源码在构建时渲染。[维护技能](../.agents/skills/oss-project-docs/SKILL.md) · [上游来源](upstream-skills-provenance.zh-CN.md)

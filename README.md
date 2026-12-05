@@ -77,7 +77,7 @@ Open [http://127.0.0.1:8765/](http://127.0.0.1:8765/) in Edge and leave PowerShe
 
 ## Documentation
 
-The Starlight site defaults to Simplified Chinese, with a complete English section. GitHub Pages publication is pending. Build the site locally or read the source pages on GitHub. [English documentation home](docs-site/src/content/docs/en/index.md) · [Simplified Chinese documentation home](docs-site/src/content/docs/index.md) · [Build the documentation locally](docs-site/README.md)
+The documentation is live on GitHub Pages in [English](https://kurikiwoods-coder.github.io/Retail-Solution-Workbench/en/) and [Simplified Chinese](https://kurikiwoods-coder.github.io/Retail-Solution-Workbench/). You can also [read the source pages](docs-site/src/content/docs/) or [build the site locally](docs-site/README.md).
 
 ## Tutorials
 

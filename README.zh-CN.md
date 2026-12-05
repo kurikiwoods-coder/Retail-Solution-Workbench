@@ -77,7 +77,7 @@ Vite 构建的界面和 JSON API 共用本地 HTTP 源。领域服务在将记�
 
 ## 项目文档
 
-Starlight 文档站以简体中文为默认语言，同时提供完整的英文版。GitHub Pages 尚待发布。可在本地构建站点，或在 GitHub 阅读文档源文件。[简体中文文档首页](docs-site/src/content/docs/index.md) · [英文文档首页](docs-site/src/content/docs/en/index.md) · [本地构建文档站](docs-site/README.zh-CN.md)
+文档站已发布到 GitHub Pages，提供[简体中文版](https://kurikiwoods-coder.github.io/Retail-Solution-Workbench/)和[英文版](https://kurikiwoods-coder.github.io/Retail-Solution-Workbench/en/)。也可[阅读文档源文件](docs-site/src/content/docs/)或[在本地构建站点](docs-site/README.zh-CN.md)。
 
 ## 教程
 

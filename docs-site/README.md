@@ -2,6 +2,8 @@
 
 [简体中文](README.zh-CN.md)
 
+The public documentation is available in [English](https://kurikiwoods-coder.github.io/Retail-Solution-Workbench/en/) and [Simplified Chinese](https://kurikiwoods-coder.github.io/Retail-Solution-Workbench/).
+
 The Starlight site has an independent npm lockfile. The product still uses the runtime and dependency locks described in the [application installation guide](../docs/INSTALLATION.md).
 
 ## Prepare and run locally
@@ -28,7 +30,7 @@ npm run verify
 npm run check:external
 ```
 
-The reference drift check runs against an empty disposable database. The browser check serves the static build on loopback, blocks off-origin traffic, checks both themes and locales, exercises the search and checks accessibility. Set `DOCS_EVIDENCE_DIR` to save screenshots and the browser report. External link failures are reported separately because network and public-host state can change. GitHub source links are checked against candidate files because the documentation branch can introduce files that have yet to reach the default branch. Public Pages deployment is pending.
+The reference drift check runs against an empty disposable database. The browser check serves the static build on loopback, blocks off-origin traffic, checks both themes and locales, exercises the search and checks accessibility. Set `DOCS_EVIDENCE_DIR` to save screenshots and the browser report. External link failures are reported separately because network and public-host state can change. GitHub source links are checked against candidate files because the documentation branch can introduce files that have yet to reach the default branch.
 
 Use `doc-plan.json` for coverage, source evidence and page relationships, and `npm run freshness` to find impacted pages. After a scoped factual review, refresh both locales for the affected page IDs, for example `npm run freshness:refresh -- reference/api en/reference/api`. Use `--all` after a full review. For API or database changes, run `npm run generate:reference` first. Diagram sources are under `diagrams/`; build renders them into the site. [Maintenance skill](../.agents/skills/oss-project-docs/SKILL.md) · [Upstream provenance](upstream-skills-provenance.md)
 

@@ -27,6 +27,8 @@ hero:
 
 Retail Solution Workbench is an early preview for one user running on a Windows 11 x64 workstation. It listens on the local loopback interface. Use trusted inputs and keep the API local. Production deployments are outside the support scope. Review the [preview and security status](./project/preview/) before use.
 
+[Back to the GitHub repository](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench)
+
 ## Quick start
 
 Run these commands from the source directory in PowerShell on Windows 11 x64.
