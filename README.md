@@ -1,12 +1,13 @@
 # Retail Solution Workbench
 
-> **Early public source preview.** The supported setup is Windows 11 x64 for one user on a single workstation, with the application bound to the local loopback interface. Use trusted input files only. Do not deploy this preview in production or expose the API directly to the public internet. Some active security and runtime compatibility checks are still under review. See [installation and runtime versions](docs/INSTALLATION.md) and [security and runtime notices](SECURITY.md).
+> **Public Preview.** Retail Solution Workbench is a personal open-source project for an engineering portfolio and demonstrations. It supports single-user local operation on Windows 11 x64 and binds to the loopback interface. Use trusted input files only. This preview is not production-ready and must not be deployed on the public internet. Some active security scenarios remain untested. See [security and runtime notices](SECURITY.md), [Public Preview limitations](docs/security/public-preview-limitations.md), and [Windows installation](docs/INSTALLATION.md).
 
-Retail Solution Workbench is a local-first workspace for retail solution consultants and pre-sales teams. It turns customer discovery into a traceable chain of requirements, fit-gap decisions, financial assumptions, process diagrams and proposals. It retains evidence and revision history so a reviewer can see what supported a decision and what changed after approval.
+Retail Solution Workbench is a local-first retail ERP presales and solution design workbench. It turns customer discovery into a traceable chain of requirements, fit-gap decisions, financial assumptions, process diagrams and proposals. It retains evidence and revision history so a reviewer can see what supported a decision and what changed after approval.
 
-The application has a bilingual English and Simplified Chinese interface. It runs on a single workstation with one SQLite database. Maturity scoring, Fit-Gap coverage and TCO/ROI calculations are deterministic. Knowledge search uses SQLite FTS5, and human review controls promotion of suggested requirements and approval of exports.
+The bilingual React interface and FastAPI share one loopback origin. SQLite stores project records and revision history on the workstation. Maturity scoring, Fit-Gap coverage and TCO/ROI calculations are deterministic. Knowledge search uses SQLite FTS5, and human review controls promotion of suggested requirements and approval of exports.
 
 - [Synthetic demonstration screenshots](docs/SCREENSHOT-INVENTORY.md)
+- [Documentation website](https://kurikiwoods-coder.github.io/Retail-Solution-Workbench/) (planned GitHub Pages address, pending publication)
 - [Windows setup and recovery](docs/INSTALLATION.md)
 - [Workflow guide](docs/USER-GUIDE.md)
 - [Architecture](docs/ARCHITECTURE.md)

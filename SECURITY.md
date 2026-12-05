@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-The 0.1.0 public source preview covers the documented Windows 11 x64 single-user loopback configuration. Use trusted local inputs. Active verification for archive extraction, DOCX/XML external references, SVG/HTML rendering, and spreadsheet formula handling remains open.
+The 0.1.0 public source preview covers the documented Windows 11 x64 single-user loopback configuration. Use trusted local inputs. CSV-06 passed in isolated LibreOffice Calc with the documented test settings. Fifteen other active archive, DOCX/XML, and SVG/HTML scenarios remain untested. See [Public Preview limitations](docs/security/public-preview-limitations.md) for the exact scope, supported usage, and runtime disclosures.
 
 ## Windows runtime notices
 
