@@ -1,5 +1,7 @@
 # Maintenance and release
 
+[简体中文](maintenance-and-release.zh-CN.md) · English
+
 ## Update from a code change
 
 - Compare the task's base to the new tree and inspect relevant working-tree changes. Include renamed and deleted sources, tests, settings, migrations and artifact inputs. Read `docs-site/doc-plan.json` and the freshness report to locate affected pages. Follow dependencies and review nearby content when the change crosses a boundary.

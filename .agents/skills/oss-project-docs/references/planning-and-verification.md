@@ -1,5 +1,7 @@
 # Planning and verification
 
+[简体中文](planning-and-verification.zh-CN.md) · English
+
 ## Plan and generate
 
 1. Establish the baseline from `git status --short` and the task's commit or diff. Inventory public workflows, entry points, runtime and dependency locks, route registration, migrations, export and recovery paths, and corresponding tests. Confirm platform and release limits in `README.md` and `SECURITY.md`.
