@@ -59,6 +59,19 @@ async function inspect(page, path, key, expectedTheme) {
     content: document.documentElement.scrollWidth,
   }));
   assert.ok(geometry.content <= geometry.width + 2, key + ' horizontal overflow ' + JSON.stringify(geometry));
+  const diagrams = page.locator('.themed-diagram');
+  for (const diagram of await diagrams.all()) {
+    const visible = diagram.locator('img:visible');
+    assert.equal(await visible.count(), 1, key + ' has incorrect diagram visibility');
+    const expectedDark = expectedTheme === 'dark';
+    assert.equal((await visible.getAttribute('src')).endsWith('-dark.svg'), expectedDark, key);
+    await visible.scrollIntoViewIfNeeded();
+    assert.ok(await visible.evaluate(async (image) => {
+      await image.decode();
+      return image.naturalWidth > 0 && image.getBoundingClientRect().width > 0;
+    }), key + ' has an unreadable diagram asset');
+  }
+  if (await diagrams.count()) await page.evaluate(() => window.scrollTo(0, 0));
   const analysis = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
     .analyze();
@@ -77,8 +90,8 @@ try {
   for (const configuration of [
     { name: 'desktop-light', width: 1440, height: 1000, colorScheme: 'light', paths: plan.pages.map(({ id }) => pathFor(id)) },
     { name: 'desktop-dark', width: 1440, height: 1000, colorScheme: 'dark', paths: ['/', '/architecture/system/', '/reference/database/'] },
-    { name: 'mobile-light', width: 390, height: 844, colorScheme: 'light', paths: ['/', '/zh/', '/start/installation/', '/reference/database/'] },
-    { name: 'mobile-dark', width: 390, height: 844, colorScheme: 'dark', paths: ['/', '/zh/tutorial/first-workflow/'] },
+    { name: 'mobile-light', width: 390, height: 844, colorScheme: 'light', paths: ['/', '/zh/', '/start/installation/', '/reference/database/', '/architecture/system/', '/tutorial/requirements/', '/tutorial/financial-evaluation/', '/tutorial/backup-recovery/'] },
+    { name: 'mobile-dark', width: 390, height: 844, colorScheme: 'dark', paths: ['/', '/zh/tutorial/first-workflow/', '/architecture/system/', '/reference/database/'] },
   ]) {
     const { name, width, height, colorScheme, paths } = configuration;
     const context = await browser.newContext({ viewport: { width, height }, colorScheme, serviceWorkers: 'block' });

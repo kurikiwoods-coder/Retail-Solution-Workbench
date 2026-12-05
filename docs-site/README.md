@@ -26,7 +26,7 @@ npm run verify
 npm run check:external
 ```
 
-The reference drift check runs against an empty disposable database. The browser check serves the static build on loopback, blocks off-origin traffic, checks both themes and locales, exercises the search and checks accessibility. Set `DOCS_EVIDENCE_DIR` to save screenshots and the browser report. External link failures are reported separately because network and public-host state can change. Repository links to the planned GitHub project are checked against local paths until publication.
+The reference drift check runs against an empty disposable database. The browser check serves the static build on loopback, blocks off-origin traffic, checks both themes and locales, exercises the search and checks accessibility. Set `DOCS_EVIDENCE_DIR` to save screenshots and the browser report. External link failures are reported separately because network and public-host state can change. GitHub source links are checked against candidate files because the documentation branch can introduce files that have yet to reach the default branch. Public Pages deployment is pending.
 
 Use `doc-plan.json` for coverage, source evidence and page relationships, and `npm run freshness` to find impacted pages. After a scoped factual review, refresh only the affected page IDs, for example `npm run freshness:refresh -- reference/api`. Use `--all` after a full review. For API or database changes, run `npm run generate:reference` first. Diagram sources are under `diagrams/`; build renders them into the site. [Maintenance skill](../.agents/skills/oss-project-docs/SKILL.md) · [Upstream provenance](upstream-skills-provenance.md)
 

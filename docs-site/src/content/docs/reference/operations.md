@@ -27,7 +27,7 @@ Use the Python runtime provisioned by Windows setup. All four subcommands accept
 | `python -m apps.api backup` | Requires `--destination FILE`. Writes a checked database snapshot and a `.sha256` sidecar. |
 | `python -m apps.api restore` | Requires `--source FILE` and its adjacent sidecar. Publishes a checked, migrated copy to a new target data directory. |
 
-See the [recovery guide](../../guides/recovery/) for commands using the full Windows runtime path.
+Successful CLI checks print a JSON object with `schema_version`, `integrity` and `foreign_keys`. Backup adds `sha256` and restore adds `source_sha256`. The CLI exits with code 1 when the operation fails. See the [recovery guide](../../guides/recovery/) for commands using the full Windows runtime path.
 
 ## Import and export formats
 
@@ -38,7 +38,7 @@ See the [recovery guide](../../guides/recovery/) for commands using the full Win
 | Traceability snapshot | SDoc (`RSW-SDOC-1` format). |
 | Process preview or download | SVG for the saved AS-IS or TO-BE revision. |
 | Solution proposal | DOCX, HTML, AS-IS SVG and TO-BE SVG. |
-| Database backup | SQLite snapshot and separate SHA-256 sidecar. |
+| Database backup | SQLite snapshot and separate SHA-256 sidecar. The database includes uploaded knowledge attachments and stored versioned export bytes. Loose files and previously downloaded copies stay outside the snapshot. |
 
 Report and proposal downloads are tied to versions. Keep the byte count and digest where the artifact metadata provides them. See [preview safety and support](../../project/preview/) for limits on active-content and spreadsheet verification.
 

@@ -26,26 +26,33 @@ try {
   const page = await context.newPage();
   await page.setContent('<!doctype html><html lang="en"><meta charset="utf-8"><body></body></html>');
   await page.addScriptTag({ content: bundle.outputFiles[0].text });
-  await page.evaluate(() => globalThis.mermaid.initialize({
-    startOnLoad: false,
-    securityLevel: 'strict',
-    htmlLabels: false,
-    deterministicIds: true,
-    theme: 'neutral',
-  }));
+  for (const { theme, suffix } of [
+    { theme: 'neutral', suffix: '' },
+    { theme: 'dark', suffix: '-dark' },
+  ]) {
+    await page.evaluate((theme) => globalThis.mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      htmlLabels: false,
+      deterministicIds: true,
+      theme,
+    }), theme);
 
-  for (const file of filenames) {
-    const name = basename(file, '.mmd');
-    const input = await readFile(resolve(source, file), 'utf8');
-    try {
-      const svg = await page.evaluate(async ({ name, input }) => {
-        await globalThis.mermaid.parse(input);
-        return (await globalThis.mermaid.render(name, input)).svg;
-      }, { name, input });
-      await writeFile(resolve(destination, name + '.svg'), svg + '\n', 'utf8');
-      console.log('Rendered ' + file);
-    } catch (error) {
-      throw new Error('Diagram rendering failed: ' + file, { cause: error });
+    for (const file of filenames) {
+      const name = basename(file, '.mmd') + suffix;
+      const raw = await readFile(resolve(source, file), 'utf8');
+      const title = basename(file, '.mmd').split('-').join(' ');
+      const input = raw.startsWith('---') ? raw : '---\ntitle: ' + title + '\n---\n' + raw;
+      try {
+        const svg = await page.evaluate(async ({ name, input }) => {
+          await globalThis.mermaid.parse(input);
+          return (await globalThis.mermaid.render(name, input)).svg;
+        }, { name, input });
+        await writeFile(resolve(destination, name + '.svg'), svg + '\n', 'utf8');
+        console.log('Rendered ' + file + ' (' + theme + ')');
+      } catch (error) {
+        throw new Error('Diagram rendering failed: ' + file + ' (' + theme + ')', { cause: error });
+      }
     }
   }
 } finally {

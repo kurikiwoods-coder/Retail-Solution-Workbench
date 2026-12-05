@@ -80,3 +80,28 @@ site-search button[data-open-modal] > kbd {
   outline: 2px solid var(--sl-color-accent);
   outline-offset: 2px;
 }
+
+.sl-markdown-content .themed-diagram,
+.sl-markdown-content .themed-diagram a {
+  display: block;
+}
+
+.sl-markdown-content .themed-diagram img {
+  display: block;
+  max-width: 100%;
+  margin: 0;
+}
+
+.sl-markdown-content .themed-diagram a[href$='-dark.svg'],
+:root[data-theme='dark'] .sl-markdown-content .themed-diagram a:not([href$='-dark.svg']) {
+  display: none;
+}
+
+:root[data-theme='dark'] .sl-markdown-content .themed-diagram a[href$='-dark.svg'] {
+  display: block;
+}
+
+:root[data-theme='dark'] .sl-markdown-content .themed-diagram img[src$='-dark.svg'] {
+  background: #18231d;
+  border-color: #53665b;
+}

@@ -16,7 +16,7 @@ Retail Solution Workbench is a source preview for retail ERP presales and soluti
 
 ## Preview scope and next decisions
 
-The preview contains the implemented discovery, maturity, Fit-Gap, value, knowledge, traceability, process, report and solution workflows. The repository [changelog](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/CHANGELOG.md) records the source snapshot and hardening changes under **Unreleased**. There is no committed future feature schedule or stable release date.
+The preview contains the implemented discovery, maturity, Fit-Gap, value, knowledge, traceability, process, report and solution workflows. The repository [changelog](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/CHANGELOG.md) records the source snapshot and hardening changes under **Unreleased**. The [roadmap](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/ROADMAP.md) records priorities. There is no committed future feature schedule or stable release date. See [support](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/SUPPORT.md) for how to ask a question or report an issue.
 
 CSV-06 passed in isolated LibreOffice Calc with the tested import settings. Fifteen other active archive, DOCX/XML, and SVG/HTML scenarios remain untested. The pinned Windows builds use OpenSSL 3.5.9. The application and documentation Node.js builds have unresolved vendor security concerns. See the [Public Preview limitations](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/docs/security/public-preview-limitations.md) for the tested scope, runtime versions and vendor references.
 
@@ -32,7 +32,7 @@ CSV-06 passed in isolated LibreOffice Calc with the tested import settings. Fift
 
 ## Security reporting
 
-Send findings privately to the project owner through the existing contact channel during preview review. Once a public repository has enabled private vulnerability reporting, use its **Security → Advisories** workflow. Include the affected version or commit, runtime, feature and sanitized observations. Keep customer data, credentials and local paths out of reports.
+Send findings privately to the project owner through the existing contact channel when one is available. If the repository enables private vulnerability reporting, use **Security → Advisories**. See the [security policy](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/SECURITY.md) for contact options. Include the affected version or commit, runtime, feature and sanitized observations. Keep customer data, credentials and local paths out of reports.
 
 ## License and attribution
 

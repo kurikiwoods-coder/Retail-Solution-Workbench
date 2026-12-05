@@ -1,0 +1,13 @@
+---
+title: Trusted input and artifact export
+---
+flowchart TB
+  Source["Trusted local text, Markdown or DOCX"]
+  Import["Extract supported text from the upload"]
+  Revision["Store document source revision and chunks"]
+  Evidence["Select cited text as project evidence"]
+  Output["Create report or proposal draft from selected records"]
+  Review["Review current inputs and approve"]
+  Artifact["Download versioned artifact and digest"]
+  Source --> Import --> Revision --> Evidence
+  Evidence --> Output --> Review --> Artifact

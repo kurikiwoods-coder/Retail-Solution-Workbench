@@ -3,11 +3,16 @@ title: System architecture and flows
 description: Explore the local system boundary, runtime containers, backend components, workflows and SQLite recovery.
 ---
 
+Select a diagram to open the SVG and zoom in on labels.
+
 ## C4 system context
 
 The retail consultant uses the Workbench on one workstation. Data stays in a local SQLite database in the standard manual workflow. The optional Ollama integration uses a separately configured service on loopback. It is disabled by default. Exported files and database backups are local files controlled by the operator.
 
-<img src="/Retail-Solution-Workbench/diagrams/system-context.svg" alt="System context showing one operator, one local Workbench, optional local Ollama and private files" loading="lazy">
+<span class="themed-diagram">
+  <a href="/Retail-Solution-Workbench/diagrams/system-context.svg"><img src="/Retail-Solution-Workbench/diagrams/system-context.svg" alt="System context showing one operator, one local Workbench, optional local Ollama and private files" loading="lazy"></a>
+  <a href="/Retail-Solution-Workbench/diagrams/system-context-dark.svg"><img src="/Retail-Solution-Workbench/diagrams/system-context-dark.svg" alt="System context showing one operator, one local Workbench, optional local Ollama and private files" loading="lazy"></a>
+</span>
 
 *C4 context. The dashed connection is available only when an eligible provider workflow is configured.*
 
@@ -15,7 +20,10 @@ The retail consultant uses the Workbench on one workstation. Data stays in a loc
 
 The installed application serves the Vite-built React UI and FastAPI JSON routes from the Python process. The browser and API use the same HTTP loopback origin. FastAPI calls the domain modules and uses SQLite as the application store. Endpoint or process boundaries appear as distinct labeled nodes where relevant.
 
-<img src="/Retail-Solution-Workbench/diagrams/containers.svg" alt="Browser requests static frontend assets and JSON from a single Python process backed by SQLite" loading="lazy">
+<span class="themed-diagram">
+  <a href="/Retail-Solution-Workbench/diagrams/containers.svg"><img src="/Retail-Solution-Workbench/diagrams/containers.svg" alt="Browser requests static frontend assets and JSON from a single Python process backed by SQLite" loading="lazy"></a>
+  <a href="/Retail-Solution-Workbench/diagrams/containers-dark.svg"><img src="/Retail-Solution-Workbench/diagrams/containers-dark.svg" alt="Browser requests static frontend assets and JSON from a single Python process backed by SQLite" loading="lazy"></a>
+</span>
 
 *C4 containers. The built frontend is static content served by the same process as the API.*
 
@@ -23,7 +31,10 @@ The installed application serves the Vite-built React UI and FastAPI JSON routes
 
 The API applies local Host, Origin and JSON body rules. Module routers call domain services, which validate project scope and revisions before persistence. Search uses project data and FTS5. Renderers produce artifact bytes from structured records. The CLI owns backup, restore and inspection operations.
 
-<img src="/Retail-Solution-Workbench/diagrams/backend-components.svg" alt="FastAPI boundary and routers dispatch to domain services, renderers and transactions" loading="lazy">
+<span class="themed-diagram">
+  <a href="/Retail-Solution-Workbench/diagrams/backend-components.svg"><img src="/Retail-Solution-Workbench/diagrams/backend-components.svg" alt="FastAPI boundary and routers dispatch to domain services, renderers and transactions" loading="lazy"></a>
+  <a href="/Retail-Solution-Workbench/diagrams/backend-components-dark.svg"><img src="/Retail-Solution-Workbench/diagrams/backend-components-dark.svg" alt="FastAPI boundary and routers dispatch to domain services, renderers and transactions" loading="lazy"></a>
+</span>
 
 *C4 components. The workflow logic and database operations run inside the Python application.*
 
@@ -31,7 +42,10 @@ The API applies local Host, Origin and JSON body rules. Module routers call doma
 
 Discovery produces evidence tied to source revisions. The Workbench saves assessment and requirement revisions. Fit-Gap and value calculations feed review and reporting. Saved process revisions and pinned references feed the proposal. Approval rechecks the draft and stores its approved version.
 
-<img src="/Retail-Solution-Workbench/diagrams/workflow-sequence.svg" alt="Consultant saves evidence, requirements, decisions and processes, creates a draft and approves the current version" loading="lazy">
+<span class="themed-diagram">
+  <a href="/Retail-Solution-Workbench/diagrams/workflow-sequence.svg"><img src="/Retail-Solution-Workbench/diagrams/workflow-sequence.svg" alt="Consultant saves evidence, requirements, decisions and processes, creates a draft and approves the current version" loading="lazy"></a>
+  <a href="/Retail-Solution-Workbench/diagrams/workflow-sequence-dark.svg"><img src="/Retail-Solution-Workbench/diagrams/workflow-sequence-dark.svg" alt="Consultant saves evidence, requirements, decisions and processes, creates a draft and approves the current version" loading="lazy"></a>
+</span>
 
 *Workflow sequence showing persistence and the approval boundary.*
 
@@ -39,7 +53,10 @@ Discovery produces evidence tied to source revisions. The Workbench saves assess
 
 The CLI snapshots the source with SQLite's backup API, then publishes the inspected snapshot with its digest. Restore reads the sidecar, checks the staged copy, applies migrations, inspects the result, and publishes the database in a new directory.
 
-<img src="/Retail-Solution-Workbench/diagrams/backup-restore.svg" alt="SQLite backup produces a snapshot and sidecar, and restore validates a staged copy before publication" loading="lazy">
+<span class="themed-diagram">
+  <a href="/Retail-Solution-Workbench/diagrams/backup-restore.svg"><img src="/Retail-Solution-Workbench/diagrams/backup-restore.svg" alt="SQLite backup produces a snapshot and sidecar, and restore validates a staged copy before publication" loading="lazy"></a>
+  <a href="/Retail-Solution-Workbench/diagrams/backup-restore-dark.svg"><img src="/Retail-Solution-Workbench/diagrams/backup-restore-dark.svg" alt="SQLite backup produces a snapshot and sidecar, and restore validates a staged copy before publication" loading="lazy"></a>
+</span>
 
 *Backup and restore sequence. The source database and published restored copy are separate.*
 
@@ -47,8 +64,55 @@ The CLI snapshots the source with SQLite's backup API, then publishes the inspec
 
 Sources and revisions produce evidence and derived business decisions. Output versions remain associated with their input state and file digests. Revised inputs may leave an older draft stale, prompting a fresh draft before approval. The migrations are the source of truth for concrete keys and relationships.
 
-<img src="/Retail-Solution-Workbench/diagrams/data-lifecycle.svg" alt="Source revisions link to evidence and business records, which feed draft and approved export versions" loading="lazy">
+<span class="themed-diagram">
+  <a href="/Retail-Solution-Workbench/diagrams/data-lifecycle.svg"><img src="/Retail-Solution-Workbench/diagrams/data-lifecycle.svg" alt="Source revisions link to evidence and business records, which feed draft and approved export versions" loading="lazy"></a>
+  <a href="/Retail-Solution-Workbench/diagrams/data-lifecycle-dark.svg"><img src="/Retail-Solution-Workbench/diagrams/data-lifecycle-dark.svg" alt="Source revisions link to evidence and business records, which feed draft and approved export versions" loading="lazy"></a>
+</span>
 
 *Data lifecycle. The diagram describes the work products and their dependencies.*
+
+## Retail presales work products
+
+The project links discovery and evidence to maturity answers and requirements. Fit-Gap decisions track the reviewed requirement and capability. Financial scenarios and assessment revisions feed reporting, while requirements and process revisions feed proposal options.
+
+<span class="themed-diagram">
+  <a href="/Retail-Solution-Workbench/diagrams/retail-presales.svg"><img src="/Retail-Solution-Workbench/diagrams/retail-presales.svg" alt="Discovery feeds maturity and requirements; Fit-Gap, value scenarios and process revisions feed reviewed reports or proposals" loading="lazy"></a>
+  <a href="/Retail-Solution-Workbench/diagrams/retail-presales-dark.svg"><img src="/Retail-Solution-Workbench/diagrams/retail-presales-dark.svg" alt="Discovery feeds maturity and requirements; Fit-Gap, value scenarios and process revisions feed reviewed reports or proposals" loading="lazy"></a>
+</span>
+
+*Retail presales work products. See the [sample engagement](../../tutorial/first-workflow/) and [calculation methods](../../explanation/methods/).*
+
+## Project-scoped API write
+
+The diagram follows a normal project-scoped JSON write. After the HTTP policy and request validation, the route calls a domain service that validates the project and record references before persisting the change.
+
+<span class="themed-diagram">
+  <a href="/Retail-Solution-Workbench/diagrams/api-request.svg"><img src="/Retail-Solution-Workbench/diagrams/api-request.svg" alt="The React interface submits JSON to FastAPI, which calls a domain service to persist the project record in SQLite" loading="lazy"></a>
+  <a href="/Retail-Solution-Workbench/diagrams/api-request-dark.svg"><img src="/Retail-Solution-Workbench/diagrams/api-request-dark.svg" alt="The React interface submits JSON to FastAPI, which calls a domain service to persist the project record in SQLite" loading="lazy"></a>
+</span>
+
+*Project-scoped API write. See the [API reference](../../reference/api/) and the module-specific state rules there.*
+
+## Trusted input and export
+
+The knowledge workflow extracts supported text and stores a local document revision and searchable chunks. A selected citation can become project evidence. Reports and proposals are generated separately from their selected records and can be reviewed and downloaded as supported formats.
+
+<span class="themed-diagram">
+  <a href="/Retail-Solution-Workbench/diagrams/import-export.svg"><img src="/Retail-Solution-Workbench/diagrams/import-export.svg" alt="Trusted local document text becomes a source revision and citations, and selected project evidence can feed reviewed artifacts" loading="lazy"></a>
+  <a href="/Retail-Solution-Workbench/diagrams/import-export-dark.svg"><img src="/Retail-Solution-Workbench/diagrams/import-export-dark.svg" alt="Trusted local document text becomes a source revision and citations, and selected project evidence can feed reviewed artifacts" loading="lazy"></a>
+</span>
+
+*Trusted input and artifact export. The [operations reference](../../reference/operations/) lists formats and usage boundaries.*
+
+## Report and proposal approval
+
+A draft records its source revisions. When a relevant input changes, stale checks can block approval and require a fresh draft. Approval creates a linked, reviewed version with artifact digests. The earlier draft and output versions retain their recorded history.
+
+<span class="themed-diagram">
+  <a href="/Retail-Solution-Workbench/diagrams/output-approval.svg"><img src="/Retail-Solution-Workbench/diagrams/output-approval.svg" alt="Generate a draft; revise a pinned input to make it stale, or approve the current draft as a child version" loading="lazy"></a>
+  <a href="/Retail-Solution-Workbench/diagrams/output-approval-dark.svg"><img src="/Retail-Solution-Workbench/diagrams/output-approval-dark.svg" alt="Generate a draft; revise a pinned input to make it stale, or approve the current draft as a child version" loading="lazy"></a>
+</span>
+
+*Report and proposal approval. See [architecture decisions](../decisions/) for the revision model.*
 
 Source: [application assembly](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/apps/api/main.py) · [CLI](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/apps/api/__main__.py) · [database transactions](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/core/database.py) · [backup and restore](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/core/backup.py) · [SQLite migrations](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/tree/main/migrations).

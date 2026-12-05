@@ -28,7 +28,7 @@ Each scenario uses one three-letter currency code, a horizon from 1 to 50 years 
 | No positive annual net | Payback is unavailable and the result reports `NON_POSITIVE_NET`. |
 | Inventory capital release | `annual cost of goods sold × days reduced / 365`, shown separately from ROI. |
 
-The calculation uses decimal arithmetic without discounting. Record the assumptions producing each result and compare variants using consistent inputs.
+The calculation uses decimal arithmetic without discounting and expects all amounts in one currency. Record the assumptions producing each result and compare variants using consistent inputs. The [financial evaluation tutorial](../../tutorial/financial-evaluation/) uses two timelines with equal total benefits to show how payback can still change.
 
 ## Traceability and approval
 

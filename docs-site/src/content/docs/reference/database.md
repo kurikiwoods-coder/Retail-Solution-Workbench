@@ -60,7 +60,10 @@ Use the application and CLI for the stored data lifecycle.
 
 [Open the full-size ERD](/Retail-Solution-Workbench/diagrams/database-erd.svg).
 
-<img src="/Retail-Solution-Workbench/diagrams/database-erd.svg" alt="SQLite entity relationship diagram showing tables, ordered key fields and foreign-key references" loading="lazy">
+<span class="themed-diagram">
+  <a href="/Retail-Solution-Workbench/diagrams/database-erd.svg"><img src="/Retail-Solution-Workbench/diagrams/database-erd.svg" alt="SQLite entity relationship diagram showing tables, ordered key fields and foreign-key references" loading="lazy"></a>
+  <a href="/Retail-Solution-Workbench/diagrams/database-erd-dark.svg"><img src="/Retail-Solution-Workbench/diagrams/database-erd-dark.svg" alt="SQLite entity relationship diagram showing tables, ordered key fields and foreign-key references" loading="lazy"></a>
+</span>
 
 Edges are generated from SQLite-declared foreign keys. A composite edge is labelled with its ordered child columns.
 Crow's feet distinguish unconditional unique child references from references that can recur under the diagram's key rules. The catalog also records conditional uniqueness. If a child foreign-key column can be null the parent is optional. Dashed edges denote references outside the child's primary key.

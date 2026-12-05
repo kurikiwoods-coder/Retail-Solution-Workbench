@@ -31,7 +31,12 @@ export default defineConfig({
       },
       sidebar: [
         { label: 'Getting started', translations: { 'zh-CN': '入门' }, items: [{ slug: 'start/installation' }] },
-        { label: 'Tutorials', translations: { 'zh-CN': '教程' }, items: [{ slug: 'tutorial/first-workflow' }] },
+        { label: 'Tutorials', translations: { 'zh-CN': '教程' }, items: [
+          { slug: 'tutorial/first-workflow' },
+          { slug: 'tutorial/requirements' },
+          { slug: 'tutorial/financial-evaluation' },
+          { slug: 'tutorial/backup-recovery' },
+        ] },
         { label: 'How-to guides', items: [{ slug: 'guides/workbench' }, { slug: 'guides/recovery' }] },
         { label: 'Reference', items: [{ slug: 'reference/operations' }, { slug: 'reference/api' }, { slug: 'reference/database' }] },
         { label: 'Explanation', items: [{ slug: 'explanation/methods' }, { slug: 'architecture/system' }, { slug: 'architecture/decisions' }] },

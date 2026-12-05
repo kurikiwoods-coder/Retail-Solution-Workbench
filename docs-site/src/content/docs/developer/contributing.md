@@ -3,6 +3,8 @@ title: Develop and contribute
 description: Set up the engineering environment, understand the repository and test changes with disposable data.
 ---
 
+Start with the repository's [contribution process](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/CONTRIBUTING.md) and [development commands](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/DEVELOPMENT.md). Read the [code of conduct](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/CODE_OF_CONDUCT.md) before contributing.
+
 ## Development environment
 
 Start with the [pinned application setup](../../start/installation/) on Windows 11 x64. Build and test from a short checkout path and use synthetic data in separate disposable directories. Keep application dependencies and documentation tools in their respective lockfiles.

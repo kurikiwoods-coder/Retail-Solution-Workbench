@@ -57,6 +57,12 @@ Retail Solution Workbench is an early preview for one user running on a Windows 
 
 The React interface and FastAPI run on the same loopback origin. SQLite stores project data, revisions and evidence locally. [Explore the system boundaries and diagrams](./architecture/system/).
 
+## Learn and use the Workbench
+
+- [Complete your first retail engagement](./tutorial/first-workflow/) from discovery to review and export.
+- [Trace a requirement from evidence](./tutorial/requirements/), [compare pilot costs and benefits](./tutorial/financial-evaluation/), or [practice backup and recovery](./tutorial/backup-recovery/).
+- Use the [Workbench operations guide](./guides/workbench/) for individual tasks.
+
 ## Project
 
 Read the [maintainer guide](./developer/contributing/), [preview support and roadmap](./project/preview/) or [reference index](./reference/operations/). The source uses the MIT license. [GitHub project](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench) · [MIT license](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/LICENSE)

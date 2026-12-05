@@ -13,7 +13,7 @@ In **Discovery**, record the source and an evidence item that names a locator ag
 
 ## Capture requirements and review traceability
 
-In **Requirements**, enter a statement, category, priority, acceptance criterion and scope status. Link evidence from the active project. Use **Revise requirement** when the wording or decision changes so the stable identifier survives. In **Traceability**, add links between the relevant revisions, inspect downstream impact and export an SDoc snapshot when a tool-readable record is required. Recheck historical references before treating them as current.
+In **Requirements**, enter a statement, category, priority, acceptance criterion and scope status. Link evidence from the active project. Use **Revise requirement** when the wording or decision changes so the stable identifier survives. In **Traceability**, add links between the relevant revisions, inspect downstream impact and export an SDoc snapshot when a tool-readable record is required. Recheck historical references before treating them as current. Follow the [requirement traceability tutorial](../../tutorial/requirements/) to observe how a revision affects a Fit-Gap review and existing links.
 
 ## Review Fit-Gap
 
@@ -21,7 +21,7 @@ In **Capabilities**, record the product, module, product version and constraints
 
 ## Compare TCO and ROI
 
-In **Value scenarios**, enter a currency, horizon and assumptions. Give each Low, Base and High variant its costs and benefits. Review the cash-flow series, TCO, ROI and payback side by side. Inventory capital release appears separately. Create a revision when assumptions change. See [scoring and calculation methods](../../explanation/methods/) for the denominator and calculation rules.
+In **Value scenarios**, enter a currency, horizon and assumptions. Give each Low, Base and High variant its costs and benefits. Review the cash-flow series, TCO, ROI and payback side by side. Inventory capital release appears separately. Create a revision when assumptions change. See [scoring and calculation methods](../../explanation/methods/) for the denominator and calculation rules. Use the [financial evaluation tutorial](../../tutorial/financial-evaluation/) to compare a steady payback calculation with an uneven cash-flow revision.
 
 ## Save processes and generate a proposal
 

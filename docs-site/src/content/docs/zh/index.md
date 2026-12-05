@@ -35,4 +35,10 @@ hero:
 
 React 页面和 FastAPI 服务共用同一个本机回环地址，SQLite 在本地保存项目、修订和证据。[架构图（英文）](../architecture/system/) · [维护者指南（英文）](../developer/contributing/)
 
-项目计划使用 GitHub 仓库 `kurikiwoods-coder/Retail-Solution-Workbench`，源码采用 MIT 许可证。[GitHub 项目](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench) · [MIT 许可证](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/LICENSE)
+## 教程与开发
+
+- [跟做首个零售售前项目](./tutorial/first-workflow/)。
+- [需求追溯（英文）](../tutorial/requirements/) · [财务评估（英文）](../tutorial/financial-evaluation/) · [备份恢复（英文）](../tutorial/backup-recovery/)
+- [开发与维护（英文）](../developer/contributing/) · [运维参考（英文）](../reference/operations/)
+
+源码公开托管于 GitHub 仓库 `kurikiwoods-coder/Retail-Solution-Workbench`，源码采用 MIT 许可证。[GitHub 项目](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench) · [MIT 许可证](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/LICENSE)

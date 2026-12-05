@@ -15,7 +15,10 @@
         "SECURITY.md",
         "docs/USER-GUIDE.md",
         "docs/ARCHITECTURE.md",
-        "LICENSE"
+        "LICENSE",
+        "SUPPORT.md",
+        "ROADMAP.md",
+        "docs/security/public-preview-limitations.md"
       ],
       "tests": [
         "tests/browser/m05.mjs",
@@ -25,13 +28,18 @@
       "artifacts": [
         "docs-site/src/assets/workbench-process.png",
         "docs-site/public/product/value-scenario.png",
-        "docs-site/public/product/approved-report.png"
+        "docs-site/public/product/approved-report.png",
+        "docs/screenshots/workbench-process-demo.gif"
       ],
       "dependsOn": [
         "start/installation",
         "tutorial/first-workflow",
         "architecture/system",
-        "project/preview"
+        "project/preview",
+        "tutorial/requirements",
+        "tutorial/financial-evaluation",
+        "tutorial/backup-recovery",
+        "developer/contributing"
       ],
       "verification": "VERIFIED",
       "publication": "PUBLIC_PREVIEW"
@@ -93,20 +101,119 @@
         "core/scenarios.py",
         "core/processes.py",
         "core/reports.py",
-        "core/solutions.py"
+        "core/solutions.py",
+        "core/requirements.py"
       ],
       "tests": [
         "tests/browser/m02.mjs",
         "tests/browser/m03.mjs",
         "tests/browser/m04.mjs",
         "tests/browser/m05-api.mjs",
-        "tests/browser/m08.mjs"
+        "tests/browser/m08.mjs",
+        "tests/browser/m06.mjs",
+        "tests/browser/m08-approval.mjs"
       ],
       "diagrams": [],
       "artifacts": [],
       "dependsOn": [
         "start/installation",
         "explanation/methods"
+      ],
+      "verification": "VERIFIED",
+      "publication": "PUBLIC_PREVIEW"
+    },
+    {
+      "id": "tutorial/requirements",
+      "title": "Trace a requirement from evidence",
+      "audience": [
+        "user"
+      ],
+      "journey": "Practice requirements and evidence",
+      "purpose": "Register, classify and trace a requirement through Fit-Gap review",
+      "category": "tutorial",
+      "sources": [
+        "apps/web/src/discovery.tsx",
+        "apps/web/src/requirements.tsx",
+        "apps/web/src/fit-gap.tsx",
+        "apps/web/src/traceability.tsx",
+        "apps/web/src/traceability-data.ts",
+        "core/requirements.py",
+        "core/fit_gap.py",
+        "core/traceability.py",
+        "core/trace_exports.py"
+      ],
+      "tests": [
+        "tests/browser/m03.mjs",
+        "tests/browser/m04.mjs",
+        "tests/browser/m06.mjs",
+        "tests/test_m06_review_lineage.py"
+      ],
+      "diagrams": [],
+      "artifacts": [],
+      "dependsOn": [
+        "start/installation",
+        "explanation/methods"
+      ],
+      "verification": "VERIFIED",
+      "publication": "PUBLIC_PREVIEW"
+    },
+    {
+      "id": "tutorial/financial-evaluation",
+      "title": "Compare pilot costs and benefits",
+      "audience": [
+        "user"
+      ],
+      "journey": "Practice financial evaluation",
+      "purpose": "Reproduce TCO, net value, ROI and payback using synthetic alternatives",
+      "category": "tutorial",
+      "sources": [
+        "apps/web/src/scenarios.tsx",
+        "apps/web/src/value-data.ts",
+        "core/scenarios.py",
+        "apps/api/scenarios.py"
+      ],
+      "tests": [
+        "tests/browser/m05.mjs",
+        "tests/browser/m05-api.mjs",
+        "tests/test_m05_backend.py"
+      ],
+      "diagrams": [],
+      "artifacts": [],
+      "dependsOn": [
+        "start/installation",
+        "explanation/methods"
+      ],
+      "verification": "VERIFIED",
+      "publication": "PUBLIC_PREVIEW"
+    },
+    {
+      "id": "tutorial/backup-recovery",
+      "title": "Practice backup and recovery",
+      "audience": [
+        "user"
+      ],
+      "journey": "Practice verified recovery",
+      "purpose": "Retain a database snapshot and verify records after a clean restore",
+      "category": "tutorial",
+      "sources": [
+        "scripts/start-windows.ps1",
+        "apps/api/__main__.py",
+        "core/backup.py",
+        "core/database.py",
+        "core/knowledge.py",
+        "apps/web/src/knowledge.tsx",
+        "migrations/0012_knowledge.sql"
+      ],
+      "tests": [
+        "tests/test_backup_sidecar.py",
+        "tests/browser/m07.mjs",
+        "tests/test_m08_solutions.py"
+      ],
+      "diagrams": [],
+      "artifacts": [],
+      "dependsOn": [
+        "start/installation",
+        "guides/recovery"
       ],
       "verification": "VERIFIED",
       "publication": "PUBLIC_PREVIEW"
@@ -165,7 +272,9 @@
         "docs/INSTALLATION.md",
         "apps/api/__main__.py",
         "core/backup.py",
-        "core/database.py"
+        "core/database.py",
+        "core/knowledge.py",
+        "migrations/0012_knowledge.sql"
       ],
       "tests": [
         "tests/test_backup_sidecar.py",
@@ -204,7 +313,8 @@
         "core/trace_exports.py",
         "core/knowledge.py",
         "core/knowledge_provider.py",
-        "core/backup.py"
+        "core/backup.py",
+        "migrations/0012_knowledge.sql"
       ],
       "tests": [
         "tests/test_json_body_limit.py",
@@ -387,7 +497,15 @@
         "core/requirements.py",
         "core/reports.py",
         "core/solutions.py",
-        "migrations/0012_knowledge.sql"
+        "migrations/0012_knowledge.sql",
+        "apps/api/knowledge.py",
+        "apps/api/reports.py",
+        "apps/api/solutions.py",
+        "core/maturity.py",
+        "core/fit_gap.py",
+        "core/scenarios.py",
+        "core/report_formats.py",
+        "core/traceability.py"
       ],
       "tests": [
         "tests/test_m01_backend.py",
@@ -395,7 +513,10 @@
         "tests/test_backup_sidecar.py",
         "tests/test_m07_knowledge.py",
         "tests/test_m08_solutions.py",
-        "tests/browser/m08-approval.mjs"
+        "tests/browser/m08-approval.mjs",
+        "tests/test_m03_backend.py",
+        "tests/test_m05_backend.py",
+        "tests/test_m06_traceability.py"
       ],
       "diagrams": [
         "docs-site/diagrams/system-context.mmd",
@@ -403,7 +524,11 @@
         "docs-site/diagrams/backend-components.mmd",
         "docs-site/diagrams/workflow-sequence.mmd",
         "docs-site/diagrams/backup-restore.mmd",
-        "docs-site/diagrams/data-lifecycle.mmd"
+        "docs-site/diagrams/data-lifecycle.mmd",
+        "docs-site/diagrams/retail-presales.mmd",
+        "docs-site/diagrams/api-request.mmd",
+        "docs-site/diagrams/import-export.mmd",
+        "docs-site/diagrams/output-approval.mmd"
       ],
       "artifacts": [],
       "dependsOn": [
@@ -469,7 +594,16 @@
         "AGENTS.md",
         "docs-site/package.json",
         ".github/workflows/docs-quality.yml",
-        ".github/workflows/docs-deploy.yml"
+        ".github/workflows/docs-deploy.yml",
+        "CODE_OF_CONDUCT.md",
+        "DEVELOPMENT.md",
+        "SUPPORT.md",
+        ".github/ISSUE_TEMPLATE/bug_report.yml",
+        ".github/ISSUE_TEMPLATE/feature_request.yml",
+        ".github/PULL_REQUEST_TEMPLATE.md",
+        ".agents/skills/oss-project-docs/SKILL.md",
+        ".agents/skills/oss-project-docs/references/planning-and-verification.md",
+        ".agents/skills/oss-project-docs/references/maintenance-and-release.md"
       ],
       "tests": [
         "tests/browser/m05-api.mjs",
@@ -510,7 +644,9 @@
         "docs/REPRODUCIBILITY.md",
         "apps/api/config.py",
         "core/knowledge_provider.py",
-        "docs-site/upstream-skills-provenance.md"
+        "docs-site/upstream-skills-provenance.md",
+        "SUPPORT.md",
+        "ROADMAP.md"
       ],
       "tests": [
         "tests/test_m07_provider.py",
@@ -539,7 +675,10 @@
         "SECURITY.md",
         "docs/USER-GUIDE.md",
         "docs/ARCHITECTURE.md",
-        "LICENSE"
+        "LICENSE",
+        "SUPPORT.md",
+        "ROADMAP.md",
+        "docs/security/public-preview-limitations.md"
       ],
       "tests": [
         "tests/browser/m05.mjs",
@@ -554,7 +693,13 @@
       "dependsOn": [
         "index",
         "zh/start/installation",
-        "zh/tutorial/first-workflow"
+        "zh/tutorial/first-workflow",
+        "tutorial/requirements",
+        "tutorial/financial-evaluation",
+        "tutorial/backup-recovery",
+        "architecture/system",
+        "developer/contributing",
+        "project/preview"
       ],
       "verification": "VERIFIED",
       "publication": "PUBLIC_PREVIEW"
