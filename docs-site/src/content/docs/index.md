@@ -13,12 +13,30 @@ hero:
       icon: right-arrow
     - text: 跟做首个项目
       link: ./tutorial/first-workflow/
+      variant: secondary
+    - text: English
+      link: ./en/
       variant: minimal
+      attrs:
+        class: mobile-locale-link
+        lang: en
+        hreflang: en
 ---
 
 ## 公开预览
 
 Retail Solution Workbench 为 Windows 11 x64 工作站上的单个用户提供早期公开预览。应用只监听本机回环。请使用可信输入，仅在本机使用 API。生产部署超出支持范围。使用前请阅读[预览范围和安全状态](./project/preview/)。
+
+## 快速开始
+
+在 Windows 11 x64 的源码目录中用 PowerShell 运行。
+
+```powershell
+./scripts/setup-windows.ps1
+./scripts/start-windows.ps1 -DataDir ./workbench-data -Port 8765
+```
+
+打开 [http://127.0.0.1:8765/](http://127.0.0.1:8765/) 并保留终端窗口。依赖、数据目录和故障排查见[安装指南](./start/installation/)。
 
 ## 从调研到评审提案
 
@@ -43,27 +61,46 @@ Retail Solution Workbench 为 Windows 11 x64 工作站上的单个用户提供�
   </section>
 </div>
 
-### 财务方案
+## 应用实拍
 
-<img src="./product/value-scenario.png" alt="已保存的合成价值测算方案，含总拥有成本、收益、投资回报率和回收期" loading="lazy">
-
-*在 Edge 中实际运行的应用，使用经过验证的合成零售工作流。*
-
-### 已评审报告
-
-<img src="./product/approved-report.png" alt="已评审报告及其项目背景和导出操作" loading="lazy">
-
-*用虚构零售数据生成并批准的报告。*
+<div class="showcase-gallery">
+  <section>
+    <h3>财务方案</h3>
+    <figure>
+      <a href="./product/value-scenario.png"><img src="./product/value-scenario.png" alt="价值测算页面显示合成场景的总拥有成本、收益、投资回报率和回收期" width="1320" height="880" loading="lazy"></a>
+      <figcaption>比较基准财务方案并查看计算依据。</figcaption>
+    </figure>
+  </section>
+  <section>
+    <h3>已评审报告</h3>
+    <figure>
+      <a href="./product/approved-report.png"><img src="./product/approved-report.png" alt="已批准的报告显示固定修订、文件格式、大小和 SHA-256 摘要" width="1320" height="880" loading="lazy"></a>
+      <figcaption>核对批准版本及可下载的文件。</figcaption>
+    </figure>
+  </section>
+</div>
 
 ## 架构
 
 React 界面与 FastAPI 共用一个本机回环地址。SQLite 在本地保存项目、修订和证据。[查看系统边界和架构图](./architecture/system/)。
 
+<div class="themed-diagram">
+  <a href="/Retail-Solution-Workbench/diagrams/zh/system-context.svg"><img src="/Retail-Solution-Workbench/diagrams/zh/system-context.svg" alt="查看本机系统边界图" loading="lazy"></a>
+  <a href="/Retail-Solution-Workbench/diagrams/zh/system-context-dark.svg"><img src="/Retail-Solution-Workbench/diagrams/zh/system-context-dark.svg" alt="查看本机系统边界图" loading="lazy"></a>
+</div>
+
 ## 学习和使用工作台
 
-- [完成首个零售售前项目](./tutorial/first-workflow/)，贯穿调研、评审和导出。
-- 跟做[成熟度评估](./tutorial/maturity-assessment/)、[需求追溯](./tutorial/requirements/)、[适配差距](./tutorial/fit-gap/)和[财务测算](./tutorial/financial-evaluation/)。
-- 练习[生成提案](./tutorial/solution-proposal/)、[导出报告](./tutorial/report-export/)和[备份恢复](./tutorial/backup-recovery/)。单项操作见[工作台操作指南](./guides/workbench/)。
+- [首个零售售前项目](./tutorial/first-workflow/)
+- [业务成熟度评估](./tutorial/maturity-assessment/)
+- [需求登记与追溯](./tutorial/requirements/)
+- [适配差距评审](./tutorial/fit-gap/)
+- [财务测算](./tutorial/financial-evaluation/)
+- [生成提案](./tutorial/solution-proposal/)
+- [导出报告](./tutorial/report-export/)
+- [备份与恢复](./tutorial/backup-recovery/)
+
+单项操作见[工作台操作指南](./guides/workbench/)。
 
 ## 项目
 
