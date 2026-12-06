@@ -8,8 +8,8 @@ hero:
     file: ../../assets/workbench-process.png
     alt: 零售解决方案工作台展示合成库存对账流程和修订详情
   actions:
-    - text: 安装公开预览
-      link: ./start/installation/
+    - text: 选择 Windows 版本
+      link: ./start/downloads/
       icon: right-arrow
     - text: 跟做首个项目
       link: ./tutorial/first-workflow/
@@ -27,7 +27,7 @@ hero:
 
 Retail Solution Workbench 为 Windows 11 x64 工作站上的单个用户提供早期公开预览。应用只监听本机回环。请使用可信输入，仅在本机使用 API。生产部署超出支持范围。使用前请阅读[预览范围和安全状态](./project/preview/)。
 
-[返回 GitHub 仓库](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench)
+[原始应用源码（main 分支）](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/tree/main) · [版本对照](./project/versions/)
 
 ## 快速开始
 

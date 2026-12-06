@@ -8,8 +8,8 @@ hero:
     file: ../../../assets/workbench-process.png
     alt: Retail Solution Workbench showing a synthetic stock reconciliation process and revision details.
   actions:
-    - text: Install the public preview
-      link: ./start/installation/
+    - text: Choose a Windows edition
+      link: ./start/downloads/
       icon: right-arrow
     - text: Follow the sample workflow
       link: ./tutorial/first-workflow/
@@ -27,7 +27,7 @@ hero:
 
 Retail Solution Workbench is an early preview for one user running on a Windows 11 x64 workstation. It listens on the local loopback interface. Use trusted inputs and keep the API local. Production deployments are outside the support scope. Review the [preview and security status](./project/preview/) before use.
 
-[Back to the GitHub repository](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench)
+[Original Application Source (main)](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/tree/main) · [Version comparison](./project/versions/)
 
 ## Quick start
 

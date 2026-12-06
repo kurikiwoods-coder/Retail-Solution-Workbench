@@ -3,7 +3,7 @@ import { defineConfig } from 'astro/config';
 
 const base = '/Retail-Solution-Workbench';
 const sections = [
-  ['Getting started', '入门', ['start/installation']],
+  ['Getting started', '入门', ['start/downloads', 'start/installation']],
   ['Tutorials', '教程', [
     'tutorial/first-workflow', 'tutorial/maturity-assessment', 'tutorial/requirements',
     'tutorial/fit-gap', 'tutorial/financial-evaluation', 'tutorial/solution-proposal',
@@ -15,7 +15,7 @@ const sections = [
     'explanation/methods', 'architecture/system', 'architecture/decisions',
   ]],
   ['Developer guide', '开发指南', ['developer/contributing', 'developer/glossary']],
-  ['Project', '项目', ['project/preview']],
+  ['Project', '项目', ['project/preview', 'project/versions']],
 ];
 const legacySlugs = ['', ...sections.flatMap(([, , slugs]) => slugs)];
 

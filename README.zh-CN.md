@@ -1,15 +1,24 @@
 简体中文 | [English](README.md)
 
+[原始应用源码（main 分支）](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/tree/main) · [08J 双语应用源码](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/tree/feature/08j-bilingual-erp)
+
 # Retail Solution Workbench · 零售数字化售前咨询工作台
 
 面向零售 ERP 售前与方案设计的开源工作台。将门店调研证据关联到需求、适配差距决策、财务情景和经评审的交付物。
 
-[![main 分支的 Windows CI](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/actions/workflows/windows-ci.yml/badge.svg?branch=main)](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/actions/workflows/windows-ci.yml)
-[![MIT 许可证](https://img.shields.io/github/license/kurikiwoods-coder/Retail-Solution-Workbench)](LICENSE)
-
 **公开预览。** 支持 Windows 11 x64 上的单用户本地运行。请使用可信输入文件，并让应用保持在本机回环地址。
 
-[安装](#安装) · [快速开始](#快速开始) · [教程](#教程) · [项目文档](#项目文档) · [预览限制](#安全与已知限制)
+## 下载
+
+- [**原版**](docs-site/src/content/docs/start/downloads.md) · 由已核验的 GitHub `main` 提交 `4b05ecd` 重建。历史 ZIP 的字节身份仍未核实。
+- [**08J 双语版**](docs-site/src/content/docs/project/versions.md) · 基于已核验的 `d918efd` 构建，适合用简体中文或英文评估。
+
+[下载中心](docs-site/src/content/docs/start/downloads.md) · [版本对照](docs-site/src/content/docs/project/versions.md) · [Windows 安装](docs-site/src/content/docs/start/installation.md) · [GitHub Releases](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/releases)
+
+[快速开始](#快速开始) · [教程](#教程) · [项目文档](#项目文档) · [预览限制](#安全与已知限制)
+
+[![main 分支的 Windows CI](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/actions/workflows/windows-ci.yml/badge.svg?branch=main)](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/actions/workflows/windows-ci.yml)
+[![MIT 许可证](https://img.shields.io/github/license/kurikiwoods-coder/Retail-Solution-Workbench)](LICENSE)
 
 ## 应用截图
 
@@ -57,7 +66,7 @@ Vite 构建的界面和 JSON API 共用本地 HTTP 源。领域服务在将记�
 
 ## 安装
 
-使用 Windows 11 x64 和支持 SHA3-256 的 PowerShell 7.5 或更高版本。将源码克隆或下载到路径较短且可写的目录，然后在该目录运行：
+使用 Windows 11 x64 和支持 SHA3-256 的 PowerShell 7.5 或更高版本。在[下载中心](docs-site/src/content/docs/start/downloads.md)选择版本并校验 SHA-256，再解压到路径较短且可写的目录，也可检出该版的确切应用源码。在该目录运行安装脚本。
 
 ~~~powershell
 ./scripts/setup-windows.ps1

@@ -1597,6 +1597,66 @@
       "dependsOn": [],
       "verification": "VERIFIED",
       "publication": "PUBLIC_PREVIEW"
+    },
+    {
+      "id": "start/downloads",
+      "title": "选择 Windows 版本",
+      "audience": ["user"],
+      "journey": "Choose and verify a Windows edition",
+      "purpose": "Verify package checksums, install separately and isolate data",
+      "category": "how-to",
+      "sources": ["README.zh-CN.md", "scripts/windows-runtime.lock.json", "scripts/setup-windows.ps1", "scripts/start-windows.ps1", "apps/web/package.json"],
+      "tests": ["docs-site/scripts/check-browser.mjs"],
+      "diagrams": [],
+      "artifacts": [],
+      "dependsOn": ["start/installation", "project/versions", "guides/recovery", "project/preview"],
+      "verification": "VERIFIED",
+      "publication": "PUBLIC_PREVIEW"
+    },
+    {
+      "id": "en/start/downloads",
+      "title": "Choose a Windows edition",
+      "audience": ["user"],
+      "journey": "Choose and verify a Windows edition",
+      "purpose": "Verify package checksums, install separately and isolate data",
+      "category": "how-to",
+      "sources": ["README.md", "scripts/windows-runtime.lock.json", "scripts/setup-windows.ps1", "scripts/start-windows.ps1", "apps/web/package.json"],
+      "tests": ["docs-site/scripts/check-browser.mjs"],
+      "diagrams": [],
+      "artifacts": [],
+      "dependsOn": ["en/start/installation", "en/project/versions", "en/guides/recovery", "en/project/preview"],
+      "verification": "VERIFIED",
+      "publication": "PUBLIC_PREVIEW"
+    },
+    {
+      "id": "project/versions",
+      "title": "版本对照与 08J 更新",
+      "audience": ["user", "developer"],
+      "journey": "Compare editions and their contracts",
+      "purpose": "Use verified edition-specific evidence and migration limits",
+      "category": "project",
+      "sources": ["README.zh-CN.md", "core/backup.py", "apps/api/config.py"],
+      "tests": ["docs-site/scripts/check-browser.mjs"],
+      "diagrams": [],
+      "artifacts": ["docs-site/public/reference-files/openapi-08j.json", "docs-site/public/reference-files/sqlite-schema-08j.json"],
+      "dependsOn": ["project/preview", "reference/api", "reference/database"],
+      "verification": "VERIFIED",
+      "publication": "PUBLIC_PREVIEW"
+    },
+    {
+      "id": "en/project/versions",
+      "title": "Edition comparison and 08J changes",
+      "audience": ["user", "developer"],
+      "journey": "Compare editions and their contracts",
+      "purpose": "Use verified edition-specific evidence and migration limits",
+      "category": "project",
+      "sources": ["README.md", "core/backup.py", "apps/api/config.py"],
+      "tests": ["docs-site/scripts/check-browser.mjs"],
+      "diagrams": [],
+      "artifacts": ["docs-site/public/reference-files/openapi-08j.json", "docs-site/public/reference-files/sqlite-schema-08j.json"],
+      "dependsOn": ["en/project/preview", "en/reference/api", "en/reference/database"],
+      "verification": "VERIFIED",
+      "publication": "PUBLIC_PREVIEW"
     }
   ]
 }

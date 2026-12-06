@@ -1,15 +1,24 @@
 [简体中文](README.zh-CN.md) | English
 
+[Original Application Source (main)](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/tree/main) · [08J Bilingual Application Source](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/tree/feature/08j-bilingual-erp)
+
 # Retail Solution Workbench
 
 An open-source workbench for retail ERP presales and solution design. Connect store discovery evidence to requirements, Fit-Gap decisions, financial scenarios and reviewed deliverables.
 
-[![Windows CI on main](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/actions/workflows/windows-ci.yml/badge.svg?branch=main)](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/actions/workflows/windows-ci.yml)
-[![MIT license](https://img.shields.io/github/license/kurikiwoods-coder/Retail-Solution-Workbench)](LICENSE)
-
 **Public Preview.** For one local user on Windows 11 x64. Use trusted input files and keep the application on loopback.
 
-[Install](#installation) · [Quick start](#quick-start) · [Tutorials](#tutorials) · [Documentation](#documentation) · [Preview limits](#security-and-known-limitations)
+## Downloads
+
+- [**Original Edition**](docs-site/src/content/docs/en/start/downloads.md) · Rebuilt from verified GitHub `main` at `4b05ecd`. Historical ZIP identity is unverified.
+- [**08J Bilingual Edition**](docs-site/src/content/docs/en/project/versions.md) · Built from verified `d918efd` for English and Simplified Chinese evaluations.
+
+[Download Center](docs-site/src/content/docs/en/start/downloads.md) · [Version Comparison](docs-site/src/content/docs/en/project/versions.md) · [Windows Installation](docs-site/src/content/docs/en/start/installation.md) · [GitHub Releases](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/releases)
+
+[Quick start](#quick-start) · [Tutorials](#tutorials) · [Documentation](#documentation) · [Preview limits](#security-and-known-limitations)
+
+[![Windows CI on main](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/actions/workflows/windows-ci.yml/badge.svg?branch=main)](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/actions/workflows/windows-ci.yml)
+[![MIT license](https://img.shields.io/github/license/kurikiwoods-coder/Retail-Solution-Workbench)](LICENSE)
 
 ## Application screenshots
 
@@ -57,7 +66,7 @@ Create **Northstar Market** and a **Store receiving pilot** project. Record a fi
 
 ## Installation
 
-Use Windows 11 x64 and PowerShell 7.5 or later with SHA3-256 support. Clone or download the source to a short, writable path. From that directory run:
+Use Windows 11 x64 and PowerShell 7.5 or later with SHA3-256 support. Choose an edition in the [Download Center](docs-site/src/content/docs/en/start/downloads.md), verify its SHA-256, and extract or check out its exact application source to a short, writable path. Run setup from that directory.
 
 ~~~powershell
 ./scripts/setup-windows.ps1
