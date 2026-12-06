@@ -31,6 +31,7 @@ type SidebarContextProps = {
   setOpen: (open: boolean) => void
   openMobile: boolean
   setOpenMobile: (open: boolean) => void
+  triggerRef: React.RefObject<HTMLButtonElement | null>
   isMobile: boolean
   toggleSidebar: () => void
 }
@@ -61,6 +62,7 @@ function SidebarProvider({
 }) {
   const isMobile = useIsMobile()
   const [openMobile, setOpenMobile] = React.useState(false)
+  const triggerRef = React.useRef<HTMLButtonElement>(null)
 
   // This is the internal state of the sidebar.
   // We use openProp and setOpenProp for control from outside the component.
@@ -112,6 +114,7 @@ function SidebarProvider({
       isMobile,
       openMobile,
       setOpenMobile,
+      triggerRef,
       toggleSidebar,
     }),
     [state, open, setOpen, isMobile, openMobile, setOpenMobile, toggleSidebar]
@@ -158,7 +161,7 @@ function Sidebar({
   mobileTitle: string
   mobileDescription: string
 }) {
-  const { isMobile, state, openMobile, setOpenMobile } = useSidebar()
+  const { isMobile, state, openMobile, setOpenMobile, triggerRef } = useSidebar()
 
   if (collapsible === 'none') {
     return (
@@ -183,6 +186,10 @@ function Sidebar({
           data-slot='sidebar'
           data-mobile='true'
           className='w-(--sidebar-width) bg-sidebar p-0 text-sidebar-foreground [&>button]:hidden'
+          onCloseAutoFocus={(event) => {
+            event.preventDefault()
+            if (document.activeElement === document.body) triggerRef.current?.focus()
+          }}
           style={
             {
               '--sidebar-width': SIDEBAR_WIDTH_MOBILE,
@@ -253,10 +260,11 @@ function SidebarTrigger({
   onClick,
   ...props
 }: React.ComponentProps<typeof Button>) {
-  const { toggleSidebar } = useSidebar()
+  const { toggleSidebar, triggerRef } = useSidebar()
 
   return (
     <Button
+      ref={triggerRef}
       data-sidebar='trigger'
       data-slot='sidebar-trigger'
       variant='ghost'

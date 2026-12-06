@@ -5,6 +5,8 @@ description: 创建并核验 SQLite 快照，将备份恢复到新的数据目�
 
 完成 [Windows 安装](../../start/installation/)后，在应用源码根目录运行命令。选用私有备份位置和新的恢复数据目录。可先用合成文档跟做[备份与恢复教程](../../tutorial/backup-recovery/)。
 
+数据库命令默认使用简体中文显示操作错误。添加 `--locale en-US` 可以切换为英文。成功输出的 JSON 字段在两种语言下相同。
+
 ## 创建并检查备份
 
 ```powershell

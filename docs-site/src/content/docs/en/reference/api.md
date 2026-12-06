@@ -43,13 +43,21 @@ The generated OpenAPI overlays these upload schemas, the file media types and gl
 | Process diagrams | `image/svg+xml` |
 | Proposal files | DOCX, `text/html`, or `image/svg+xml` |
 
+## Document language
+
+Set `Accept-Language: zh-CN` or `Accept-Language: en-US` when creating a report or proposal draft to choose the language of generated headings and labels. With no usable language preference, draft creation uses the legacy English default. Approval inherits the draft's language. Downloads return the stored bytes for the selected version.
+
+Chinese report CSV includes a UTF-8 byte order mark (BOM). The CSV header remains `section,field,value` in both languages. Inputs such as user-entered descriptions and cited source excerpts retain their wording.
+
 ## Errors
 
 The middleware and exception handlers documented here return the following envelope.
 
 ```json
-{"error":{"code":"invalid_request","message":"One or more request fields are invalid"}}
+{"error":{"code":"invalid_request","message":"一个或多个请求字段无效。"}}
 ```
+
+The server resolves the response language per request from `Accept-Language`, including its quality weights. Localized errors default to Simplified Chinese when the request has no usable preference and include `Content-Language` and `Vary: Accept-Language`. Use the stable `error.code` for application logic. The `error.message` is for display.
 
 | HTTP status | Code or source | Meaning |
 | --- | --- | --- |

@@ -33,6 +33,8 @@ In **Reports**, choose **Create draft report** and select the current assessment
 
 ## Search project knowledge
 
-In **Knowledge**, add a trusted text, Markdown or DOCX document, then search for a project term. Use a citation from a returned chunk to create evidence and keep its source revision. When the optional provider is configured, its generated candidates still need human review before promotion. Manual discovery and search work with the provider unset.
+In **Knowledge**, add a trusted text, Markdown or DOCX document, then search for terms in the original text. The application searches Chinese, English and mixed-language content. A current-document result in an active project can create evidence with the original excerpt and source revision. Open a saved document revision to search its historical text.
+
+Manual discovery and search work with the provider unset. With the optional provider configured, **REQUIREMENT** and **FIT_GAP** can suggest candidates from eligible current citations. The Ollama instructions follow the request language and ask for verbatim excerpts. Candidates preserve their cited wording and require human review before promotion.
 
 Verification: [project views and sections](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/apps/web/src/project-detail.tsx) · [traceability browser test](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/tests/browser/m06.mjs) · [knowledge browser test](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/tests/browser/m07.mjs) · [proposal approval browser test](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/tests/browser/m08-approval.mjs).

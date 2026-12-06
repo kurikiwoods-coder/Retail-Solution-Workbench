@@ -34,6 +34,8 @@ An explicit `-DataDir` takes precedence over the process environment. With neith
 
 ## Check your first launch
 
+The Workbench initially uses Simplified Chinese. Use the language selector in the toolbar to switch to English. The browser remembers the selection for later visits to the same address.
+
 The browser should open **Overview**. If port 8765 is occupied, restart with a free `-Port` and open its matching URL. If the [health endpoint](http://127.0.0.1:8765/api/v1/health) reports `{"status":"ok"}` while the UI is unavailable, check for `apps/web/dist` and rerun setup to build it. If SHA3-256 verification fails in Windows PowerShell, run setup in a supported version of `pwsh`.
 
 Continue with [your first retail engagement](../../tutorial/first-workflow/).

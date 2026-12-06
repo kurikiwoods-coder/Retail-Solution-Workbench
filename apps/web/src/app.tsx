@@ -46,12 +46,12 @@ function Navigation({ pathname, messages, onNavigate }: NavigationProps) {
       mobileTitle={messages.mobileSidebar}
       mobileDescription={messages.mobileSidebarDescription}
     >
-      <SidebarHeader className="brand">
-        <div className="brand-mark" aria-hidden="true"><LayoutGrid size={18} /></div>
-        {!collapsed && <span className="brand-name">{messages.product}</span>}
-      </SidebarHeader>
-      <SidebarContent className="px-2">
-        <nav id="workspace-navigation" aria-label={messages.mainNavigation}>
+      <nav id="workspace-navigation" aria-label={messages.mainNavigation} className="flex min-h-0 flex-1 flex-col">
+        <SidebarHeader className="brand">
+          <div className="brand-mark" aria-hidden="true"><LayoutGrid size={18} /></div>
+          {!collapsed && <span className="brand-name">{messages.product}</span>}
+        </SidebarHeader>
+        <SidebarContent className="px-2">
           <SidebarMenu>
             {pages.map(({ path, label, Icon }) => (
               <SidebarMenuItem key={path}>
@@ -72,8 +72,8 @@ function Navigation({ pathname, messages, onNavigate }: NavigationProps) {
               </SidebarMenuItem>
             ))}
           </SidebarMenu>
-        </nav>
-      </SidebarContent>
+        </SidebarContent>
+      </nav>
     </Sidebar>
   )
 }

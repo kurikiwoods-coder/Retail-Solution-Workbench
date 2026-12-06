@@ -8,8 +8,8 @@ In the same project, create the **Receiving maturity baseline** and **Receiving 
 ## Review a draft
 
 1. Open **Reports** and choose **Create draft report**.
-2. Select the current **Receiving maturity baseline** assessment revision and **Receiving pilot economics** scenario revision. Under **Additional risks, one per line**, enter “Time savings may vary during rollout”. Submit the draft.
-3. Check the draft identifies both input revisions. Review the expected score, coverage and scenario in the draft's Markdown or HTML download. From the draft choose **Approve report**, use **Demo operations lead** as reviewer and “Reviewed the current pilot assumptions and evidence” as the approval reason. Confirm the approved report is a new version.
+2. Select the current **Receiving maturity baseline** assessment revision and **Receiving pilot economics** scenario revision. Under **Additional risks, one per line**, enter “Time savings may vary during rollout”. Check **Document language**, which initially follows the interface language. Submit the draft.
+3. Check the draft identifies both input revisions. Review the expected score, coverage and scenario in the draft's Markdown or HTML download. From the draft choose **Approve report**, use **Demo operations lead** as reviewer and “Reviewed the current pilot assumptions and evidence” as the approval reason. Confirm the approved report is a new version and uses the draft's language.
 
 ## Download and verify the files
 

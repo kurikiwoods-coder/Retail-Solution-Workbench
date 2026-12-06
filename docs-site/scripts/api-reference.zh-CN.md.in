@@ -35,13 +35,21 @@ OpenAPI 下载列出已注册路由的类型、参数、状态和模式信息。
 | 流程图 | `image/svg+xml` |
 | 提案文件 | DOCX、`text/html` 或 `image/svg+xml` |
 
+## 文档语言
+
+创建报告草稿或提案草稿时，可以设置 `Accept-Language: zh-CN` 或 `Accept-Language: en-US`，指定系统生成的标题和标签使用的语言。没有可用的语言偏好时，草稿沿用旧版的英文默认值。审批沿用草稿语言。下载返回相应版本已保存的字节。
+
+中文报告 CSV 含 UTF-8 字节顺序标记（BOM）。两种语言的 CSV 表头均为 `section,field,value`。用户填写的说明及引用的来源摘录等输入保留原文。
+
 ## 错误
 
 中间件与异常处理使用下列结构。
 
 ```json
-{"error":{"code":"invalid_request","message":"One or more request fields are invalid"}}
+{"error":{"code":"invalid_request","message":"一个或多个请求字段无效。"}}
 ```
+
+服务端按请求读取 `Accept-Language` 并考虑其权重。请求没有可用的语言偏好时，本地化错误默认使用简体中文，并带有 `Content-Language` 和 `Vary: Accept-Language` 响应标头。应用逻辑应使用稳定的 `error.code`，将 `error.message` 用于显示。
 
 | HTTP 状态 | 代码或来源 | 含义 |
 | --- | --- | --- |

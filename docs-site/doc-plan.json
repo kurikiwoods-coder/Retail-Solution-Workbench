@@ -70,12 +70,15 @@
         "apps/api/__main__.py",
         "apps/api/config.py",
         "apps/api/main.py",
-        "docs/INSTALLATION.zh-CN.md"
+        "docs/INSTALLATION.zh-CN.md",
+        "apps/web/src/i18n.ts",
+        "apps/web/src/preferences.ts"
       ],
       "tests": [
         "tests/test_m01_backend.py",
         "tests/test_p0_qa_foundation.py",
-        "tests/browser/m01.mjs"
+        "tests/browser/m01.mjs",
+        "tests/browser/08j-locales.mjs"
       ],
       "diagrams": [],
       "artifacts": [],
@@ -112,7 +115,8 @@
         "core/reports.py",
         "core/solutions.py",
         "core/requirements.py",
-        "docs/USER-GUIDE.zh-CN.md"
+        "docs/USER-GUIDE.zh-CN.md",
+        "core/maturity_text.json"
       ],
       "tests": [
         "tests/browser/m02.mjs",
@@ -121,7 +125,10 @@
         "tests/browser/m05-api.mjs",
         "tests/browser/m08.mjs",
         "tests/browser/m06.mjs",
-        "tests/browser/m08-approval.mjs"
+        "tests/browser/m08-approval.mjs",
+        "tests/browser/08j-content.mjs",
+        "tests/browser/08j-locales.mjs",
+        "tests/browser/08jf-workflow.mjs"
       ],
       "diagrams": [],
       "artifacts": [],
@@ -251,7 +258,14 @@
         "apps/web/src/solutions.tsx",
         "apps/web/src/reports.tsx",
         "core/knowledge_candidates.py",
-        "docs/USER-GUIDE.zh-CN.md"
+        "docs/USER-GUIDE.zh-CN.md",
+        "core/knowledge.py",
+        "core/knowledge_provider.py",
+        "apps/web/src/knowledge-citation.tsx",
+        "apps/web/src/knowledge-highlight.ts",
+        "apps/web/src/app.tsx",
+        "apps/web/src/components/ui/sidebar.tsx",
+        "apps/web/src/styles/workspace.css"
       ],
       "tests": [
         "tests/browser/m02.mjs",
@@ -260,7 +274,11 @@
         "tests/browser/m05.mjs",
         "tests/browser/m06.mjs",
         "tests/browser/m07.mjs",
-        "tests/browser/m08-approval.mjs"
+        "tests/browser/m08-approval.mjs",
+        "tests/browser/08j-content.mjs",
+        "tests/test_m07_provider.py",
+        "tests/browser/08jf-accessibility.mjs",
+        "tests/browser/08jf-workflow.mjs"
       ],
       "diagrams": [],
       "artifacts": [],
@@ -286,7 +304,8 @@
         "core/database.py",
         "core/knowledge.py",
         "migrations/0012_knowledge.sql",
-        "docs/INSTALLATION.zh-CN.md"
+        "docs/INSTALLATION.zh-CN.md",
+        "core/localized_messages.py"
       ],
       "tests": [
         "tests/test_backup_sidecar.py",
@@ -326,7 +345,10 @@
         "core/knowledge.py",
         "core/knowledge_provider.py",
         "core/backup.py",
-        "migrations/0012_knowledge.sql"
+        "migrations/0012_knowledge.sql",
+        "apps/api/localization.py",
+        "core/localization.py",
+        "core/localized_messages.py"
       ],
       "tests": [
         "tests/test_json_body_limit.py",
@@ -334,7 +356,8 @@
         "tests/test_m07_provider.py",
         "tests/test_backup_sidecar.py",
         "tests/test_m06_trace_exports.py",
-        "tests/test_m08_solutions.py"
+        "tests/test_m08_solutions.py",
+        "tests/test_localization.py"
       ],
       "diagrams": [],
       "artifacts": [],
@@ -374,7 +397,12 @@
         "requirements-windows.lock",
         "docs-site/scripts/generate-references.py",
         "docs-site/scripts/api-reference.md.in",
-        "docs-site/scripts/api-reference.zh-CN.md.in"
+        "docs-site/scripts/api-reference.zh-CN.md.in",
+        "apps/api/localization.py",
+        "core/localization.py",
+        "core/localized_messages.py",
+        "core/report_formats.py",
+        "core/solution_formats.py"
       ],
       "tests": [
         "tests/test_json_body_limit.py",
@@ -388,7 +416,9 @@
         "tests/test_m07_knowledge.py",
         "tests/test_m07_provider.py",
         "tests/test_m08_processes.py",
-        "tests/test_m08_solutions.py"
+        "tests/test_m08_solutions.py",
+        "tests/test_localization.py",
+        "tests/test_p0_audit_m05.py"
       ],
       "diagrams": [],
       "artifacts": [
@@ -701,10 +731,14 @@
       "category": "tutorial",
       "sources": [
         "core/maturity.py",
-        "apps/web/src/assessment-data.ts"
+        "apps/web/src/assessment-data.ts",
+        "apps/web/src/maturity.tsx",
+        "core/maturity_text.json"
       ],
       "tests": [
-        "tests/browser/m03.mjs"
+        "tests/browser/m03.mjs",
+        "tests/test_m03_backend.py",
+        "tests/browser/08j-content.mjs"
       ],
       "diagrams": [],
       "artifacts": [],
@@ -749,11 +783,15 @@
       "category": "tutorial",
       "sources": [
         "core/solutions.py",
-        "core/processes.py"
+        "core/processes.py",
+        "apps/web/src/solutions.tsx",
+        "apps/api/solutions.py",
+        "core/solution_formats.py"
       ],
       "tests": [
         "tests/browser/m08.mjs",
-        "tests/browser/m08-approval.mjs"
+        "tests/browser/m08-approval.mjs",
+        "tests/test_m08_solutions.py"
       ],
       "diagrams": [],
       "artifacts": [],
@@ -774,10 +812,13 @@
       "category": "tutorial",
       "sources": [
         "core/reports.py",
-        "core/report_formats.py"
+        "core/report_formats.py",
+        "apps/web/src/reports.tsx",
+        "apps/api/reports.py"
       ],
       "tests": [
-        "tests/browser/m05-api.mjs"
+        "tests/browser/m05-api.mjs",
+        "tests/test_p0_audit_m05.py"
       ],
       "diagrams": [],
       "artifacts": [],
@@ -872,12 +913,15 @@
         "scripts/windows-runtime.lock.json",
         "apps/api/__main__.py",
         "apps/api/config.py",
-        "apps/api/main.py"
+        "apps/api/main.py",
+        "apps/web/src/i18n.ts",
+        "apps/web/src/preferences.ts"
       ],
       "tests": [
         "tests/test_m01_backend.py",
         "tests/test_p0_qa_foundation.py",
-        "tests/browser/m01.mjs"
+        "tests/browser/m01.mjs",
+        "tests/browser/08j-locales.mjs"
       ],
       "diagrams": [],
       "artifacts": [],
@@ -913,7 +957,8 @@
         "core/processes.py",
         "core/reports.py",
         "core/solutions.py",
-        "core/requirements.py"
+        "core/requirements.py",
+        "core/maturity_text.json"
       ],
       "tests": [
         "tests/browser/m02.mjs",
@@ -922,7 +967,10 @@
         "tests/browser/m05-api.mjs",
         "tests/browser/m08.mjs",
         "tests/browser/m06.mjs",
-        "tests/browser/m08-approval.mjs"
+        "tests/browser/m08-approval.mjs",
+        "tests/browser/08j-content.mjs",
+        "tests/browser/08j-locales.mjs",
+        "tests/browser/08jf-workflow.mjs"
       ],
       "diagrams": [],
       "artifacts": [],
@@ -1051,7 +1099,14 @@
         "apps/web/src/processes.tsx",
         "apps/web/src/solutions.tsx",
         "apps/web/src/reports.tsx",
-        "core/knowledge_candidates.py"
+        "core/knowledge_candidates.py",
+        "core/knowledge.py",
+        "core/knowledge_provider.py",
+        "apps/web/src/knowledge-citation.tsx",
+        "apps/web/src/knowledge-highlight.ts",
+        "apps/web/src/app.tsx",
+        "apps/web/src/components/ui/sidebar.tsx",
+        "apps/web/src/styles/workspace.css"
       ],
       "tests": [
         "tests/browser/m02.mjs",
@@ -1060,7 +1115,11 @@
         "tests/browser/m05.mjs",
         "tests/browser/m06.mjs",
         "tests/browser/m07.mjs",
-        "tests/browser/m08-approval.mjs"
+        "tests/browser/m08-approval.mjs",
+        "tests/browser/08j-content.mjs",
+        "tests/test_m07_provider.py",
+        "tests/browser/08jf-accessibility.mjs",
+        "tests/browser/08jf-workflow.mjs"
       ],
       "diagrams": [],
       "artifacts": [],
@@ -1085,7 +1144,8 @@
         "core/backup.py",
         "core/database.py",
         "core/knowledge.py",
-        "migrations/0012_knowledge.sql"
+        "migrations/0012_knowledge.sql",
+        "core/localized_messages.py"
       ],
       "tests": [
         "tests/test_backup_sidecar.py",
@@ -1125,7 +1185,10 @@
         "core/knowledge.py",
         "core/knowledge_provider.py",
         "core/backup.py",
-        "migrations/0012_knowledge.sql"
+        "migrations/0012_knowledge.sql",
+        "apps/api/localization.py",
+        "core/localization.py",
+        "core/localized_messages.py"
       ],
       "tests": [
         "tests/test_json_body_limit.py",
@@ -1133,7 +1196,8 @@
         "tests/test_m07_provider.py",
         "tests/test_backup_sidecar.py",
         "tests/test_m06_trace_exports.py",
-        "tests/test_m08_solutions.py"
+        "tests/test_m08_solutions.py",
+        "tests/test_localization.py"
       ],
       "diagrams": [],
       "artifacts": [],
@@ -1172,7 +1236,12 @@
         "core/projects.py",
         "requirements-windows.lock",
         "docs-site/scripts/generate-references.py",
-        "docs-site/scripts/api-reference.md.in"
+        "docs-site/scripts/api-reference.md.in",
+        "apps/api/localization.py",
+        "core/localization.py",
+        "core/localized_messages.py",
+        "core/report_formats.py",
+        "core/solution_formats.py"
       ],
       "tests": [
         "tests/test_json_body_limit.py",
@@ -1186,7 +1255,9 @@
         "tests/test_m07_knowledge.py",
         "tests/test_m07_provider.py",
         "tests/test_m08_processes.py",
-        "tests/test_m08_solutions.py"
+        "tests/test_m08_solutions.py",
+        "tests/test_localization.py",
+        "tests/test_p0_audit_m05.py"
       ],
       "diagrams": [],
       "artifacts": [
@@ -1492,10 +1563,14 @@
       "category": "tutorial",
       "sources": [
         "core/maturity.py",
-        "apps/web/src/assessment-data.ts"
+        "apps/web/src/assessment-data.ts",
+        "apps/web/src/maturity.tsx",
+        "core/maturity_text.json"
       ],
       "tests": [
-        "tests/browser/m03.mjs"
+        "tests/browser/m03.mjs",
+        "tests/test_m03_backend.py",
+        "tests/browser/08j-content.mjs"
       ],
       "diagrams": [],
       "artifacts": [],
@@ -1540,11 +1615,15 @@
       "category": "tutorial",
       "sources": [
         "core/solutions.py",
-        "core/processes.py"
+        "core/processes.py",
+        "apps/web/src/solutions.tsx",
+        "apps/api/solutions.py",
+        "core/solution_formats.py"
       ],
       "tests": [
         "tests/browser/m08.mjs",
-        "tests/browser/m08-approval.mjs"
+        "tests/browser/m08-approval.mjs",
+        "tests/test_m08_solutions.py"
       ],
       "diagrams": [],
       "artifacts": [],
@@ -1565,10 +1644,13 @@
       "category": "tutorial",
       "sources": [
         "core/reports.py",
-        "core/report_formats.py"
+        "core/report_formats.py",
+        "apps/web/src/reports.tsx",
+        "apps/api/reports.py"
       ],
       "tests": [
-        "tests/browser/m05-api.mjs"
+        "tests/browser/m05-api.mjs",
+        "tests/test_p0_audit_m05.py"
       ],
       "diagrams": [],
       "artifacts": [],

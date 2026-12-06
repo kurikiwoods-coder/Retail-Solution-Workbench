@@ -3,7 +3,7 @@ title: Complete your first retail engagement
 description: Work through a synthetic store-receiving engagement from discovery to a versioned proposal.
 ---
 
-Run the [Windows setup and first launch](../../start/installation/) against a new data directory. The app should open to **Overview** at the loopback address shown in the startup prompt. This exercise models a fictional retailer, Northstar Market, that wants a repeatable way to reconcile goods received at a store. Finish with an approved solution proposal and a separate versioned report.
+Run the [Windows setup and first launch](../../start/installation/) against a new data directory. At the loopback address shown in the startup prompt, select **English** in the toolbar, then open **Overview**. This exercise models a fictional retailer, Northstar Market, that wants a repeatable way to reconcile goods received at a store. Finish with an approved solution proposal and a separate versioned report.
 
 ## Set up a project and evidence
 

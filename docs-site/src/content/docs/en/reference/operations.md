@@ -18,7 +18,7 @@ Document creation and revision use a separate JSON upload path with base64 input
 
 ## Database CLI
 
-Use the Python runtime provisioned by Windows setup. All four subcommands accept `--data-dir PATH`.
+Use the Python runtime provisioned by Windows setup. All four subcommands accept `--data-dir PATH` and `--locale {zh-CN,en-US}`. The locale selects the language of Workbench operation errors and defaults to `zh-CN`.
 
 | Command | Supported arguments and effect |
 | --- | --- |
@@ -44,7 +44,7 @@ Report and proposal downloads are tied to versions. Keep the byte count and dige
 
 ## HTTP errors
 
-The application normally returns an `error` object with `code` and `message` fields. Some domain conflicts carry their own code.
+The application normally returns an `error` object with `code` and `message` fields. Some domain conflicts carry their own code. Send `Accept-Language: en-US` to request English error messages. The API reference describes language negotiation and fallback.
 
 | Status | Meaning and action |
 | --- | --- |

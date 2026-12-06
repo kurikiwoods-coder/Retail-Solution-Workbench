@@ -5,6 +5,8 @@ description: Create a checked SQLite snapshot and restore it to a fresh data dir
 
 Run the following commands from the application source root after [Windows installation](../../start/installation/). Choose a private backup location and a fresh restore data directory. Use the [backup and recovery tutorial](../../tutorial/backup-recovery/) for a practice run with a synthetic document.
 
+Add `--locale en-US` to a database command for English operation errors. With the option omitted, those errors use Simplified Chinese. Successful commands keep the same JSON keys in both languages.
+
 ## Create and check a backup
 
 ```powershell

@@ -18,7 +18,7 @@ description: 查阅运行时变量、本地数据操作、输出格式和常见 
 
 ## 数据库 CLI
 
-使用 Windows 安装提供的 Python。四个子命令均接受 `--data-dir PATH`。
+使用 Windows 安装提供的 Python。四个子命令均接受 `--data-dir PATH` 和 `--locale {zh-CN,en-US}`。语言选项用于工作台操作错误，默认为 `zh-CN`。
 
 | 命令 | 参数与作用 |
 | --- | --- |
@@ -44,7 +44,7 @@ description: 查阅运行时变量、本地数据操作、输出格式和常见 
 
 ## HTTP 错误
 
-通常返回包含 `code` 和 `message` 的 `error` 对象，领域冲突可携带专用错误码。
+通常返回包含 `code` 和 `message` 的 `error` 对象，领域冲突可携带专用错误码。发送 `Accept-Language: en-US` 可请求英文错误消息。语言协商与默认值见 API 参考。
 
 | 状态 | 含义与处理 |
 | --- | --- |

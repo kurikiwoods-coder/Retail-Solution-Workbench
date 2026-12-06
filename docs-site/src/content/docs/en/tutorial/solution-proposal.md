@@ -13,9 +13,9 @@ Use the project, evidence and current approved capability from the first two sec
 ## Draft and approve the proposal
 
 1. In **Solutions**, choose **Create proposal draft**. Set **Title** to **Store receiving pilot proposal**. Set the option title to **Store-led pilot**, enter “Record and review delivery discrepancies at one pilot store” as its description, and select **Selected option**.
-2. Select the current **Record each receiving discrepancy** requirement, reviewed **Record item and quantity discrepancies** capability and pilot interview evidence in the option. Complete the proposal sections using the [example text](../first-workflow/#produce-an-auditable-deliverable). Save the draft.
+2. Select the current **Record each receiving discrepancy** requirement, reviewed **Record item and quantity discrepancies** capability and pilot interview evidence in the option. Check **Document language**, which initially follows the interface language. Complete the proposal sections using the [example text](../first-workflow/#produce-an-auditable-deliverable). Save the draft.
 3. Open the draft and check the selected option and its pinned records. Choose **Approve proposal**, enter **Demo operations lead** as reviewer and “Reviewed pilot evidence, process changes and acceptance criteria” as rationale. Confirm that the approval creates version **2** when this is the first proposal.
 
-From the approved record, use the listed DOCX, HTML or process SVG downloads as needed. Keep the approval version and file SHA-256 with any handoff. If pinned inputs change and a draft becomes stale, regenerate it with the current records before approval.
+The approved proposal uses the draft's language. From the approved record, use the listed DOCX, HTML or process SVG downloads as needed. Keep the approval version and file SHA-256 with any handoff. If pinned inputs change and a draft becomes stale, regenerate it with the current records before approval.
 
 Verification: [process and proposal browser flow](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/tests/browser/m08.mjs) · [proposal approval browser flow](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/tests/browser/m08-approval.mjs).

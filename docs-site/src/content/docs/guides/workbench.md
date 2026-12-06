@@ -33,6 +33,8 @@ description: 创建并配置项目、记录证据、评审需求并生成带版�
 
 ## 搜索项目知识
 
-在**知识库**中上传可信文本、Markdown 或 DOCX，然后搜索项目术语。根据返回文段的引文创建证据，保留来源修订。配置可选提供方后，生成候选仍需人工审核才可采纳。未配置提供方时可以手动调研与检索。
+在**知识库**中上传可信文本、Markdown 或 DOCX，然后搜索原文中的词语。应用支持检索中文、英文和中英混合内容。在活动项目中，可以从当前文档的搜索结果创建证据，保留原文摘录及来源修订。打开已保存的文档修订，可以检索对应的历史文本。
+
+未配置提供方时可以手动调研与检索。配置可选提供方后，需求提取（**REQUIREMENT**）和适配差距分析（**FIT_GAP**）可根据符合条件的当前引文生成候选项。Ollama 使用请求语言编写指令并要求逐字摘录。候选项保留引文原文，须经人工审核才可采纳。
 
 核验：[项目页面](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/apps/web/src/project-detail.tsx) · [追溯测试](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/tests/browser/m06.mjs) · [知识库测试](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/tests/browser/m07.mjs) · [提案审批测试](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/tests/browser/m08-approval.mjs)

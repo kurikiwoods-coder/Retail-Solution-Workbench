@@ -29,26 +29,13 @@ jobs:
       - name: Install pinned runtimes and dependencies, then build
         run: ./scripts/setup-windows.ps1
 
-      - name: Run backend functional tests
+      - name: Run backend tests
         run: |
           $env:RETAIL_WORKBENCH_DATA_DIR = Join-Path $env:RUNNER_TEMP 'rsw-default-data'
           @'
           import unittest
 
-          excluded = {
-              "test_defensive_document_validation_and_bounds_preserve_empty_project",
-              "test_noncanonical_and_reserved_names_are_rejected_by_validator",
-              "test_member_validator_rejects_collisions_and_links_without_writing_archives",
-          }
-
-          def selected(suite):
-              for test in suite:
-                  if isinstance(test, unittest.TestSuite):
-                      yield from selected(test)
-                  elif test.id().rsplit(".", 1)[-1] not in excluded:
-                      yield test
-
-          suite = unittest.TestSuite(selected(unittest.defaultTestLoader.discover("tests")))
+          suite = unittest.defaultTestLoader.discover("tests")
           if not suite.countTestCases():
               raise SystemExit("No backend tests discovered")
           raise SystemExit(not unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful())
