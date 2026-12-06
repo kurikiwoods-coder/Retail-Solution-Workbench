@@ -2,6 +2,7 @@ import re
 import sqlite3
 from collections.abc import AsyncIterator, Mapping
 from contextlib import asynccontextmanager
+from hashlib import sha256
 from pathlib import Path, PurePosixPath
 from fastapi import APIRouter, FastAPI, Request
 from fastapi.exceptions import RequestValidationError
@@ -23,6 +24,7 @@ from apps.api.scenarios import router as scenarios_router
 from apps.api.solutions import router as solutions_router
 from apps.api.trace_exports import router as trace_exports_router
 from apps.api.traceability import router as traceability_router
+from apps.api.write_operations import router as write_operations_router
 from core.database import migrate
 from core.knowledge import InvalidKnowledgeInput
 from core.localized_messages import localize_message
@@ -49,6 +51,7 @@ router.include_router(trace_exports_router)
 router.include_router(knowledge_candidates_router)
 router.include_router(processes_router)
 router.include_router(solutions_router)
+router.include_router(write_operations_router)
 
 
 def error(
@@ -99,6 +102,8 @@ class JsonBodyLimitMiddleware:
 
         buffered = bytes(body)
         body.clear()
+        if HTTPConnection(scope).headers.get("write-operation-id") is not None:
+            scope.setdefault("state", {})["write_body_digest"] = sha256(buffered).hexdigest()
 
         async def replay() -> Message:
             nonlocal buffered

@@ -5,6 +5,7 @@ from pydantic import Field, StringConstraints, model_validator
 
 from apps.api.projects import Identifier, Input, Name, Page, RevisionInput, Text
 from core import discovery, maturity
+from apps.api.write_operations import write_transaction
 from core.database import transaction
 
 router = APIRouter(prefix="/projects/{project_id}")
@@ -118,8 +119,8 @@ def list_sources(project_id: str, request: Request, page: Pagination) -> list[di
 
 @router.post("/sources", status_code=status.HTTP_201_CREATED)
 def create_source(project_id: str, payload: SourceInput, request: Request) -> dict:
-    with transaction(request.app.state.settings.database, write=True) as connection:
-        return discovery.create_source(connection, project_id, payload.model_dump())
+    with write_transaction(request) as (connection, write):
+        return write.capture(discovery.create_source(connection, project_id, payload.model_dump()))
 
 
 @router.get("/sources/{source_id}")
@@ -142,15 +143,15 @@ def get_source_revision(project_id: str, source_id: str, revision: PathVersion, 
 
 @router.post("/sources/{source_id}/revisions", status_code=status.HTTP_201_CREATED)
 def revise_source(project_id: str, source_id: str, payload: SourceRevisionInput, request: Request) -> dict:
-    with transaction(request.app.state.settings.database, write=True) as connection:
-        return discovery.revise_source(connection, project_id, source_id, payload.revision,
-                                       payload.model_dump(exclude={"revision"}))
+    with write_transaction(request) as (connection, write):
+        return write.capture(discovery.revise_source(connection, project_id, source_id, payload.revision,
+                                       payload.model_dump(exclude={"revision"})))
 
 
 @router.post("/sources/{source_id}/archive")
 def archive_source(project_id: str, source_id: str, payload: RevisionInput, request: Request) -> dict:
-    with transaction(request.app.state.settings.database, write=True) as connection:
-        return discovery.archive_source(connection, project_id, source_id, payload.revision)
+    with write_transaction(request) as (connection, write):
+        return write.capture(discovery.archive_source(connection, project_id, source_id, payload.revision))
 
 
 @router.get("/evidence")
@@ -164,8 +165,8 @@ def list_evidence(project_id: str, request: Request, page: Pagination) -> list[d
 @router.post("/evidence", status_code=status.HTTP_201_CREATED)
 def create_evidence(project_id: str, payload: EvidenceInput, request: Request) -> dict:
     try:
-        with transaction(request.app.state.settings.database, write=True) as connection:
-            return discovery.create_evidence(connection, project_id, **payload.model_dump())
+        with write_transaction(request) as (connection, write):
+            return write.capture(discovery.create_evidence(connection, project_id, **payload.model_dump()))
     except discovery.InvalidExcerpt as exception:
         raise HTTPException(422, str(exception)) from exception
 
@@ -178,8 +179,8 @@ def get_evidence(project_id: str, evidence_id: str, request: Request) -> dict:
 
 @router.post("/evidence/{evidence_id}/archive")
 def archive_evidence(project_id: str, evidence_id: str, request: Request) -> dict:
-    with transaction(request.app.state.settings.database, write=True) as connection:
-        return discovery.archive_evidence(connection, project_id, evidence_id)
+    with write_transaction(request) as (connection, write):
+        return write.capture(discovery.archive_evidence(connection, project_id, evidence_id))
 
 
 @router.get("/rubric/versions")
@@ -197,8 +198,8 @@ def get_rubric(project_id: str, version: PathVersion, request: Request) -> dict:
 @router.post("/rubric/versions", status_code=status.HTTP_201_CREATED)
 def revise_rubric(project_id: str, payload: RubricInput, request: Request) -> dict:
     try:
-        with transaction(request.app.state.settings.database, write=True) as connection:
-            return _rubric_view(maturity.revise_rubric(connection, project_id, **payload.model_dump()))
+        with write_transaction(request) as (connection, write):
+            return write.capture(_rubric_view(maturity.revise_rubric(connection, project_id, **payload.model_dump())))
     except maturity.InvalidAssessment as exception:
         raise HTTPException(422, str(exception)) from exception
 
@@ -255,9 +256,9 @@ def list_assessment_revisions(project_id: str, assessment_id: str, request: Requ
 @router.post("/assessments", status_code=status.HTTP_201_CREATED)
 def create_assessment(project_id: str, payload: AssessmentInput, request: Request) -> dict:
     try:
-        with transaction(request.app.state.settings.database, write=True) as connection:
+        with write_transaction(request) as (connection, write):
             assessment = maturity.create_assessment(connection, project_id, payload.model_dump())
-            return _assessment_view(connection, project_id, assessment, {})
+            return write.capture(_assessment_view(connection, project_id, assessment, {}))
     except maturity.InvalidAssessment as exception:
         raise HTTPException(422, str(exception)) from exception
 
@@ -265,9 +266,9 @@ def create_assessment(project_id: str, payload: AssessmentInput, request: Reques
 @router.post("/assessments/{assessment_id}/revisions", status_code=status.HTTP_201_CREATED)
 def revise_assessment(project_id: str, assessment_id: str, payload: AssessmentRevisionInput, request: Request) -> dict:
     try:
-        with transaction(request.app.state.settings.database, write=True) as connection:
+        with write_transaction(request) as (connection, write):
             assessment = maturity.revise_assessment(connection, project_id, assessment_id, payload.revision,
                                                      payload.model_dump(exclude={"revision"}))
-            return _assessment_view(connection, project_id, assessment, {})
+            return write.capture(_assessment_view(connection, project_id, assessment, {}))
     except maturity.InvalidAssessment as exception:
         raise HTTPException(422, str(exception)) from exception

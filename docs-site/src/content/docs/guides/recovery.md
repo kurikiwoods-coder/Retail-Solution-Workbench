@@ -15,7 +15,7 @@ $python = './.runtime/python/python.exe'
 & $python -B -m apps.api backup --data-dir ./workbench-data --destination ./backups/pilot.sqlite3
 ```
 
-将 `pilot.sqlite3` 与 `pilot.sqlite3.sha256` 放在一起。命令通过 SQLite 备份 API 创建快照，检查快照并计算摘要，拒绝覆盖已有备份或旁车。摘要用于核验文件完整性，无法证明备份创建者身份。两份文件的隐私保护级别与原数据相同。快照包含 SQLite 中已上传的知识附件和已保存的工件字节，另存的源文件与下载文件需要单独备份。
+将 `pilot.sqlite3` 与 `pilot.sqlite3.sha256` 放在一起。命令通过 SQLite 备份 API 创建快照，检查快照并计算摘要。命令先发布旁车，再发布数据库，并拒绝覆盖任一文件。若中断后只有旁车，下次备份请选择新的文件名。摘要用于核验文件完整性，无法证明备份创建者身份。两份文件的隐私保护级别与原数据相同。快照包含 SQLite 中已上传的知识附件和已保存的工件字节，另存的源文件与下载文件需要单独备份。
 
 ## 恢复并检查副本
 

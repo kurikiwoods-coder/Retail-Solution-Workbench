@@ -4,6 +4,7 @@ from core import fit_gap, knowledge, knowledge_provider, requirements
 from core.database import transaction
 from core.localization import DEFAULT_LOCALE, Locale
 from core.projects import RecordConflict, RecordNotFound, now, require_project
+from core.write_operations import WriteOperation
 
 
 def _matching_capability(connection, project_id, source_revision_id, statement):
@@ -154,15 +155,23 @@ def _confirmed_rows(connection, project_id, fields, found):
     return rows
 
 
-def run(database, project_id, fields, kind, model, *, locale: Locale = DEFAULT_LOCALE):
+def run(database, project_id, fields, kind, model, *, locale: Locale = DEFAULT_LOCALE,
+        operation: WriteOperation | None = None):
     if fields["authorized"] is not True:
         raise RecordConflict("provider_authorization_required", "Authorize this run before using a provider.")
-    with transaction(database) as connection:
+    with transaction(database, write=operation is not None) as connection:
+        if operation is not None:
+            operation.reserve(connection)
         citations = _run_inputs(connection, project_id, fields, kind)
     status, reason, found = _generate(kind, model, fields, citations, locale)
     identifier, timestamp = str(uuid4()), now()
     with transaction(database, write=True) as connection:
-        require_project(connection, project_id, active=True)
+        try:
+            require_project(connection, project_id, active=True)
+        except (RecordNotFound, RecordConflict) as failure:
+            if operation is None:
+                raise
+            raise RecordConflict("operation_pending", "The write outcome is still unresolved.") from failure
         rows = []
         if status == "COMPLETED":
             try:
@@ -189,9 +198,12 @@ def run(database, project_id, fields, kind, model, *, locale: Locale = DEFAULT_L
             """,
             [(project_id, identifier, timestamp, *row) for row in rows],
         )
-        return _serialize_run(connection, connection.execute(
+        result = _serialize_run(connection, connection.execute(
             "SELECT * FROM knowledge_runs WHERE project_id = ? AND id = ?", (project_id, identifier),
         ).fetchone())
+        if operation is not None:
+            operation.complete(connection, result)
+        return result
 
 
 def review(connection, project_id, candidate_id, fields):

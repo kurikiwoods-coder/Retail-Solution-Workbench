@@ -46,6 +46,8 @@ Report and proposal downloads are tied to versions. Keep the byte count and dige
 
 The application normally returns an `error` object with `code` and `message` fields. Some domain conflicts carry their own code. Send `Accept-Language: en-US` to request English error messages. The API reference describes language negotiation and fallback.
 
+After an interrupted write, use the operation identity to look up its receipt. Check the write and the affected record before retrying. See [API write receipts](../api/#write-receipts) for the header, states and error codes.
+
 | Status | Meaning and action |
 | --- | --- |
 | 400 | Invalid loopback Host, or an incomplete buffered request. Check the local URL or retry an interrupted request. |

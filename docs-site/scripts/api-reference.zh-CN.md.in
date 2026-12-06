@@ -41,6 +41,16 @@ OpenAPI 下载列出已注册路由的类型、参数、状态和模式信息。
 
 中文报告 CSV 含 UTF-8 字节顺序标记（BOM）。两种语言的 CSV 表头均为 `section,field,value`。用户填写的说明及引用的来源摘录等输入保留原文。
 
+## 写入回执
+
+POST 和 PATCH 路由接受可选的 `Write-Operation-ID` 标头，其值为 UUIDv4。服务端将该标识绑定到 HTTP 方法、路径、原始请求体和影响操作的实际设置。适用的设置包括所选的报告或提案草稿语言、提供方语言和旧版项目创建 ID。
+
+响应丢失时，可用 `GET /api/v1/write-operations/{operation_id}` 确认结果。存在回执时返回 `state`、`resource_id` 和 `revision`，后两个字段可以为 null。找不到回执时返回 404。首次查询返回 404 时，原请求仍可能在处理中。
+
+再次发送相同标识和请求时，已提交的写入返回 HTTP 409 和 `operation_committed`，结果未定的提供方请求返回 HTTP 409 和 `operation_pending`。将该标识用于不同请求时返回 HTTP 409 和 `operation_conflict`。决定后续操作前先检查回执和当前记录。结果未定的提供方请求无法安全地使用同一标识重发。
+
+[写入回执处理函数](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/apps/api/write_operations.py)
+
 ## 错误
 
 中间件与异常处理使用下列结构。

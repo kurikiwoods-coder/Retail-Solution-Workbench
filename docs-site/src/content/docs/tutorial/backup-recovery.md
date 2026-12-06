@@ -29,7 +29,7 @@ $measured = (Get-FileHash -LiteralPath ./recovery-lab-backups/drill.sqlite3 -Alg
 if ($declared -ne $measured) { throw 'Backup digest mismatch' }
 ```
 
-SQLite 副本包含上传文档、索引及已保存的版本化导出原始字节。将 `drill.sqlite3` 与对应的 `.sha256` 文件一起私下保存。原始本地文件和另存的导出文件需各自保管。旁车文件用于检查文件完整性。
+SQLite 副本包含上传文档、索引及已保存的版本化导出原始字节。命令成功后，将 `drill.sqlite3` 与对应的 `.sha256` 文件一起私下保存。原始本地文件和另存的导出文件需各自保管。旁车文件用于检查备份数据库的完整性，只有旁车时无法恢复。
 
 ## 恢复到新目录
 

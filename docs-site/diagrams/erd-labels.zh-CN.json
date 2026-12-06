@@ -34,5 +34,6 @@
   "sources": "调研来源",
   "stakeholders": "利益相关方",
   "trace_edges": "追溯关系",
-  "trace_exports": "追溯导出"
+  "trace_exports": "追溯导出",
+  "write_operations": "写入回执"
 }

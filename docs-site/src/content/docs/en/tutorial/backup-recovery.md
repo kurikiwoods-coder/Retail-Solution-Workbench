@@ -29,7 +29,7 @@ $measured = (Get-FileHash -LiteralPath ./recovery-lab-backups/drill.sqlite3 -Alg
 if ($declared -ne $measured) { throw 'Backup digest mismatch' }
 ```
 
-The copied SQLite database includes the uploaded document, its index and any stored versioned export bytes. Keep `drill.sqlite3` and its `.sha256` file together. Keep the original loose file and any exports saved outside the app separately. The sidecar verifies file integrity. Store both files privately.
+The copied SQLite database includes the uploaded document, its index and any stored versioned export bytes. After the command succeeds, keep `drill.sqlite3` and its `.sha256` file together and store both privately. Keep the original loose file and any exports saved outside the app separately. The sidecar verifies the backup database's integrity. Recovery requires both files.
 
 ## Restore to a fresh directory
 

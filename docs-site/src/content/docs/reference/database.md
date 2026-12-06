@@ -3,7 +3,7 @@ title: 数据库模式
 description: 迁移后的 SQLite 数据字典、声明关系及恢复机制。
 ---
 
-工作台使用私有 SQLite 文件 `workbench.sqlite3`。迁移后模式版本为 15，SQLite 应用 ID 为 `0x52535742`。
+工作台使用私有 SQLite 文件 `workbench.sqlite3`。迁移后模式版本为 16，SQLite 应用 ID 为 `0x52535742`。
 [生成的模式目录](/Retail-Solution-Workbench/reference-files/sqlite-schema.json)列出字段类型、允许空值、默认值、主键顺序、外键字段与操作、索引元数据和模式对象的源 SQL。目录由实际迁移器在空白临时库运行后生成。
 
 ## 数据字典
@@ -52,6 +52,7 @@ description: 迁移后的 SQLite 数据字典、声明关系及恢复机制。
 | `trace_edges` | table | `project_id`, `id` | `projects`, `requirement_revisions` |
 | `trace_exports` | table | `project_id`, `id` | `projects` |
 | `trace_requirement_state` | view | — | — |
+| `write_operations` | table | `id` | — |
 
 ## 实体关系图
 
@@ -68,9 +69,9 @@ description: 迁移后的 SQLite 数据字典、声明关系及恢复机制。
 
 - 客户和项目含可编辑记录及修订号。自 0008 迁移起，调研来源、评估、需求和能力的头记录链接到具体修订。约束延迟校验，允许同一事务写入两行。
 - 适配差距评审有唯一序列，每个前序只允许唯一后继。触发器拒绝更新或删除评审记录。追溯边钉住所指向的两个需求修订，并拒绝自引用。
-- 搜索使用基于 `unicode61` 的 FTS5 虚拟表 `knowledge_fts`。应用按文段行 ID 写入 FTS 并以该 ID 检索连接。此关联由应用代码维护。
-- 报告与方案文件表存储格式、内容与 SHA-256。提案快照为有效 JSON，钉住所选输入修订。历史输出保留原字节及其摘要。
-- 锁定的实际版本和约束以生成目录为准。
+- 搜索使用基于 `unicode61` 的 FTS5 虚拟表 `knowledge_fts`。应用按文段行 ID 写入 FTS 并以该 ID 检索连接。此关联由应用代码维护，未声明为外键。
+- 报告与提案文件表存储格式、内容及 SHA-256。提案快照为有效 JSON，固定 AS-IS 和 TO-BE 修订，草稿与已批准行适用不同的字段约束。触发器保护已保存的提案与文件记录免于原地修改。
+- 0016 迁移新增 `write_operations`。回执记录操作 UUID、请求指纹、状态以及可选的结果标识和修订号。回执不保存请求体或完整响应。最终回执与相应业务变更一起提交。调用提供方的操作也可能在外部调用结束前已提交 `pending` 回执。
 [需求修订迁移](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/migrations/0008_revision_heads.sql) · [提案迁移](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/migrations/0015_solution_proposals.sql)
 
 ## 迁移历史
@@ -93,8 +94,9 @@ description: 迁移后的 SQLite 数据字典、声明关系及恢复机制。
 - [`0013_knowledge_candidates.sql`](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/migrations/0013_knowledge_candidates.sql)
 - [`0014_processes.sql`](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/migrations/0014_processes.sql)
 - [`0015_solution_proposals.sql`](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/migrations/0015_solution_proposals.sql)
+- [`0016_write_operations.sql`](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/migrations/0016_write_operations.sql)
 
 ## 备份与恢复
 
-CLI 使用 SQLite 在线快照，检查快照后写入备份和 SHA-256 旁车。恢复需要新数据目录。命令验证旁车及摘要，检查库、应用待执行的迁移，再次核验后写出恢复文件。由调用方决定何时切换应用的数据目录。
+CLI 使用 SQLite 在线快照，检查快照后先发布 SHA-256 旁车，再发布备份数据库。两份文件均禁止覆盖。恢复需要新数据目录。命令验证旁车及摘要，检查库、应用待执行的迁移，再次核验后写出恢复文件。由调用方决定何时切换应用的数据目录。
 [备份与恢复实现](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/core/backup.py)

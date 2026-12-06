@@ -350,6 +350,13 @@ erDiagram
         TEXT sha256
         BLOB content
     }
+    write_operations["write_operations · 写入回执"] {
+        TEXT id PK
+        TEXT fingerprint
+        TEXT state
+        TEXT resource_id
+        INTEGER revision
+    }
     evidence_snippets ||--o{ assessment_evidence : "project_id, evidence_id"
     assessment_revisions ||--o{ assessment_evidence : "project_id, assessment_id, revision"
     rubric_versions ||..o{ assessment_revisions : "project_id, rubric_version"

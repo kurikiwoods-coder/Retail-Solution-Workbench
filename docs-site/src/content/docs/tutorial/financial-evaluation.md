@@ -25,6 +25,6 @@ description: 创建三年期的价值场景，对比总拥有成本、投资回�
 2. 再次展开基准现金流，总收益和 ROI 不变。每年净收益发生变化，累计现金流依次为 **−60,000**、**−10,000**、**50,000**，所以回收期记为**第 3 年**。
 3. 用**场景版本历史**比较版本 1 和当前版本。阅读历史结果时检查测算周期和计算公式版本。
 
-结果用于比较输入假设。应用对同一币种的现金流按未折现金额计算，库存资金释放单列于 ROI 之外。TCO 为零时无法计算 ROI。回收期的分支见[计算方法](../../explanation/methods/)，情景待审阅时可按[报告导出教程](../report-export/)操作。
+结果用于比较输入假设。应用对同一币种的现金流按未折现金额计算，库存资金释放单列于 ROI 之外。TCO 为零时无法计算 ROI。回收期的分支见[计算方法](../../explanation/methods/)，场景可用于报告时可按[报告导出教程](../report-export/)操作。
 
 验证见[价值场景与报告浏览器流程](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/tests/browser/m05.mjs) · [财务计算实现](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/core/scenarios.py)。

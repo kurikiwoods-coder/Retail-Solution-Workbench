@@ -25,6 +25,6 @@ Base TCO is **130,000** (100,000 + 3 × 10,000). Total benefits are **180,000**.
 2. Open the Base cash-flow detail again. The total benefits and ROI stay the same. The surplus varies by year, and the cumulative series is **−60,000**, **−10,000**, then **50,000**, so payback is recorded at **year 3**.
 3. Use **Scenario history** to compare revision 1 with the current revision. Check the horizon and formula version when reading a historical result.
 
-Treat the result as a comparison of your assumptions. The app uses undiscounted cash flows in one currency, and inventory capital release appears separately from ROI. With zero TCO, ROI is unavailable. See the [calculation rules](../../explanation/methods/#tco-roi-and-payback) for payback cases and [export a report](../../guides/workbench/#create-and-export-a-report) when the scenario is ready for review.
+Treat the result as a comparison of your assumptions. The app uses undiscounted cash flows in one currency, and inventory capital release appears separately from ROI. With zero TCO, ROI is unavailable. See the [calculation rules](../../explanation/methods/#tco-roi-and-payback) for payback cases and follow the [report export tutorial](../report-export/) when the scenario is ready to use.
 
 Verification: [scenario and report browser flow](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/tests/browser/m05.mjs) · [financial calculation implementation](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/core/scenarios.py).

@@ -1,5 +1,17 @@
 {
   "components": {
+    "parameters": {
+      "WriteOperationId": {
+        "description": "Operation identity used to look up a write receipt after a lost response.",
+        "in": "header",
+        "name": "Write-Operation-ID",
+        "required": false,
+        "schema": {
+          "format": "uuid4",
+          "type": "string"
+        }
+      }
+    },
     "schemas": {
       "Answer": {
         "additionalProperties": false,
@@ -2229,6 +2241,47 @@
         ],
         "type": "object"
       },
+      "WriteReceipt": {
+        "properties": {
+          "resource_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resource Id"
+          },
+          "revision": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Revision"
+          },
+          "state": {
+            "enum": [
+              "pending",
+              "committed"
+            ],
+            "title": "State",
+            "type": "string"
+          }
+        },
+        "required": [
+          "state",
+          "resource_id",
+          "revision"
+        ],
+        "title": "WriteReceipt",
+        "type": "object"
+      },
       "apps__api__processes__RevisionInput": {
         "additionalProperties": false,
         "properties": {
@@ -2426,13 +2479,18 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "List Customers"
       },
       "post": {
         "operationId": "create_customer_api_v1_customers_post",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/WriteOperationId"
+          }
+        ],
         "requestBody": {
           "content": {
             "application/json": {
@@ -2474,6 +2532,16 @@
             },
             "description": "Origin header does not match the local HTTP origin"
           },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkbenchError"
+                }
+              }
+            },
+            "description": "Domain or write operation identity conflict"
+          },
           "413": {
             "content": {
               "application/json": {
@@ -2502,7 +2570,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "Create Customer"
@@ -2561,7 +2629,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "Get Customer"
@@ -2577,6 +2645,9 @@
               "title": "Customer Id",
               "type": "string"
             }
+          },
+          {
+            "$ref": "#/components/parameters/WriteOperationId"
           }
         ],
         "requestBody": {
@@ -2620,6 +2691,16 @@
             },
             "description": "Origin header does not match the local HTTP origin"
           },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkbenchError"
+                }
+              }
+            },
+            "description": "Domain or write operation identity conflict"
+          },
           "413": {
             "content": {
               "application/json": {
@@ -2648,7 +2729,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "Edit Customer"
@@ -2666,6 +2747,9 @@
               "title": "Customer Id",
               "type": "string"
             }
+          },
+          {
+            "$ref": "#/components/parameters/WriteOperationId"
           }
         ],
         "requestBody": {
@@ -2709,6 +2793,16 @@
             },
             "description": "Origin header does not match the local HTTP origin"
           },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkbenchError"
+                }
+              }
+            },
+            "description": "Domain or write operation identity conflict"
+          },
           "413": {
             "content": {
               "application/json": {
@@ -2737,7 +2831,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "Archive Customer"
@@ -2867,13 +2961,18 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "List Projects"
       },
       "post": {
         "operationId": "create_project_api_v1_projects_post",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/WriteOperationId"
+          }
+        ],
         "requestBody": {
           "content": {
             "application/json": {
@@ -2915,6 +3014,16 @@
             },
             "description": "Origin header does not match the local HTTP origin"
           },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkbenchError"
+                }
+              }
+            },
+            "description": "Domain or write operation identity conflict"
+          },
           "413": {
             "content": {
               "application/json": {
@@ -2943,7 +3052,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "Create Project"
@@ -3002,7 +3111,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "Get Project"
@@ -3018,6 +3127,9 @@
               "title": "Project Id",
               "type": "string"
             }
+          },
+          {
+            "$ref": "#/components/parameters/WriteOperationId"
           }
         ],
         "requestBody": {
@@ -3061,6 +3173,16 @@
             },
             "description": "Origin header does not match the local HTTP origin"
           },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkbenchError"
+                }
+              }
+            },
+            "description": "Domain or write operation identity conflict"
+          },
           "413": {
             "content": {
               "application/json": {
@@ -3089,7 +3211,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "Edit Project"
@@ -3107,6 +3229,9 @@
               "title": "Project Id",
               "type": "string"
             }
+          },
+          {
+            "$ref": "#/components/parameters/WriteOperationId"
           }
         ],
         "requestBody": {
@@ -3150,6 +3275,16 @@
             },
             "description": "Origin header does not match the local HTTP origin"
           },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkbenchError"
+                }
+              }
+            },
+            "description": "Domain or write operation identity conflict"
+          },
           "413": {
             "content": {
               "application/json": {
@@ -3178,7 +3313,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "Archive Project"
@@ -3276,7 +3411,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "List Assessments"
@@ -3292,6 +3427,9 @@
               "title": "Project Id",
               "type": "string"
             }
+          },
+          {
+            "$ref": "#/components/parameters/WriteOperationId"
           }
         ],
         "requestBody": {
@@ -3337,6 +3475,16 @@
             },
             "description": "Origin header does not match the local HTTP origin"
           },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkbenchError"
+                }
+              }
+            },
+            "description": "Domain or write operation identity conflict"
+          },
           "413": {
             "content": {
               "application/json": {
@@ -3365,7 +3513,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "Create Assessment"
@@ -3435,7 +3583,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "Get Assessment"
@@ -3542,7 +3690,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "List Assessment Revisions"
@@ -3567,6 +3715,9 @@
               "title": "Assessment Id",
               "type": "string"
             }
+          },
+          {
+            "$ref": "#/components/parameters/WriteOperationId"
           }
         ],
         "requestBody": {
@@ -3612,6 +3763,16 @@
             },
             "description": "Origin header does not match the local HTTP origin"
           },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkbenchError"
+                }
+              }
+            },
+            "description": "Domain or write operation identity conflict"
+          },
           "413": {
             "content": {
               "application/json": {
@@ -3640,7 +3801,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "Revise Assessment"
@@ -3738,7 +3899,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "List Capabilities"
@@ -3754,6 +3915,9 @@
               "title": "Project Id",
               "type": "string"
             }
+          },
+          {
+            "$ref": "#/components/parameters/WriteOperationId"
           }
         ],
         "requestBody": {
@@ -3799,6 +3963,16 @@
             },
             "description": "Origin header does not match the local HTTP origin"
           },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkbenchError"
+                }
+              }
+            },
+            "description": "Domain or write operation identity conflict"
+          },
           "413": {
             "content": {
               "application/json": {
@@ -3827,7 +4001,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "Create Capability"
@@ -3897,7 +4071,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "Get Capability"
@@ -4004,7 +4178,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "List Capability Revisions"
@@ -4029,6 +4203,9 @@
               "title": "Capability Id",
               "type": "string"
             }
+          },
+          {
+            "$ref": "#/components/parameters/WriteOperationId"
           }
         ],
         "requestBody": {
@@ -4074,6 +4251,16 @@
             },
             "description": "Origin header does not match the local HTTP origin"
           },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkbenchError"
+                }
+              }
+            },
+            "description": "Domain or write operation identity conflict"
+          },
           "413": {
             "content": {
               "application/json": {
@@ -4102,7 +4289,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "Revise Capability"
@@ -4200,7 +4387,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "List Evidence"
@@ -4216,6 +4403,9 @@
               "title": "Project Id",
               "type": "string"
             }
+          },
+          {
+            "$ref": "#/components/parameters/WriteOperationId"
           }
         ],
         "requestBody": {
@@ -4261,6 +4451,16 @@
             },
             "description": "Origin header does not match the local HTTP origin"
           },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkbenchError"
+                }
+              }
+            },
+            "description": "Domain or write operation identity conflict"
+          },
           "413": {
             "content": {
               "application/json": {
@@ -4289,7 +4489,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "Create Evidence"
@@ -4359,7 +4559,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "Get Evidence"
@@ -4386,6 +4586,9 @@
               "title": "Evidence Id",
               "type": "string"
             }
+          },
+          {
+            "$ref": "#/components/parameters/WriteOperationId"
           }
         ],
         "responses": {
@@ -4421,6 +4624,16 @@
             },
             "description": "Origin header does not match the local HTTP origin"
           },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkbenchError"
+                }
+              }
+            },
+            "description": "Domain or write operation identity conflict"
+          },
           "413": {
             "content": {
               "application/json": {
@@ -4449,7 +4662,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "Archive Evidence"
@@ -4547,7 +4760,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "List Exports"
@@ -4563,6 +4776,9 @@
               "title": "Project Id",
               "type": "string"
             }
+          },
+          {
+            "$ref": "#/components/parameters/WriteOperationId"
           }
         ],
         "requestBody": {
@@ -4608,6 +4824,16 @@
             },
             "description": "Origin header does not match the local HTTP origin"
           },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkbenchError"
+                }
+              }
+            },
+            "description": "Domain or write operation identity conflict"
+          },
           "413": {
             "content": {
               "application/json": {
@@ -4636,7 +4862,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "Create Export"
@@ -4706,7 +4932,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "Get Export"
@@ -4733,6 +4959,9 @@
               "title": "Export Id",
               "type": "string"
             }
+          },
+          {
+            "$ref": "#/components/parameters/WriteOperationId"
           }
         ],
         "requestBody": {
@@ -4778,6 +5007,16 @@
             },
             "description": "Origin header does not match the local HTTP origin"
           },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkbenchError"
+                }
+              }
+            },
+            "description": "Domain or write operation identity conflict"
+          },
           "413": {
             "content": {
               "application/json": {
@@ -4806,7 +5045,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "Approve Export"
@@ -4906,7 +5145,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "Get File"
@@ -4967,7 +5206,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "Fit Gap Matrix"
@@ -5065,7 +5304,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "List Candidates"
@@ -5092,6 +5331,9 @@
               "title": "Candidate Id",
               "type": "string"
             }
+          },
+          {
+            "$ref": "#/components/parameters/WriteOperationId"
           }
         ],
         "requestBody": {
@@ -5137,6 +5379,16 @@
             },
             "description": "Origin header does not match the local HTTP origin"
           },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkbenchError"
+                }
+              }
+            },
+            "description": "Domain or write operation identity conflict"
+          },
           "413": {
             "content": {
               "application/json": {
@@ -5165,7 +5417,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "Review Candidate"
@@ -5195,6 +5447,9 @@
               "title": "Chunk Id",
               "type": "string"
             }
+          },
+          {
+            "$ref": "#/components/parameters/WriteOperationId"
           }
         ],
         "requestBody": {
@@ -5240,6 +5495,16 @@
             },
             "description": "Origin header does not match the local HTTP origin"
           },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkbenchError"
+                }
+              }
+            },
+            "description": "Domain or write operation identity conflict"
+          },
           "413": {
             "content": {
               "application/json": {
@@ -5268,7 +5533,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "Create Evidence"
@@ -5368,7 +5633,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "List Documents"
@@ -5386,6 +5651,9 @@
               "title": "Project Id",
               "type": "string"
             }
+          },
+          {
+            "$ref": "#/components/parameters/WriteOperationId"
           }
         ],
         "requestBody": {
@@ -5431,6 +5699,16 @@
             },
             "description": "Origin header does not match the local HTTP origin"
           },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkbenchError"
+                }
+              }
+            },
+            "description": "Domain or write operation identity conflict"
+          },
           "413": {
             "content": {
               "application/json": {
@@ -5459,7 +5737,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "Create Document"
@@ -5490,6 +5768,9 @@
               "title": "Source Id",
               "type": "string"
             }
+          },
+          {
+            "$ref": "#/components/parameters/WriteOperationId"
           }
         ],
         "requestBody": {
@@ -5535,6 +5816,16 @@
             },
             "description": "Origin header does not match the local HTTP origin"
           },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkbenchError"
+                }
+              }
+            },
+            "description": "Domain or write operation identity conflict"
+          },
           "413": {
             "content": {
               "application/json": {
@@ -5563,7 +5854,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "Archive Document"
@@ -5674,7 +5965,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "List Revisions"
@@ -5703,6 +5994,9 @@
               "title": "Source Id",
               "type": "string"
             }
+          },
+          {
+            "$ref": "#/components/parameters/WriteOperationId"
           }
         ],
         "requestBody": {
@@ -5748,6 +6042,16 @@
             },
             "description": "Origin header does not match the local HTTP origin"
           },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkbenchError"
+                }
+              }
+            },
+            "description": "Domain or write operation identity conflict"
+          },
           "413": {
             "content": {
               "application/json": {
@@ -5776,7 +6080,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "Revise Document"
@@ -5837,7 +6141,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "Provider Info"
@@ -5935,7 +6239,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "List Runs"
@@ -5951,6 +6255,9 @@
               "title": "Project Id",
               "type": "string"
             }
+          },
+          {
+            "$ref": "#/components/parameters/WriteOperationId"
           }
         ],
         "requestBody": {
@@ -5996,6 +6303,16 @@
             },
             "description": "Origin header does not match the local HTTP origin"
           },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkbenchError"
+                }
+              }
+            },
+            "description": "Domain or write operation identity conflict"
+          },
           "413": {
             "content": {
               "application/json": {
@@ -6024,7 +6341,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "Run Provider"
@@ -6149,7 +6466,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "Search"
@@ -6262,7 +6579,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "List Revisions"
@@ -6293,6 +6610,9 @@
               "title": "Kind",
               "type": "string"
             }
+          },
+          {
+            "$ref": "#/components/parameters/WriteOperationId"
           }
         ],
         "requestBody": {
@@ -6338,6 +6658,16 @@
             },
             "description": "Origin header does not match the local HTTP origin"
           },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkbenchError"
+                }
+              }
+            },
+            "description": "Domain or write operation identity conflict"
+          },
           "413": {
             "content": {
               "application/json": {
@@ -6366,7 +6696,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "Create Revision"
@@ -6453,7 +6783,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "Get Revision"
@@ -6546,7 +6876,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "Get Diagram"
@@ -6644,7 +6974,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "List Requirements"
@@ -6660,6 +6990,9 @@
               "title": "Project Id",
               "type": "string"
             }
+          },
+          {
+            "$ref": "#/components/parameters/WriteOperationId"
           }
         ],
         "requestBody": {
@@ -6705,6 +7038,16 @@
             },
             "description": "Origin header does not match the local HTTP origin"
           },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkbenchError"
+                }
+              }
+            },
+            "description": "Domain or write operation identity conflict"
+          },
           "413": {
             "content": {
               "application/json": {
@@ -6733,7 +7076,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "Create Requirement"
@@ -6803,7 +7146,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "Get Requirement"
@@ -6894,7 +7237,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "List Candidates"
@@ -6919,6 +7262,9 @@
               "title": "Requirement Id",
               "type": "string"
             }
+          },
+          {
+            "$ref": "#/components/parameters/WriteOperationId"
           }
         ],
         "requestBody": {
@@ -6964,6 +7310,16 @@
             },
             "description": "Origin header does not match the local HTTP origin"
           },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkbenchError"
+                }
+              }
+            },
+            "description": "Domain or write operation identity conflict"
+          },
           "413": {
             "content": {
               "application/json": {
@@ -6992,7 +7348,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "Create Candidate"
@@ -7019,6 +7375,9 @@
               "title": "Requirement Id",
               "type": "string"
             }
+          },
+          {
+            "$ref": "#/components/parameters/WriteOperationId"
           }
         ],
         "requestBody": {
@@ -7067,6 +7426,16 @@
             },
             "description": "Origin header does not match the local HTTP origin"
           },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkbenchError"
+                }
+              }
+            },
+            "description": "Domain or write operation identity conflict"
+          },
           "413": {
             "content": {
               "application/json": {
@@ -7095,7 +7464,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "Suggest Candidates"
@@ -7202,7 +7571,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "List Reviews"
@@ -7227,6 +7596,9 @@
               "title": "Requirement Id",
               "type": "string"
             }
+          },
+          {
+            "$ref": "#/components/parameters/WriteOperationId"
           }
         ],
         "requestBody": {
@@ -7272,6 +7644,16 @@
             },
             "description": "Origin header does not match the local HTTP origin"
           },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkbenchError"
+                }
+              }
+            },
+            "description": "Domain or write operation identity conflict"
+          },
           "413": {
             "content": {
               "application/json": {
@@ -7300,7 +7682,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "Create Review"
@@ -7407,7 +7789,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "List Requirement Revisions"
@@ -7432,6 +7814,9 @@
               "title": "Requirement Id",
               "type": "string"
             }
+          },
+          {
+            "$ref": "#/components/parameters/WriteOperationId"
           }
         ],
         "requestBody": {
@@ -7477,6 +7862,16 @@
             },
             "description": "Origin header does not match the local HTTP origin"
           },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkbenchError"
+                }
+              }
+            },
+            "description": "Domain or write operation identity conflict"
+          },
           "413": {
             "content": {
               "application/json": {
@@ -7505,7 +7900,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "Revise Requirement"
@@ -7603,7 +7998,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "List Rubrics"
@@ -7619,6 +8014,9 @@
               "title": "Project Id",
               "type": "string"
             }
+          },
+          {
+            "$ref": "#/components/parameters/WriteOperationId"
           }
         ],
         "requestBody": {
@@ -7664,6 +8062,16 @@
             },
             "description": "Origin header does not match the local HTTP origin"
           },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkbenchError"
+                }
+              }
+            },
+            "description": "Domain or write operation identity conflict"
+          },
           "413": {
             "content": {
               "application/json": {
@@ -7692,7 +8100,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "Revise Rubric"
@@ -7764,7 +8172,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "Get Rubric"
@@ -7862,7 +8270,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "List Scenarios"
@@ -7878,6 +8286,9 @@
               "title": "Project Id",
               "type": "string"
             }
+          },
+          {
+            "$ref": "#/components/parameters/WriteOperationId"
           }
         ],
         "requestBody": {
@@ -7923,6 +8334,16 @@
             },
             "description": "Origin header does not match the local HTTP origin"
           },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkbenchError"
+                }
+              }
+            },
+            "description": "Domain or write operation identity conflict"
+          },
           "413": {
             "content": {
               "application/json": {
@@ -7951,7 +8372,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "Create Scenario"
@@ -8021,7 +8442,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "Get Scenario"
@@ -8128,7 +8549,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "List Scenario Revisions"
@@ -8153,6 +8574,9 @@
               "title": "Scenario Id",
               "type": "string"
             }
+          },
+          {
+            "$ref": "#/components/parameters/WriteOperationId"
           }
         ],
         "requestBody": {
@@ -8198,6 +8622,16 @@
             },
             "description": "Origin header does not match the local HTTP origin"
           },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkbenchError"
+                }
+              }
+            },
+            "description": "Domain or write operation identity conflict"
+          },
           "413": {
             "content": {
               "application/json": {
@@ -8226,7 +8660,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "Revise Scenario"
@@ -8307,7 +8741,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "Get Scenario Revision"
@@ -8405,7 +8839,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "List Proposals"
@@ -8421,6 +8855,9 @@
               "title": "Project Id",
               "type": "string"
             }
+          },
+          {
+            "$ref": "#/components/parameters/WriteOperationId"
           }
         ],
         "requestBody": {
@@ -8466,6 +8903,16 @@
             },
             "description": "Origin header does not match the local HTTP origin"
           },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkbenchError"
+                }
+              }
+            },
+            "description": "Domain or write operation identity conflict"
+          },
           "413": {
             "content": {
               "application/json": {
@@ -8494,7 +8941,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "Create Proposal"
@@ -8564,7 +9011,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "Get Proposal"
@@ -8591,6 +9038,9 @@
               "title": "Proposal Id",
               "type": "string"
             }
+          },
+          {
+            "$ref": "#/components/parameters/WriteOperationId"
           }
         ],
         "requestBody": {
@@ -8636,6 +9086,16 @@
             },
             "description": "Origin header does not match the local HTTP origin"
           },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkbenchError"
+                }
+              }
+            },
+            "description": "Domain or write operation identity conflict"
+          },
           "413": {
             "content": {
               "application/json": {
@@ -8664,7 +9124,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "Approve Proposal"
@@ -8766,7 +9226,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "Get File"
@@ -8864,7 +9324,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "List Sources"
@@ -8880,6 +9340,9 @@
               "title": "Project Id",
               "type": "string"
             }
+          },
+          {
+            "$ref": "#/components/parameters/WriteOperationId"
           }
         ],
         "requestBody": {
@@ -8925,6 +9388,16 @@
             },
             "description": "Origin header does not match the local HTTP origin"
           },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkbenchError"
+                }
+              }
+            },
+            "description": "Domain or write operation identity conflict"
+          },
           "413": {
             "content": {
               "application/json": {
@@ -8953,7 +9426,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "Create Source"
@@ -9023,7 +9496,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "Get Source"
@@ -9050,6 +9523,9 @@
               "title": "Source Id",
               "type": "string"
             }
+          },
+          {
+            "$ref": "#/components/parameters/WriteOperationId"
           }
         ],
         "requestBody": {
@@ -9095,6 +9571,16 @@
             },
             "description": "Origin header does not match the local HTTP origin"
           },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkbenchError"
+                }
+              }
+            },
+            "description": "Domain or write operation identity conflict"
+          },
           "413": {
             "content": {
               "application/json": {
@@ -9123,7 +9609,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "Archive Source"
@@ -9230,7 +9716,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "List Source Revisions"
@@ -9255,6 +9741,9 @@
               "title": "Source Id",
               "type": "string"
             }
+          },
+          {
+            "$ref": "#/components/parameters/WriteOperationId"
           }
         ],
         "requestBody": {
@@ -9300,6 +9789,16 @@
             },
             "description": "Origin header does not match the local HTTP origin"
           },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkbenchError"
+                }
+              }
+            },
+            "description": "Domain or write operation identity conflict"
+          },
           "413": {
             "content": {
               "application/json": {
@@ -9328,7 +9827,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "Revise Source"
@@ -9409,7 +9908,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "Get Source Revision"
@@ -9506,7 +10005,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "List Stakeholders"
@@ -9522,6 +10021,9 @@
               "title": "Project Id",
               "type": "string"
             }
+          },
+          {
+            "$ref": "#/components/parameters/WriteOperationId"
           }
         ],
         "requestBody": {
@@ -9565,6 +10067,16 @@
             },
             "description": "Origin header does not match the local HTTP origin"
           },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkbenchError"
+                }
+              }
+            },
+            "description": "Domain or write operation identity conflict"
+          },
           "413": {
             "content": {
               "application/json": {
@@ -9593,7 +10105,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "Create Stakeholder"
@@ -9661,7 +10173,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "Get Stakeholder"
@@ -9686,6 +10198,9 @@
               "title": "Stakeholder Id",
               "type": "string"
             }
+          },
+          {
+            "$ref": "#/components/parameters/WriteOperationId"
           }
         ],
         "requestBody": {
@@ -9729,6 +10244,16 @@
             },
             "description": "Origin header does not match the local HTTP origin"
           },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkbenchError"
+                }
+              }
+            },
+            "description": "Domain or write operation identity conflict"
+          },
           "413": {
             "content": {
               "application/json": {
@@ -9757,7 +10282,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "Edit Stakeholder"
@@ -9784,6 +10309,9 @@
               "title": "Stakeholder Id",
               "type": "string"
             }
+          },
+          {
+            "$ref": "#/components/parameters/WriteOperationId"
           }
         ],
         "requestBody": {
@@ -9827,6 +10355,16 @@
             },
             "description": "Origin header does not match the local HTTP origin"
           },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkbenchError"
+                }
+              }
+            },
+            "description": "Domain or write operation identity conflict"
+          },
           "413": {
             "content": {
               "application/json": {
@@ -9855,7 +10393,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "Archive Stakeholder"
@@ -9918,7 +10456,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "Graph"
@@ -9936,6 +10474,9 @@
               "title": "Project Id",
               "type": "string"
             }
+          },
+          {
+            "$ref": "#/components/parameters/WriteOperationId"
           }
         ],
         "requestBody": {
@@ -9981,6 +10522,16 @@
             },
             "description": "Origin header does not match the local HTTP origin"
           },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkbenchError"
+                }
+              }
+            },
+            "description": "Domain or write operation identity conflict"
+          },
           "413": {
             "content": {
               "application/json": {
@@ -10009,7 +10560,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "Create Edge"
@@ -10107,7 +10658,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "List Exports"
@@ -10123,6 +10674,9 @@
               "title": "Project Id",
               "type": "string"
             }
+          },
+          {
+            "$ref": "#/components/parameters/WriteOperationId"
           }
         ],
         "requestBody": {
@@ -10168,6 +10722,16 @@
             },
             "description": "Origin header does not match the local HTTP origin"
           },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkbenchError"
+                }
+              }
+            },
+            "description": "Domain or write operation identity conflict"
+          },
           "413": {
             "content": {
               "application/json": {
@@ -10196,7 +10760,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "Create Export"
@@ -10272,7 +10836,7 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "Get File"
@@ -10346,10 +10910,80 @@
                 }
               }
             },
-            "description": "Request fields or knowledge input are invalid"
+            "description": "Request fields, headers or knowledge input are invalid"
           }
         },
         "summary": "Change Impact"
+      }
+    },
+    "/api/v1/write-operations/{operation_id}": {
+      "get": {
+        "operationId": "get_write_operation_api_v1_write_operations__operation_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "operation_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Operation Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WriteReceipt"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkbenchError"
+                }
+              }
+            },
+            "description": "Invalid Host header or, for bounded request bodies, an incomplete request"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkbenchError"
+                }
+              }
+            },
+            "description": "Origin header does not match the local HTTP origin"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkbenchError"
+                }
+              }
+            },
+            "description": "No write operation receipt found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkbenchError"
+                }
+              }
+            },
+            "description": "Request fields, headers or knowledge input are invalid"
+          }
+        },
+        "summary": "Get Write Operation"
       }
     }
   }

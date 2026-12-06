@@ -5,6 +5,7 @@ from fastapi import APIRouter, Request, status
 from apps.api.discovery import Version
 from apps.api.projects import Identifier, Input
 from core import traceability
+from apps.api.write_operations import write_transaction
 from core.database import transaction
 
 
@@ -27,8 +28,8 @@ def graph(project_id: Identifier, request: Request) -> dict:
 
 @router.post("", status_code=status.HTTP_201_CREATED)
 def create_edge(project_id: Identifier, payload: TraceEdgeInput, request: Request) -> dict:
-    with transaction(request.app.state.settings.database, write=True) as connection:
-        return traceability.create_edge(connection, project_id, payload.model_dump())
+    with write_transaction(request) as (connection, write):
+        return write.capture(traceability.create_edge(connection, project_id, payload.model_dump()))
 
 
 @router.get("/impact/{requirement_id}")

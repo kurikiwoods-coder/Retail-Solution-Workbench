@@ -404,6 +404,12 @@
       "type": "table"
     },
     {
+      "name": "write_operations",
+      "sql": "CREATE TABLE write_operations (\n    id TEXT PRIMARY KEY NOT NULL,\n    fingerprint TEXT NOT NULL CHECK (length(fingerprint) = 64),\n    state TEXT NOT NULL CHECK (state IN ('pending', 'committed')),\n    resource_id TEXT,\n    revision INTEGER,\n    CHECK (state = 'committed' OR (resource_id IS NULL AND revision IS NULL))\n) STRICT",
+      "table_name": "write_operations",
+      "type": "table"
+    },
+    {
       "name": "fit_gap_capability_revision",
       "sql": "CREATE TRIGGER fit_gap_capability_revision AFTER UPDATE OF revision ON capabilities\nWHEN NEW.revision <> OLD.revision\nBEGIN\n    INSERT OR IGNORE INTO fit_gap_invalidations\n    SELECT NEW.project_id, review_id, 'CAPABILITY_REVISED', NEW.updated_at\n    FROM fit_gap_review_capabilities WHERE project_id = NEW.project_id AND capability_id = NEW.id;\nEND",
       "table_name": "capabilities",
@@ -701,9 +707,10 @@
     "0012_knowledge.sql",
     "0013_knowledge_candidates.sql",
     "0014_processes.sql",
-    "0015_solution_proposals.sql"
+    "0015_solution_proposals.sql",
+    "0016_write_operations.sql"
   ],
-  "schema_version": 15,
+  "schema_version": 16,
   "tables": {
     "assessment_evidence": {
       "columns": [
@@ -8186,11 +8193,90 @@
       "strict": 0,
       "type": "view",
       "without_rowid": 0
+    },
+    "write_operations": {
+      "columns": [
+        {
+          "cid": 0,
+          "dflt_value": null,
+          "hidden": 0,
+          "name": "id",
+          "notnull": 1,
+          "pk": 1,
+          "type": "TEXT"
+        },
+        {
+          "cid": 1,
+          "dflt_value": null,
+          "hidden": 0,
+          "name": "fingerprint",
+          "notnull": 1,
+          "pk": 0,
+          "type": "TEXT"
+        },
+        {
+          "cid": 2,
+          "dflt_value": null,
+          "hidden": 0,
+          "name": "state",
+          "notnull": 1,
+          "pk": 0,
+          "type": "TEXT"
+        },
+        {
+          "cid": 3,
+          "dflt_value": null,
+          "hidden": 0,
+          "name": "resource_id",
+          "notnull": 0,
+          "pk": 0,
+          "type": "TEXT"
+        },
+        {
+          "cid": 4,
+          "dflt_value": null,
+          "hidden": 0,
+          "name": "revision",
+          "notnull": 0,
+          "pk": 0,
+          "type": "INTEGER"
+        }
+      ],
+      "foreign_keys": [],
+      "indexes": [
+        {
+          "columns": [
+            {
+              "cid": 0,
+              "coll": "BINARY",
+              "desc": 0,
+              "key": 1,
+              "name": "id",
+              "seqno": 0
+            },
+            {
+              "cid": -1,
+              "coll": "BINARY",
+              "desc": 0,
+              "key": 0,
+              "name": null,
+              "seqno": 1
+            }
+          ],
+          "name": "sqlite_autoindex_write_operations_1",
+          "origin": "pk",
+          "partial": 0,
+          "unique": 1
+        }
+      ],
+      "strict": 1,
+      "type": "table",
+      "without_rowid": 0
     }
   },
   "verification": {
     "foreign_keys": "ok",
     "integrity": "ok",
-    "schema_version": 15
+    "schema_version": 16
   }
 }

@@ -7,6 +7,7 @@ from apps.api.discovery import Dimension, MediumText, Pagination, Version
 from apps.api.localization import request_locale
 from apps.api.projects import Identifier, Input, Name
 from core import knowledge_candidates, knowledge_provider
+from apps.api.write_operations import request_operation, write_transaction
 from core.database import transaction
 from core.projects import require_project
 
@@ -60,9 +61,10 @@ def list_runs(project_id: str, request: Request, page: Pagination) -> list[dict]
 def run_provider(project_id: str, payload: RunInput, request: Request) -> dict:
     settings = request.app.state.settings
     kind = knowledge_provider.provider_kind(settings.provider_mode, settings.provider_model)
+    locale = request_locale(request)
     return knowledge_candidates.run(
         settings.database, project_id, payload.model_dump(), kind, settings.provider_model,
-        locale=request_locale(request),
+        locale=locale, operation=request_operation(request, variant=locale),
     )
 
 
@@ -74,5 +76,5 @@ def list_candidates(project_id: str, request: Request, page: Pagination) -> list
 
 @router.post("/candidates/{candidate_id}/review", status_code=status.HTTP_201_CREATED)
 def review_candidate(project_id: str, candidate_id: str, payload: CandidateReviewInput, request: Request) -> dict:
-    with transaction(request.app.state.settings.database, write=True) as connection:
-        return knowledge_candidates.review(connection, project_id, candidate_id, payload.model_dump())
+    with write_transaction(request) as (connection, write):
+        return write.capture(knowledge_candidates.review(connection, project_id, candidate_id, payload.model_dump()))

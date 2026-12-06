@@ -67,7 +67,7 @@ def validate_openapi(schema, routes):
         operation_ids.add(operation_id)
         parameters = {
             param["name"] for param in operation.get("parameters", [])
-            if param["in"] == "path" and param["required"]
+            if param.get("in") == "path" and param["required"]
         }
         require(parameters == set(re.findall(r"{([^}]+)}", path)), f"Path parameters differ for {method} {path}")
         require(not operation.get("security"), f"Document the operation security on {method} {path}")
@@ -144,8 +144,22 @@ def openapi_snapshot(data_dir):
             "Content-Disposition": {"description": "Download or inline filename", "schema": {"type": "string"}},
         }
 
+    parameters = schema["components"].setdefault("parameters", {})
+    parameters["WriteOperationId"] = {
+        "name": "Write-Operation-ID",
+        "in": "header",
+        "required": False,
+        "schema": {"type": "string", "format": "uuid4"},
+        "description": "Operation identity used to look up a write receipt after a lost response.",
+    }
     for path, method in routes:
-        responses = schema["paths"][path][method]["responses"]
+        operation = schema["paths"][path][method]
+        responses = operation["responses"]
+        if method in {"post", "patch"}:
+            operation.setdefault("parameters", []).append({"$ref": "#/components/parameters/WriteOperationId"})
+            responses["409"] = json_response("Domain or write operation identity conflict", error_schema)
+        if path == "/api/v1/write-operations/{operation_id}":
+            responses["404"] = json_response("No write operation receipt found", error_schema)
         responses["400"] = json_response(
             "Invalid Host header or, for bounded request bodies, an incomplete request", error_schema,
         )
@@ -157,7 +171,7 @@ def openapi_snapshot(data_dir):
             )
             responses["415"] = json_response("The request must use application/json", error_schema)
         if "422" in responses:
-            responses["422"] = json_response("Request fields or knowledge input are invalid", error_schema)
+            responses["422"] = json_response("Request fields, headers or knowledge input are invalid", error_schema)
     referenced = set(local_references(schema))
     for name in ("HTTPValidationError", "ValidationError"):
         if f"#/components/schemas/{name}" not in referenced:

@@ -3,7 +3,7 @@ title: API reference
 description: FastAPI routes, request and response schemas, and loopback HTTP behavior.
 ---
 
-The application registers 89 operations under `/api/v1`. The default address is `http://127.0.0.1:8765`.
+The application registers 90 operations under `/api/v1`. The default address is `http://127.0.0.1:8765`.
 The [OpenAPI 3.1 JSON](/Retail-Solution-Workbench/reference-files/openapi.json) is generated offline from the actual FastAPI application.
 The installed application does not serve an OpenAPI, Swagger UI or ReDoc route.
 
@@ -48,6 +48,16 @@ The generated OpenAPI overlays these upload schemas, the file media types and gl
 Set `Accept-Language: zh-CN` or `Accept-Language: en-US` when creating a report or proposal draft to choose the language of generated headings and labels. With no usable language preference, draft creation uses the legacy English default. Approval inherits the draft's language. Downloads return the stored bytes for the selected version.
 
 Chinese report CSV includes a UTF-8 byte order mark (BOM). The CSV header remains `section,field,value` in both languages. Inputs such as user-entered descriptions and cited source excerpts retain their wording.
+
+## Write receipts
+
+POST and PATCH routes accept an optional `Write-Operation-ID` header containing a UUIDv4. The server binds it to the HTTP method, path, raw request body and any effective settings that affect the operation. These settings include the selected report or proposal draft language, provider language and the legacy project creation ID where applicable.
+
+Use `GET /api/v1/write-operations/{operation_id}` to check the outcome after a missing response. It returns `state`, `resource_id` and `revision` when a receipt exists. The last two fields may be null. A missing receipt returns 404. The original request can still be in progress when a lookup first returns 404.
+
+Submitting the same identity and request again returns HTTP 409 with `operation_committed` for a committed write or `operation_pending` for an unresolved provider request. Using that identity with a different request returns HTTP 409 with `operation_conflict`. Inspect the receipt and current records before deciding what to do next. An unresolved provider request cannot safely be sent a second time with the same identity.
+
+[Write receipt handlers](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/apps/api/write_operations.py)
 
 ## Errors
 
@@ -168,3 +178,4 @@ The OpenAPI file describes generated success schemas and common HTTP guards. Dom
 | `POST` | `/api/v1/projects/{project_id}/traceability/exports` | 201 | [`create_export`](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/apps/api/trace_exports.py) |
 | `GET` | `/api/v1/projects/{project_id}/traceability/exports/{export_id}/file` | 200 | [`get_file`](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/apps/api/trace_exports.py) |
 | `GET` | `/api/v1/projects/{project_id}/traceability/impact/{requirement_id}` | 200 | [`change_impact`](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/apps/api/traceability.py) |
+| `GET` | `/api/v1/write-operations/{operation_id}` | 200 | [`get_write_operation`](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/apps/api/write_operations.py) |

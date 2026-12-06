@@ -281,3 +281,59 @@ test('SQLite commit survives a dropped POST response and manual retry sends no s
     })
   }))
 })
+
+test('persistent writes retain ambiguous 409 and never replay an absent provider receipt', async ({ mock }) => {
+  const saved = new Map()
+  let allowStorage = true
+  let allowRemoval = true
+  const storage = {
+    get length() {
+      if (!allowStorage) throw new DOMException('Unavailable', 'SecurityError')
+      return saved.size
+    },
+    key: index => [...saved.keys()][index],
+    getItem: key => saved.get(key) ?? null,
+    setItem: (key, value) => saved.set(key, value),
+    removeItem(key) {
+      if (!allowRemoval) throw new DOMException('Unavailable', 'SecurityError')
+      saved.delete(key)
+    },
+  }
+  const replace = (target, key, value) => {
+    const previous = Object.getOwnPropertyDescriptor(target, key)
+    Object.defineProperty(target, key, { configurable: true, value })
+    return () => previous ? Object.defineProperty(target, key, previous) : delete target[key]
+  }
+  const restore = [replace(globalThis, 'window', {}), replace(globalThis, 'localStorage', storage),
+    replace(globalThis.navigator, 'locks', { request: async (_name, _options, run) => run({}) })]
+  try {
+    const sends = []
+    const provider = '/projects/synthetic/knowledge/runs'
+    const customer = '/customers'
+    const fetch = mock.method(globalThis, 'fetch', async (url, options) => {
+      if (url.endsWith(provider)) {
+        sends.push(options.headers.get('Write-Operation-ID'))
+        return new Response('incomplete conflict envelope', { status: 409 })
+      }
+      if (url.endsWith(customer)) return Response.json({ id: 'synthetic' }, { status: 201 })
+      assert.match(url, /\/write-operations\//)
+      return Response.json({ error: { code: 'not_found', message: 'No matching operation.' } }, { status: 404 })
+    })
+    const attempt = () => writeRecord(provider, 'POST', { mode: 'synthetic' })
+    allowStorage = false
+    await expectError(attempt(), 'write-storage', { message: 'recordWriteStorageFailed' })
+    assert.equal(fetch.mock.callCount(), 0)
+    allowStorage = true
+    await expectError(attempt(), 'write-uncertain', { status: 409, uncertain: true })
+    assert.equal(saved.size, 1)
+    await expectError(attempt(), 'write-uncertain', { uncertain: true })
+    assert.equal(sends.length, 1)
+    assert.equal(fetch.mock.calls[1].arguments[0], '/api/v1/write-operations/' + sends[0])
+    saved.set(`retail-workbench.write-operation.${crypto.randomUUID()}`, '{')
+    allowRemoval = false
+    assert.deepEqual(await writeRecord(customer, 'POST', { name: 'Synthetic storage cleanup' }), { id: 'synthetic' })
+    assert.equal(saved.size, 3)
+  } finally {
+    restore.reverse().forEach(reset => reset())
+  }
+})

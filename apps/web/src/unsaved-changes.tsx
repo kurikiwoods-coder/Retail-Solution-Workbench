@@ -2,26 +2,37 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState, ty
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { localeNames, resolveLocale, type Locale, type Messages } from './i18n'
+import { hasWriteActivity, subscribeToWriteActivity } from './write-activity'
 
 type IsDirty = () => boolean
 
 export function useUnsavedChanges() {
   const forms = useRef(new Set<IsDirty>())
-  const pending = useRef<(() => void) | null>(null)
-  const [confirming, setConfirming] = useState(false)
+  const pending = useRef<{ action: () => void; exit: boolean } | null>(null)
+  const focusBefore = useRef<HTMLElement | null>(null)
+  const [confirming, setConfirming] = useState<'draft' | 'write' | null>(null)
   const isDirty = useCallback(() => Array.from(forms.current).some((check) => check()), [])
+  const shouldConfirmExit = useCallback(() => hasWriteActivity() || isDirty(), [isDirty])
+  const shouldGuardHistory = useCallback(() => pending.current !== null || shouldConfirmExit(), [shouldConfirmExit])
   const beforeUnload = useCallback((event: BeforeUnloadEvent) => {
-    if (isDirty()) {
+    if (shouldConfirmExit()) {
       event.preventDefault()
       event.returnValue = true
     }
-  }, [isDirty])
+  }, [shouldConfirmExit])
   const refresh = useCallback(() => {
-    if (isDirty()) window.addEventListener('beforeunload', beforeUnload)
+    if (shouldConfirmExit()) window.addEventListener('beforeunload', beforeUnload)
     else window.removeEventListener('beforeunload', beforeUnload)
-  }, [beforeUnload, isDirty])
+  }, [beforeUnload, shouldConfirmExit])
 
-  useEffect(() => () => window.removeEventListener('beforeunload', beforeUnload), [beforeUnload])
+  useEffect(() => {
+    const unsubscribe = subscribeToWriteActivity(refresh)
+    refresh()
+    return () => {
+      unsubscribe()
+      window.removeEventListener('beforeunload', beforeUnload)
+    }
+  }, [beforeUnload, refresh])
 
   const register = useCallback((check: IsDirty) => {
     forms.current.add(check)
@@ -33,22 +44,34 @@ export function useUnsavedChanges() {
 
   const request = useCallback((action: () => void, check = isDirty) => {
     if (pending.current) return
-    if (!check()) {
+    const exit = check === isDirty
+    const reason = exit && hasWriteActivity() ? 'write' : check() ? 'draft' : null
+    if (!reason) {
       action()
       return
     }
-    pending.current = action
-    setConfirming(true)
+    focusBefore.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    pending.current = { action, exit }
+    setConfirming(reason)
   }, [isDirty])
 
   function resolve(discard: boolean) {
-    const action = pending.current
+    const navigation = pending.current
     pending.current = null
-    setConfirming(false)
-    if (discard) action?.()
+    setConfirming(null)
+    if (discard && navigation) {
+      if (navigation.exit) focusBefore.current = null
+      navigation.action()
+    }
   }
 
-  return { register, refresh, request, isDirty, confirming, resolve }
+  function restoreFocus() {
+    const target = focusBefore.current
+    focusBefore.current = null
+    if (target?.isConnected && !target.matches(':disabled')) target.focus()
+  }
+
+  return { register, refresh, request, shouldGuardHistory, confirming, resolve, restoreFocus }
 }
 
 const UnsavedChanges = createContext<(Pick<ReturnType<typeof useUnsavedChanges>, 'register' | 'refresh' | 'request'> & {
@@ -65,15 +88,21 @@ export function UnsavedChangesProvider({ children, guard, locale, setLocale, mes
 }) {
   return <UnsavedChanges.Provider value={{ ...guard, locale, setLocale }}>
     {children}
-    <Dialog open={guard.confirming} onOpenChange={(open) => { if (!open) guard.resolve(false) }}>
-      <DialogContent role="alertdialog" showCloseButton={false} onPointerDownOutside={(event) => event.preventDefault()}>
+    <Dialog open={guard.confirming !== null} onOpenChange={(open) => { if (!open) guard.resolve(false) }}>
+      <DialogContent role="alertdialog" aria-modal="true" showCloseButton={false} onPointerDownOutside={(event) => event.preventDefault()}
+        onCloseAutoFocus={(event) => {
+          event.preventDefault()
+          guard.restoreFocus()
+        }}>
         <DialogHeader>
-          <DialogTitle>{messages.unsavedTitle}</DialogTitle>
-          <DialogDescription>{messages.unsavedDescription}</DialogDescription>
+          <DialogTitle>{guard.confirming === 'write' ? messages.pendingWriteTitle : messages.unsavedTitle}</DialogTitle>
+          <DialogDescription>{guard.confirming === 'write' ? messages.pendingWriteDescription : messages.unsavedDescription}</DialogDescription>
         </DialogHeader>
         <DialogFooter>
           <Button variant="outline" onClick={() => guard.resolve(false)}>{messages.continueEditing}</Button>
-          <Button variant="destructive" onClick={() => guard.resolve(true)}>{messages.discardChanges}</Button>
+          <Button variant="destructive" onClick={() => guard.resolve(true)}>
+            {guard.confirming === 'write' ? messages.leavePendingWrite : messages.discardChanges}
+          </Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

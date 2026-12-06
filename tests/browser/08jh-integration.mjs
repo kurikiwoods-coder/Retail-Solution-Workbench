@@ -3,6 +3,7 @@ import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { control, screenshots, transcript, withBrowser } from "./browser-evidence.mjs";
 import { request, withInstance } from "./m02-runtime.mjs";
 
@@ -10,6 +11,7 @@ const [, , python, edge, evidence] = process.argv;
 assert(python && edge && evidence);
 const { pass, save } = transcript("Task 08J focused reliability integration", evidence);
 const images = screenshots(python, evidence);
+const webDirectory = fileURLToPath(new URL("../../apps/web/dist", import.meta.url));
 
 function cli(env, command, ...args) {
   const run = spawnSync(path.resolve(python), ["-m", "apps.api", command, ...args], {
@@ -147,6 +149,22 @@ const browser = await withInstance(python, ({ withServer, env }) => withServer(a
       await tab.getByText("该记录已修改或归档。请关闭窗口并刷新页面。", { exact: true }).waitFor();
       await images.capture(tab, "two-tabs-stale-revision.png");
       pass("Second tab rejects stale PATCH and preserves draft across locale change", { status: 409, revision: latest.revision });
+
+      await control(tab, "combobox", "显示语言").selectOption("en-US");
+      tab.once("dialog", dialog => dialog.accept());
+      await tab.goto(origin + secondPath);
+      await control(tab, "button", "Edit project").click();
+      await control(edit(tab), "textbox", "Scope").fill("Independent second project change");
+      await control(page, "button", "Edit project").click();
+      await control(edit(page), "textbox", "Scope").fill("Independent first project change");
+      await Promise.all([page, tab].map(view => control(edit(view), "button", "Save changes").click()));
+      await Promise.all([page, tab].map(view => edit(view).waitFor({ state: "hidden" })));
+      const [updatedFirst, updatedSecond] = await Promise.all([api(firstPath, 200), api(secondPath, 200)]);
+      assert.equal(updatedFirst.scope, "Independent first project change");
+      assert.equal(updatedSecond.scope, "Independent second project change");
+      assert.equal(updatedFirst.revision, latest.revision + 1);
+      assert.equal(updatedSecond.revision, second.revision + 1);
+      pass("Parallel saves in separate tabs retain both distinct records", { revisions: [updatedFirst.revision, updatedSecond.revision] });
     } finally {
       await tab.close({ runBeforeUnload: false });
     }
@@ -246,7 +264,13 @@ const browser = await withInstance(python, ({ withServer, env }) => withServer(a
       assert.equal(committed.id, await api("/projects/" + committed.id, 200).then(record => record.id));
       const pendingKey = "retail-workbench.pending-project-creation";
       const fingerprint = createHash("sha256").update(committed.id + "\0" + draft).digest("hex");
-      assert.equal(await page.evaluate(key => sessionStorage.getItem(key), pendingKey), committed.id + "." + fingerprint);
+      assert.equal(await page.evaluate(key => localStorage.getItem(key), pendingKey), committed.id + "." + fingerprint);
+      const secondTab = await page.context().newPage();
+      await secondTab.goto(origin + "/projects");
+      const secondTabCreate = control(secondTab, "dialog", "新建项目");
+      await control(secondTab, "button", "新建项目").click();
+      await control(secondTabCreate, "button", "核对并恢复项目创建").waitFor();
+      await secondTab.close({ runBeforeUnload: false });
       page.once("dialog", dialog => dialog.accept());
       await page.reload();
       await control(page, "button", "新建项目").click();
@@ -255,12 +279,90 @@ const browser = await withInstance(python, ({ withServer, env }) => withServer(a
       await chinese.waitFor({ state: "hidden" });
       assert.equal(requests, 1);
       assert.equal(await page.locator("#active-project").inputValue(), committed.id);
-      assert.equal(await page.evaluate(key => sessionStorage.getItem(key), pendingKey), null);
-      pass("Real post-commit response loss blocks duplicate creation and preserves bilingual draft", { requests, id: committed.id });
+      assert.equal(await page.evaluate(key => localStorage.getItem(key), pendingKey), null);
+      pass("Real post-commit project creation loss remains recoverable in a second tab and across reload", { requests, id: committed.id });
     } finally {
       releaseCreate();
       await page.unroute(projectsApi);
     }
+
+    await page.locator('#locale-picker').selectOption('en-US');
+    const [rubric] = await api(firstPath + "/rubric/versions", 200);
+    const assessment = await api(firstPath + "/assessments", 201, "POST", {
+      name: "Synthetic approval assessment", rubric_version: rubric.version, answers: {}, priorities: {},
+    });
+    const variant = { initial_cost: "100", recurring_costs: [], recurring_benefits: [], inventory: null };
+    const scenario = await api(firstPath + "/scenarios", 201, "POST", {
+      name: "Synthetic approval scenario", currency: "USD", horizon_years: 1,
+      assumptions: "", risks: "", variants: { LOW: variant, BASE: variant, HIGH: variant },
+    });
+    const exportsPath = firstPath + "/exports";
+    const draftReport = await api(exportsPath, 201, "POST", {
+      assessment_id: assessment.id, assessment_revision: assessment.current_revision.revision,
+      scenario_id: scenario.id, scenario_revision: scenario.current_revision.revision, risks: [],
+    });
+    const approveUrl = origin + "/api/v1" + exportsPath + "/" + draftReport.id + "/approve";
+    const reportsUrl = origin + firstPath + "/reports";
+    const secondTab = await page.context().newPage();
+    const approval = view => control(view, "dialog", "Approve report");
+    const beginApproval = async view => {
+      await view.goto(reportsUrl);
+      await control(view, "button", "Approve report").click();
+      await control(approval(view), "textbox", "Reviewer").fill("Synthetic recovery reviewer");
+      await control(approval(view), "textbox", "Approval reason").fill("Verify approval result after response loss.");
+    };
+    const { promise: committedApproval, resolve: approvalCommitted } = Promise.withResolvers();
+    const { promise: holdApproval, resolve: releaseApproval } = Promise.withResolvers();
+    const approvalSends = [];
+    const interceptApproval = async route => {
+      const id = route.request().headers()['write-operation-id'];
+      approvalSends.push(id);
+      const response = await route.fetch();
+      assert.equal(response.status(), 201);
+      approvalCommitted({ id, report: await response.json() });
+      await holdApproval;
+      await route.abort("failed");
+    };
+    await page.context().route(approveUrl, interceptApproval);
+    try {
+      await Promise.all([page, secondTab].map(beginApproval));
+      await control(approval(page), "button", "Approve report").click();
+      const { id, report } = await committedApproval;
+      assert.match(id, /^[\da-f-]{36}$/);
+      await control(approval(secondTab), "button", "Approve report").click();
+      await approval(secondTab).getByText("A matching save is already in progress. Wait for its result.", { exact: true }).waitFor();
+      assert.deepEqual(approvalSends, [id]);
+      releaseApproval();
+      const uncertain = "The save could not be confirmed. Open the record or check the list before submitting again.";
+      await approval(page).getByText(uncertain, { exact: true }).waitFor();
+      await control(approval(secondTab), "button", "Approve report").click();
+      await approval(secondTab).getByText(uncertain, { exact: true }).waitFor();
+      assert.deepEqual(approvalSends, [id]);
+      assert.equal(await control(approval(secondTab), "textbox", "Reviewer").inputValue(), "Synthetic recovery reviewer");
+      await page.evaluate(() => localStorage.setItem(`retail-workbench.write-operation.${crypto.randomUUID()}`, '{'));
+      page.once("dialog", dialog => dialog.accept());
+      secondTab.once("dialog", dialog => dialog.accept());
+      await Promise.all([page.reload(), secondTab.reload()]);
+      const recovery = control(secondTab, "region", "Check unconfirmed saves");
+      await control(recovery, "button", "Check result").click();
+      await recovery.getByText("The workbench committed this operation. Refresh its record or list to see the saved result.", { exact: true }).waitFor();
+      const receipt = await api("/write-operations/" + id, 200);
+      assert.deepEqual(receipt, { state: "committed", resource_id: report.id, revision: report.version });
+      const exports = await api(exportsPath, 200);
+      assert.deepEqual(exports.filter(entry => entry.status === "APPROVED"), [report]);
+      await control(secondTab, "article", "Approved · Report version 2").getByText("Synthetic recovery reviewer", { exact: true }).waitFor();
+      await images.capture(secondTab, "approval-reconciled-second-tab.png");
+      await control(recovery, "button", "Result reviewed").click();
+      await control(page, "region", "Check unconfirmed saves").waitFor({ state: "hidden" });
+      assert.deepEqual(approvalSends, [id]);
+      pass("Real approval response loss and concurrent Edge tabs retain one approved report and reconcile one operation", {
+        sends: approvalSends.length, operation: id, report: report.id, version: report.version,
+      });
+    } finally {
+      releaseApproval();
+      await page.context().unroute(approveUrl, interceptApproval);
+      await secondTab.close({ runBeforeUnload: false });
+    }
   }),
-));
+), { webDirectory });
 await save({ ...browser, screenshots: images.hashes });

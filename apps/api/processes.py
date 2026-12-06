@@ -6,6 +6,7 @@ from pydantic import Field, StringConstraints
 from apps.api.discovery import Pagination, PathVersion, Version
 from apps.api.projects import Identifier, Input, Name
 from core import processes
+from apps.api.write_operations import write_transaction
 from core.database import transaction
 
 
@@ -49,8 +50,8 @@ def list_revisions(project_id: Identifier, kind: Kind, request: Request, page: P
 
 @router.post("/{kind}/revisions", status_code=status.HTTP_201_CREATED)
 def create_revision(project_id: Identifier, kind: Kind, payload: RevisionInput, request: Request) -> dict:
-    with transaction(request.app.state.settings.database, write=True) as connection:
-        return processes.create_revision(connection, project_id, kind, payload.revision, payload.model_dump(exclude={"revision"}))
+    with write_transaction(request) as (connection, write):
+        return write.capture(processes.create_revision(connection, project_id, kind, payload.revision, payload.model_dump(exclude={"revision"})))
 
 
 @router.get("/{kind}/revisions/{revision}")

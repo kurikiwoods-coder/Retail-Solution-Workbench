@@ -119,6 +119,8 @@ CLI 使用 SQLite 备份 API 生成源数据库快照，检查快照后连同摘
 
 图中展示常规项目范围内的 JSON 写入。通过 HTTP 规则和请求校验后，路由调用领域服务。领域服务保存数据之前检查项目与记录引用。
 
+当请求携带写入操作标识时，最终回执与业务变更在同一事务提交，以便在响应中断后核查结果。
+
 <span class="themed-diagram">
   <a href="/Retail-Solution-Workbench/diagrams/zh/api-request.svg"><img src="/Retail-Solution-Workbench/diagrams/zh/api-request.svg" alt="React 界面向 FastAPI 提交 JSON，经领域服务将项目记录持久化至 SQLite" loading="lazy"></a>
   <a href="/Retail-Solution-Workbench/diagrams/zh/api-request-dark.svg"><img src="/Retail-Solution-Workbench/diagrams/zh/api-request-dark.svg" alt="React 界面向 FastAPI 提交 JSON，经领域服务将项目记录持久化至 SQLite" loading="lazy"></a>

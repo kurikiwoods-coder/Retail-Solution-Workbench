@@ -4,6 +4,7 @@ from fastapi import APIRouter, Header, Query, Request, status
 from pydantic import UUID4, BaseModel, ConfigDict, Field, StringConstraints, model_validator
 
 from core import projects
+from apps.api.write_operations import write_transaction
 from core.database import transaction
 
 router = APIRouter()
@@ -117,8 +118,8 @@ def list_customers(request: Request, page: Annotated[Page, Query()]) -> list[dic
 
 @router.post("/customers", response_model=Customer, status_code=status.HTTP_201_CREATED)
 def create_customer(payload: CustomerInput, request: Request) -> dict:
-    with transaction(request.app.state.settings.database, write=True) as connection:
-        return dict(projects.create_customer(connection, payload.name))
+    with write_transaction(request) as (connection, write):
+        return write.capture(dict(projects.create_customer(connection, payload.name)))
 
 
 @router.get("/customers/{customer_id}", response_model=Customer)
@@ -129,14 +130,14 @@ def get_customer(customer_id: str, request: Request) -> dict:
 
 @router.patch("/customers/{customer_id}", response_model=Customer)
 def edit_customer(customer_id: str, payload: CustomerEdit, request: Request) -> dict:
-    with transaction(request.app.state.settings.database, write=True) as connection:
-        return dict(projects.edit_customer(connection, customer_id, payload.revision, payload.name))
+    with write_transaction(request) as (connection, write):
+        return write.capture(dict(projects.edit_customer(connection, customer_id, payload.revision, payload.name)))
 
 
 @router.post("/customers/{customer_id}/archive", response_model=Customer)
 def archive_customer(customer_id: str, payload: RevisionInput, request: Request) -> dict:
-    with transaction(request.app.state.settings.database, write=True) as connection:
-        return dict(projects.archive_customer(connection, customer_id, payload.revision))
+    with write_transaction(request) as (connection, write):
+        return write.capture(dict(projects.archive_customer(connection, customer_id, payload.revision)))
 
 
 @router.get("/projects", response_model=list[Project])
@@ -152,11 +153,11 @@ def create_project(
     payload: ProjectInput, request: Request,
     project_create_id: Annotated[UUID4 | None, Header(include_in_schema=False)] = None,
 ) -> dict:
-    with transaction(request.app.state.settings.database, write=True) as connection:
-        return dict(projects.create_project(
+    with write_transaction(request, variant=str(project_create_id) if project_create_id is not None else None) as (connection, write):
+        return write.capture(dict(projects.create_project(
             connection, **payload.model_dump(),
             creation_id=str(project_create_id) if project_create_id is not None else None,
-        ))
+        )))
 
 
 @router.get("/projects/{project_id}", response_model=Project)
@@ -167,14 +168,14 @@ def get_project(project_id: str, request: Request) -> dict:
 
 @router.patch("/projects/{project_id}", response_model=Project)
 def edit_project(project_id: str, payload: ProjectEdit, request: Request) -> dict:
-    with transaction(request.app.state.settings.database, write=True) as connection:
-        return dict(projects.edit_project(connection, project_id, payload.revision, payload.changes()))
+    with write_transaction(request) as (connection, write):
+        return write.capture(dict(projects.edit_project(connection, project_id, payload.revision, payload.changes())))
 
 
 @router.post("/projects/{project_id}/archive", response_model=Project)
 def archive_project(project_id: str, payload: RevisionInput, request: Request) -> dict:
-    with transaction(request.app.state.settings.database, write=True) as connection:
-        return dict(projects.archive_project(connection, project_id, payload.revision))
+    with write_transaction(request) as (connection, write):
+        return write.capture(dict(projects.archive_project(connection, project_id, payload.revision)))
 
 
 @router.get("/projects/{project_id}/stakeholders", response_model=list[Stakeholder])
@@ -187,8 +188,8 @@ def list_stakeholders(project_id: str, request: Request, page: Annotated[Page, Q
 
 @router.post("/projects/{project_id}/stakeholders", response_model=Stakeholder, status_code=status.HTTP_201_CREATED)
 def create_stakeholder(project_id: str, payload: StakeholderInput, request: Request) -> dict:
-    with transaction(request.app.state.settings.database, write=True) as connection:
-        return dict(projects.create_stakeholder(connection, project_id, **payload.model_dump()))
+    with write_transaction(request) as (connection, write):
+        return write.capture(dict(projects.create_stakeholder(connection, project_id, **payload.model_dump())))
 
 
 @router.get("/projects/{project_id}/stakeholders/{stakeholder_id}", response_model=Stakeholder)
@@ -199,13 +200,13 @@ def get_stakeholder(project_id: str, stakeholder_id: str, request: Request) -> d
 
 @router.patch("/projects/{project_id}/stakeholders/{stakeholder_id}", response_model=Stakeholder)
 def edit_stakeholder(project_id: str, stakeholder_id: str, payload: StakeholderEdit, request: Request) -> dict:
-    with transaction(request.app.state.settings.database, write=True) as connection:
-        return dict(projects.edit_stakeholder(
+    with write_transaction(request) as (connection, write):
+        return write.capture(dict(projects.edit_stakeholder(
             connection, project_id, stakeholder_id, payload.revision, payload.changes()
-        ))
+        )))
 
 
 @router.post("/projects/{project_id}/stakeholders/{stakeholder_id}/archive", response_model=Stakeholder)
 def archive_stakeholder(project_id: str, stakeholder_id: str, payload: RevisionInput, request: Request) -> dict:
-    with transaction(request.app.state.settings.database, write=True) as connection:
-        return dict(projects.archive_stakeholder(connection, project_id, stakeholder_id, payload.revision))
+    with write_transaction(request) as (connection, write):
+        return write.capture(dict(projects.archive_stakeholder(connection, project_id, stakeholder_id, payload.revision)))

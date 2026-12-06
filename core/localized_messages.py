@@ -6,6 +6,10 @@ from core.localization import DEFAULT_LOCALE, Locale
 
 _LOGGER = logging.getLogger(__name__)
 _CHINESE_MESSAGES = {
+    "This write identity belongs to a different request.": "此写入标识已关联其他请求。",
+    "The write outcome is still unresolved.": "这次写入的结果仍待确认。",
+    "This write was already committed.": "这次写入已经提交。",
+    "Write operation not found": "未找到写入操作。",
     "A local system operation failed": "本地系统操作失败。",
     "A step can have at most 10 references of each type.": "每种类型的引用在同一步骤中最多可添加 10 条。",
     "All line currencies must match the scenario currency": "所有明细的币种必须与测算情景的币种一致。",

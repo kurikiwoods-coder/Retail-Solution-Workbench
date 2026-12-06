@@ -119,6 +119,8 @@ Value scenarios compare costs and benefits over a common horizon. The applicatio
 
 The diagram follows a normal project-scoped JSON write. After the HTTP policy and request validation, the route calls a domain service that validates the project and record references before persisting the change.
 
+When the request carries a write operation identity, the final receipt commits in the same transaction as the business change. The receipt can confirm the outcome after an interrupted response.
+
 <span class="themed-diagram">
   <a href="/Retail-Solution-Workbench/diagrams/api-request.svg"><img src="/Retail-Solution-Workbench/diagrams/api-request.svg" alt="The React interface submits JSON to FastAPI, which calls a domain service to persist the project record in SQLite" loading="lazy"></a>
   <a href="/Retail-Solution-Workbench/diagrams/api-request-dark.svg"><img src="/Retail-Solution-Workbench/diagrams/api-request-dark.svg" alt="The React interface submits JSON to FastAPI, which calls a domain service to persist the project record in SQLite" loading="lazy"></a>

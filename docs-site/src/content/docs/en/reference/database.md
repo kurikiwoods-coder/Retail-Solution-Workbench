@@ -3,7 +3,7 @@ title: Database schema
 description: Migrated SQLite data dictionary, declared relationships, and recovery mechanics.
 ---
 
-Workbench uses one private SQLite file named `workbench.sqlite3`. The migrated schema is version 15 with SQLite application ID `0x52535742`.
+Workbench uses one private SQLite file named `workbench.sqlite3`. The migrated schema is version 16 with SQLite application ID `0x52535742`.
 The [generated schema catalog](/Retail-Solution-Workbench/reference-files/sqlite-schema.json) contains column types, declared nullability, defaults, ordered primary keys, foreign-key column pairs and actions, index metadata, and the source SQL of stored schema objects.
 The catalog is generated from an empty temporary database initialized through the real migration runner.
 
@@ -55,6 +55,7 @@ Use the application and CLI for the stored data lifecycle.
 | `trace_edges` | table | `project_id`, `id` | `projects`, `requirement_revisions` |
 | `trace_exports` | table | `project_id`, `id` | `projects` |
 | `trace_requirement_state` | view | — | — |
+| `write_operations` | table | `id` | — |
 
 ## Entity relationship diagram
 
@@ -75,6 +76,7 @@ The schema catalog supplies foreign-key actions and DDL. Views and FTS shadow ta
 - Fit-Gap review history has a unique sequence and unique successor per predecessor. Triggers reject updates and deletes to review rows. Trace edges carry explicit source and target requirement revisions and reject a self-reference.
 - Search indexes knowledge chunks in the FTS5 virtual table `knowledge_fts` using the `unicode61` tokenizer. Application SQL writes the FTS row with the chunk row ID and joins by that ID on retrieval. That association is implemented in code and does not appear as a declared foreign key.
 - Report and solution file tables store format, content and SHA-256 information. A solution proposal snapshot is valid JSON, pins the AS-IS and TO-BE revisions, and enforces different fields for draft and approved rows. Proposal and file triggers protect those stored records from in-place change.
+- Migration 0016 adds `write_operations`. A receipt records the operation UUID, request fingerprint, state and optional result identifier and revision. It does not store the request body or the full response. The final receipt and its application changes commit together. An operation that calls the provider can also have a committed `pending` receipt before that external call finishes.
 
 [Discovery migration](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/migrations/0004_discovery_and_maturity.sql) · [Revision heads](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/migrations/0008_revision_heads.sql) · [Review sequencing](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/migrations/0009_fit_gap_review_sequence.sql) · [Traceability](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/migrations/0010_traceability.sql) · [FTS](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/migrations/0012_knowledge.sql) · [Knowledge storage](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/core/knowledge.py) · [Solution proposals](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/migrations/0015_solution_proposals.sql)
 
@@ -100,10 +102,11 @@ Later connections enable foreign keys normally. The generator checks schema vers
 - [`0013_knowledge_candidates.sql`](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/migrations/0013_knowledge_candidates.sql)
 - [`0014_processes.sql`](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/migrations/0014_processes.sql)
 - [`0015_solution_proposals.sql`](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/migrations/0015_solution_proposals.sql)
+- [`0016_write_operations.sql`](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/migrations/0016_write_operations.sql)
 
 ## Backup and restore
 
-The CLI takes a SQLite online snapshot, checks it, and writes the backup with a SHA-256 sidecar. Restore requires a new data directory.
+The CLI takes a SQLite online snapshot, checks it, and publishes the SHA-256 sidecar before the backup database. It refuses to overwrite either file. Restore requires a new data directory.
 It validates the sidecar and digest, checks the database, applies pending migrations, and checks it again before the restored file is published.
 The caller chooses when to switch the application to that restored directory.
 [Backup and restore implementation](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/core/backup.py)

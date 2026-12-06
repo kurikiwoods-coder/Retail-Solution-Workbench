@@ -25,6 +25,7 @@ import { ProjectDetailPage, projectSections } from './project-detail'
 import { ProjectsPage } from './projects'
 import { readErrorKey, type ReadErrorKey } from './request-errors'
 import { UnsavedChangesProvider, useUnsavedChanges } from './unsaved-changes'
+import { WriteRecoveryNotice } from './write-recovery'
 
 function readPathname() {
   return window.location.pathname.replace(/\/$/, '') || '/'
@@ -179,7 +180,7 @@ export function App() {
   const [pathname, setPathname] = useState(readPathname)
   const position = useRef(historyPosition(window.history.state) ?? 0)
   const guard = useUnsavedChanges()
-  const { isDirty, request: requestNavigation } = guard
+  const { shouldGuardHistory, request: requestNavigation } = guard
   const [locale, setLocale] = useState(currentLocale)
   const [dark, setDark] = useState(readPreference('theme') === 'dark')
   const [sidebarOpen, setSidebarOpen] = useState(readPreference('sidebar') !== 'closed')
@@ -217,10 +218,12 @@ export function App() {
         })
         return
       }
-      if (target === approved || !isDirty()) {
+      if (target === approved || !shouldGuardHistory()) {
+        const focusDestination = target === approved
         approved = undefined
         position.current = target
         setPathname(readPathname())
+        if (focusDestination) requestAnimationFrame(() => document.getElementById('content')?.focus())
         return
       }
       if (target !== position.current) {
@@ -230,7 +233,7 @@ export function App() {
     }
     window.addEventListener('popstate', onHistory)
     return () => window.removeEventListener('popstate', onHistory)
-  }, [isDirty, requestNavigation])
+  }, [shouldGuardHistory, requestNavigation])
 
   useEffect(() => {
     const controller = new AbortController()
@@ -329,6 +332,7 @@ export function App() {
             messages={messages}
           />
           <main id="content" tabIndex={-1} className="workspace-content">
+            <WriteRecoveryNotice messages={messages} />
             {pathname === '/' && <Overview active={active} messages={messages} onNavigate={navigate} />}
             {pathname === '/customers' && <CustomersPage messages={messages} />}
             {pathname === '/projects' && (

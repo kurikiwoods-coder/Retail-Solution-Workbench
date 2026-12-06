@@ -36,6 +36,7 @@ The schema catalog supplies foreign-key actions and DDL. Views and FTS shadow ta
 - Fit-Gap review history has a unique sequence and unique successor per predecessor. Triggers reject updates and deletes to review rows. Trace edges carry explicit source and target requirement revisions and reject a self-reference.
 - Search indexes knowledge chunks in the FTS5 virtual table `knowledge_fts` using the `unicode61` tokenizer. Application SQL writes the FTS row with the chunk row ID and joins by that ID on retrieval. That association is implemented in code and does not appear as a declared foreign key.
 - Report and solution file tables store format, content and SHA-256 information. A solution proposal snapshot is valid JSON, pins the AS-IS and TO-BE revisions, and enforces different fields for draft and approved rows. Proposal and file triggers protect those stored records from in-place change.
+- Migration 0016 adds `write_operations`. A receipt records the operation UUID, request fingerprint, state and optional result identifier and revision. It does not store the request body or the full response. The final receipt and its application changes commit together. An operation that calls the provider can also have a committed `pending` receipt before that external call finishes.
 
 [Discovery migration](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/migrations/0004_discovery_and_maturity.sql) · [Revision heads](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/migrations/0008_revision_heads.sql) · [Review sequencing](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/migrations/0009_fit_gap_review_sequence.sql) · [Traceability](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/migrations/0010_traceability.sql) · [FTS](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/migrations/0012_knowledge.sql) · [Knowledge storage](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/core/knowledge.py) · [Solution proposals](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/migrations/0015_solution_proposals.sql)
 
@@ -50,7 +51,7 @@ Later connections enable foreign keys normally. The generator checks schema vers
 
 ## Backup and restore
 
-The CLI takes a SQLite online snapshot, checks it, and writes the backup with a SHA-256 sidecar. Restore requires a new data directory.
+The CLI takes a SQLite online snapshot, checks it, and publishes the SHA-256 sidecar before the backup database. It refuses to overwrite either file. Restore requires a new data directory.
 It validates the sidecar and digest, checks the database, applies pending migrations, and checks it again before the restored file is published.
 The caller chooses when to switch the application to that restored directory.
 [Backup and restore implementation](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/core/backup.py)

@@ -5,6 +5,7 @@ from pydantic import Field, StringConstraints
 
 from apps.api.projects import Input, Name, Page, RevisionInput, Text
 from core import scenarios
+from apps.api.write_operations import write_transaction
 from core.database import transaction
 
 router = APIRouter(prefix="/projects/{project_id}")
@@ -61,8 +62,8 @@ def list_scenarios(project_id: str, request: Request, page: Pagination) -> list[
 @router.post("/scenarios", status_code=status.HTTP_201_CREATED)
 def create_scenario(project_id: str, payload: ScenarioInput, request: Request) -> dict:
     try:
-        with transaction(request.app.state.settings.database, write=True) as connection:
-            return scenarios.create_scenario(connection, project_id, payload.model_dump())
+        with write_transaction(request) as (connection, write):
+            return write.capture(scenarios.create_scenario(connection, project_id, payload.model_dump()))
     except scenarios.InvalidScenario as exception:
         raise HTTPException(422, str(exception)) from exception
 
@@ -88,9 +89,9 @@ def get_scenario_revision(project_id: str, scenario_id: str, revision: PathRevis
 @router.post("/scenarios/{scenario_id}/revisions", status_code=status.HTTP_201_CREATED)
 def revise_scenario(project_id: str, scenario_id: str, payload: ScenarioRevisionInput, request: Request) -> dict:
     try:
-        with transaction(request.app.state.settings.database, write=True) as connection:
-            return scenarios.revise_scenario(
+        with write_transaction(request) as (connection, write):
+            return write.capture(scenarios.revise_scenario(
                 connection, project_id, scenario_id, payload.revision, payload.model_dump(exclude={"revision"}),
-            )
+            ))
     except scenarios.InvalidScenario as exception:
         raise HTTPException(422, str(exception)) from exception

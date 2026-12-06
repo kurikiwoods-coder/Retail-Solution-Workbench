@@ -15,7 +15,7 @@ $python = './.runtime/python/python.exe'
 & $python -B -m apps.api backup --data-dir ./workbench-data --destination ./backups/pilot.sqlite3
 ```
 
-Keep `pilot.sqlite3` and `pilot.sqlite3.sha256` together. The backup command uses SQLite's backup API, inspects the snapshot and calculates its digest. It refuses to publish over an existing backup or sidecar. The digest checks file integrity and does not establish who created the backup. Store both files with the same privacy controls as the original data. The snapshot contains uploaded knowledge attachments and stored artifact bytes in SQLite. Keep any source files or downloads stored elsewhere separately.
+Keep `pilot.sqlite3` and `pilot.sqlite3.sha256` together. The backup command uses SQLite's backup API, inspects the snapshot and calculates its digest. It publishes the sidecar before the database and refuses to overwrite either file. If an interruption leaves only the sidecar, choose a new filename on the next backup. The digest checks file integrity and does not establish who created the backup. Store both files with the same privacy controls as the original data. The snapshot contains uploaded knowledge attachments and stored artifact bytes in SQLite. Keep any source files or downloads stored elsewhere separately.
 
 ## Restore and inspect the copy
 

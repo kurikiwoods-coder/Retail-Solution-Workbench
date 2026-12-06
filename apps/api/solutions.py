@@ -7,6 +7,7 @@ from apps.api.discovery import MediumText, Pagination, Version
 from apps.api.localization import request_locale
 from apps.api.projects import Identifier, Input, Name
 from core import solutions
+from apps.api.write_operations import write_transaction
 from core.database import transaction
 from core.localization import ENGLISH_LOCALE
 
@@ -78,11 +79,12 @@ def list_proposals(project_id: str, request: Request, page: Pagination) -> list[
 
 @router.post("", status_code=status.HTTP_201_CREATED)
 def create_proposal(project_id: str, payload: ProposalInput, request: Request) -> dict:
-    with transaction(request.app.state.settings.database, write=True) as connection:
-        return solutions.create(
+    locale = request_locale(request, default=ENGLISH_LOCALE)
+    with write_transaction(request, variant=locale) as (connection, write):
+        return write.capture(solutions.create(
             connection, project_id, payload.model_dump(),
-            locale=request_locale(request, default=ENGLISH_LOCALE),
-        )
+            locale=locale,
+        ))
 
 
 @router.get("/{proposal_id}")
@@ -93,8 +95,8 @@ def get_proposal(project_id: str, proposal_id: str, request: Request) -> dict:
 
 @router.post("/{proposal_id}/approve", status_code=status.HTTP_201_CREATED)
 def approve_proposal(project_id: str, proposal_id: str, payload: ApprovalInput, request: Request) -> dict:
-    with transaction(request.app.state.settings.database, write=True) as connection:
-        return solutions.approve(connection, project_id, proposal_id, payload.reviewer, payload.rationale)
+    with write_transaction(request) as (connection, write):
+        return write.capture(solutions.approve(connection, project_id, proposal_id, payload.reviewer, payload.rationale))
 
 
 @router.get("/{proposal_id}/files/{format_name}")

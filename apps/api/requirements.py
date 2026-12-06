@@ -6,6 +6,7 @@ from pydantic import Field, StrictBool
 from apps.api.discovery import Dimension, MediumText, Pagination, Version
 from apps.api.projects import Identifier, Input, Name, RevisionInput, Text
 from core import fit_gap, requirements
+from apps.api.write_operations import write_transaction
 from core.database import transaction
 
 router = APIRouter(prefix="/projects/{project_id}")
@@ -67,8 +68,8 @@ def list_requirements(project_id: str, request: Request, page: Pagination) -> li
 
 @router.post("/requirements", status_code=status.HTTP_201_CREATED)
 def create_requirement(project_id: str, payload: RequirementInput, request: Request) -> dict:
-    with transaction(request.app.state.settings.database, write=True) as connection:
-        return requirements.create_requirement(connection, project_id, payload.model_dump())
+    with write_transaction(request) as (connection, write):
+        return write.capture(requirements.create_requirement(connection, project_id, payload.model_dump()))
 
 
 @router.get("/requirements/{requirement_id}")
@@ -85,10 +86,10 @@ def list_requirement_revisions(project_id: str, requirement_id: str, request: Re
 
 @router.post("/requirements/{requirement_id}/revisions", status_code=status.HTTP_201_CREATED)
 def revise_requirement(project_id: str, requirement_id: str, payload: RequirementRevisionInput, request: Request) -> dict:
-    with transaction(request.app.state.settings.database, write=True) as connection:
-        return requirements.revise_requirement(
+    with write_transaction(request) as (connection, write):
+        return write.capture(requirements.revise_requirement(
             connection, project_id, requirement_id, payload.revision, payload.model_dump(exclude={"revision"}),
-        )
+        ))
 
 
 @router.get("/capabilities")
@@ -99,8 +100,8 @@ def list_capabilities(project_id: str, request: Request, page: Pagination) -> li
 
 @router.post("/capabilities", status_code=status.HTTP_201_CREATED)
 def create_capability(project_id: str, payload: CapabilityInput, request: Request) -> dict:
-    with transaction(request.app.state.settings.database, write=True) as connection:
-        return requirements.create_capability(connection, project_id, payload.model_dump())
+    with write_transaction(request) as (connection, write):
+        return write.capture(requirements.create_capability(connection, project_id, payload.model_dump()))
 
 
 @router.get("/capabilities/{capability_id}")
@@ -117,10 +118,10 @@ def list_capability_revisions(project_id: str, capability_id: str, request: Requ
 
 @router.post("/capabilities/{capability_id}/revisions", status_code=status.HTTP_201_CREATED)
 def revise_capability(project_id: str, capability_id: str, payload: CapabilityRevisionInput, request: Request) -> dict:
-    with transaction(request.app.state.settings.database, write=True) as connection:
-        return requirements.revise_capability(
+    with write_transaction(request) as (connection, write):
+        return write.capture(requirements.revise_capability(
             connection, project_id, capability_id, payload.revision, payload.model_dump(exclude={"revision"}),
-        )
+        ))
 
 
 @router.get("/requirements/{requirement_id}/candidates")
@@ -134,14 +135,14 @@ def list_candidates(
 
 @router.post("/requirements/{requirement_id}/candidates", status_code=status.HTTP_201_CREATED)
 def create_candidate(project_id: str, requirement_id: str, payload: CandidateInput, request: Request) -> dict:
-    with transaction(request.app.state.settings.database, write=True) as connection:
-        return fit_gap.create_candidate(connection, project_id, requirement_id, payload.model_dump())
+    with write_transaction(request) as (connection, write):
+        return write.capture(fit_gap.create_candidate(connection, project_id, requirement_id, payload.model_dump()))
 
 
 @router.post("/requirements/{requirement_id}/candidates/suggest")
 def suggest_candidates(project_id: str, requirement_id: str, payload: RevisionInput, request: Request) -> list[dict]:
-    with transaction(request.app.state.settings.database, write=True) as connection:
-        return fit_gap.suggest_candidates(connection, project_id, requirement_id, payload.revision)
+    with write_transaction(request) as (connection, write):
+        return write.capture(fit_gap.suggest_candidates(connection, project_id, requirement_id, payload.revision))
 
 
 @router.get("/requirements/{requirement_id}/reviews")
@@ -152,8 +153,8 @@ def list_reviews(project_id: str, requirement_id: str, request: Request, page: P
 
 @router.post("/requirements/{requirement_id}/reviews", status_code=status.HTTP_201_CREATED)
 def create_review(project_id: str, requirement_id: str, payload: ReviewInput, request: Request) -> dict:
-    with transaction(request.app.state.settings.database, write=True) as connection:
-        return fit_gap.create_review(connection, project_id, requirement_id, payload.model_dump())
+    with write_transaction(request) as (connection, write):
+        return write.capture(fit_gap.create_review(connection, project_id, requirement_id, payload.model_dump()))
 
 
 @router.get("/fit-gap")

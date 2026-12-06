@@ -1,3 +1,4 @@
+from hashlib import sha256
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Path, Query, Request, status
@@ -7,6 +8,7 @@ from pydantic import StrictBool, StringConstraints, ValidationError
 from apps.api.discovery import Pagination
 from apps.api.projects import Identifier, Input, Name, RevisionInput
 from core import knowledge
+from apps.api.write_operations import write_transaction
 from core.database import transaction
 
 
@@ -33,9 +35,12 @@ async def _read_upload(request, model):
             raise HTTPException(413, "Upload a document no larger than 2 MiB.")
         body.extend(chunk)
     try:
-        return model.model_validate_json(body)
+        payload = model.model_validate_json(body)
     except ValidationError:
         raise RequestValidationError([]) from None
+    if "write-operation-id" in request.headers:
+        request.state.write_body_digest = sha256(body).hexdigest()
+    return payload
 
 
 async def _document_payload(request: Request) -> DocumentInput:
@@ -54,8 +59,8 @@ def list_documents(project_id: Identifier, request: Request, page: Pagination) -
 
 @router.post("/documents", status_code=status.HTTP_201_CREATED)
 def create_document(project_id: Identifier, payload: Annotated[DocumentInput, Depends(_document_payload)], request: Request) -> dict:
-    with transaction(request.app.state.settings.database, write=True) as connection:
-        return knowledge.create_document(connection, project_id, payload.model_dump())
+    with write_transaction(request) as (connection, write):
+        return write.capture(knowledge.create_document(connection, project_id, payload.model_dump()))
 
 
 @router.get("/documents/{source_id}/revisions")
@@ -69,16 +74,16 @@ def revise_document(
     project_id: Identifier, source_id: Identifier, request: Request,
     payload: Annotated[DocumentRevisionInput, Depends(_revision_payload)],
 ) -> dict:
-    with transaction(request.app.state.settings.database, write=True) as connection:
-        return knowledge.revise_document(
+    with write_transaction(request) as (connection, write):
+        return write.capture(knowledge.revise_document(
             connection, project_id, source_id, payload.revision, payload.model_dump(exclude={"revision"}),
-        )
+        ))
 
 
 @router.post("/documents/{source_id}/archive")
 def archive_document(project_id: Identifier, source_id: Identifier, payload: RevisionInput, request: Request) -> dict:
-    with transaction(request.app.state.settings.database, write=True) as connection:
-        return knowledge.archive_document(connection, project_id, source_id, payload.revision)
+    with write_transaction(request) as (connection, write):
+        return write.capture(knowledge.archive_document(connection, project_id, source_id, payload.revision))
 
 
 @router.get("/search")
@@ -93,5 +98,5 @@ def search(
 
 @router.post("/citations/{chunk_id}/evidence", status_code=status.HTTP_201_CREATED)
 def create_evidence(project_id: Identifier, chunk_id: ChunkId, payload: Input, request: Request) -> dict:
-    with transaction(request.app.state.settings.database, write=True) as connection:
-        return knowledge.create_evidence(connection, project_id, chunk_id)
+    with write_transaction(request) as (connection, write):
+        return write.capture(knowledge.create_evidence(connection, project_id, chunk_id))

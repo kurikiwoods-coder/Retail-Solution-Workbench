@@ -3,6 +3,7 @@ from fastapi import APIRouter, Request, Response, status
 from apps.api.discovery import Pagination
 from apps.api.projects import Input
 from core import trace_exports
+from apps.api.write_operations import write_transaction
 from core.database import transaction
 
 
@@ -17,8 +18,8 @@ def list_exports(project_id: str, request: Request, page: Pagination) -> list[di
 
 @router.post("", status_code=status.HTTP_201_CREATED)
 def create_export(project_id: str, payload: Input, request: Request) -> dict:
-    with transaction(request.app.state.settings.database, write=True) as connection:
-        return trace_exports.create_export(connection, project_id)
+    with write_transaction(request) as (connection, write):
+        return write.capture(trace_exports.create_export(connection, project_id))
 
 
 @router.get("/{export_id}/file")

@@ -7,6 +7,14 @@ description: Create and scope projects, record evidence, review requirements, an
 
 Open **Projects** and select **New project**. Enter a name and create the record. Select **Open project**, then **Edit project** to configure its customer, scope, exclusions, store count, systems and assumptions. Add stakeholders from the project detail. Archived records can be reviewed with **Show archived** where offered by the directory. Always check the active project before making changes.
 
+## Check the save result
+
+Edits stay in the current form until submitted. If the Workbench shows a save in progress when you leave, the submitted write may still complete. After discarding the local draft, check the affected record before deciding whether to submit again. The browser may use its own warning text when you reload, close the tab or leave the site.
+
+If **Check unconfirmed saves** appears, select **Check result** to inspect the write receipt. Once the Workbench confirms the save, refresh the affected record or list to see the result, then select **Result reviewed**.
+
+If project creation did not return a result, use **Check and recover project creation** in Projects. If the request needs recovery, re-enter the original name to check the same creation attempt.
+
 ## Score retail maturity
 
 In **Discovery**, record the source and an evidence item that names a locator against a source revision. In **Maturity assessment**, select the rubric version and save an assessment with answers and evidence. Use **Unknown** for applicable items with insufficient evidence and **Not applicable** for excluded items. Review the coverage alongside the score. A rubric revision records new questions or weights for subsequent work while earlier assessments retain their rubric references.

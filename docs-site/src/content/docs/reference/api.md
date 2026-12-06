@@ -3,7 +3,7 @@ title: API 参考
 description: FastAPI 路由、请求与响应模式、本机回环 HTTP 行为。
 ---
 
-应用在 `/api/v1` 下注册 89 项操作。默认地址为 `http://127.0.0.1:8765`。
+应用在 `/api/v1` 下注册 90 项操作。默认地址为 `http://127.0.0.1:8765`。
 [OpenAPI 3.1 JSON](/Retail-Solution-Workbench/reference-files/openapi.json)由实际 FastAPI 应用离线生成。已安装应用不提供 OpenAPI、Swagger UI 或 ReDoc 路由。
 
 ## 调用本地 API
@@ -40,6 +40,16 @@ OpenAPI 下载列出已注册路由的类型、参数、状态和模式信息。
 创建报告草稿或提案草稿时，可以设置 `Accept-Language: zh-CN` 或 `Accept-Language: en-US`，指定系统生成的标题和标签使用的语言。没有可用的语言偏好时，草稿沿用旧版的英文默认值。审批沿用草稿语言。下载返回相应版本已保存的字节。
 
 中文报告 CSV 含 UTF-8 字节顺序标记（BOM）。两种语言的 CSV 表头均为 `section,field,value`。用户填写的说明及引用的来源摘录等输入保留原文。
+
+## 写入回执
+
+POST 和 PATCH 路由接受可选的 `Write-Operation-ID` 标头，其值为 UUIDv4。服务端将该标识绑定到 HTTP 方法、路径、原始请求体和影响操作的实际设置。适用的设置包括所选的报告或提案草稿语言、提供方语言和旧版项目创建 ID。
+
+响应丢失时，可用 `GET /api/v1/write-operations/{operation_id}` 确认结果。存在回执时返回 `state`、`resource_id` 和 `revision`，后两个字段可以为 null。找不到回执时返回 404。首次查询返回 404 时，原请求仍可能在处理中。
+
+再次发送相同标识和请求时，已提交的写入返回 HTTP 409 和 `operation_committed`，结果未定的提供方请求返回 HTTP 409 和 `operation_pending`。将该标识用于不同请求时返回 HTTP 409 和 `operation_conflict`。决定后续操作前先检查回执和当前记录。结果未定的提供方请求无法安全地使用同一标识重发。
+
+[写入回执处理函数](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/apps/api/write_operations.py)
 
 ## 错误
 
@@ -159,3 +169,4 @@ OpenAPI 下载列出已注册路由的类型、参数、状态和模式信息。
 | `POST` | `/api/v1/projects/{project_id}/traceability/exports` | 201 | [`create_export`](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/apps/api/trace_exports.py) |
 | `GET` | `/api/v1/projects/{project_id}/traceability/exports/{export_id}/file` | 200 | [`get_file`](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/apps/api/trace_exports.py) |
 | `GET` | `/api/v1/projects/{project_id}/traceability/impact/{requirement_id}` | 200 | [`change_impact`](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/apps/api/traceability.py) |
+| `GET` | `/api/v1/write-operations/{operation_id}` | 200 | [`get_write_operation`](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/apps/api/write_operations.py) |

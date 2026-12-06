@@ -20,12 +20,14 @@ export type WriteErrorKey =
   | 'recordWriteUncertain'
   | 'recordWritePending'
   | 'recordWriteCancelled'
+  | 'recordWriteStorageFailed'
   | 'recordSaveFailed'
 
 export function writeErrorKey(error: unknown): WriteErrorKey {
   if (!(error instanceof ApiError)) return 'recordSaveFailed'
   if (error.writeOutcomeUnknown) return 'recordWriteUncertain'
   if (error.kind === 'write-pending') return 'recordWritePending'
+  if (error.kind === 'write-storage') return 'recordWriteStorageFailed'
   if (error.kind === 'cancelled') return 'recordWriteCancelled'
   if (error.status === 409) return 'recordConflict'
   if (error.status === 422) return 'recordInvalid'
