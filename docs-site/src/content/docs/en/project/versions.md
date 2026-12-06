@@ -5,12 +5,12 @@ description: Compare the previous source with the 08J bilingual preview and see 
 
 ## Pick an edition
 
-Choose 08J for a new bilingual retail presales evaluation. If you need the earlier environment, keep your existing installation and data directory. The Original Edition source package was rebuilt from the historical public commit `4b05ecd54c0f2` for an independent installation of that edition. The public attachment is pending publication.
+Choose 08J for a new bilingual retail presales evaluation. If you need the earlier environment, keep your existing installation and data directory. The Original Edition source package was rebuilt from the historical public commit `4b05ecd54c0f2` for an independent installation of that edition.
 
 | Topic | Previous public source | 08J bilingual preview |
 | --- | --- | --- |
 | Source | `4b05ecd54c0f2` | `d918efde0910`, branch `feature/08j-bilingual-erp` |
-| Package | Verified source archive of the historical edition. Public attachment pending | Verified Windows source archive. Public attachment pending |
+| Package | Verified source archive of the historical edition | Verified Windows source archive of the bilingual edition |
 | Windows tools | Source pins CPython 3.14.10, SQLite 3.54.1, Node.js 24.23.0 and pnpm 12.23.0 | Installation verified the same pinned runtimes |
 | UI language | English default, Simplified Chinese switch and saved browser preference | Simplified Chinese default for fresh preferences and expanded localization across business workflows |
 | Questionnaire | Versioned rubric, scoring and coverage | Bilingual system-managed questionnaire labels. Historical rubric revision and user-entered evidence are preserved |

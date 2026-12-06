@@ -8,11 +8,13 @@ description: 比较历史版与 08J 双语源码包，校验 ZIP，并隔离两�
 <div class="feature-grid">
   <section>
     <h3>原版</h3>
-    <p>适合了解 08J 之前的工作流程。源码 ZIP 基于已核验的 GitHub <code>main</code> 修订 <code>4b05ecd54c0f2</code> 重新构建。公开下载待发布审批。</p>
+    <p>适合了解 08J 之前的工作流程。源码 ZIP 基于已核验的 GitHub <code>main</code> 修订 <code>4b05ecd54c0f2</code> 重新构建。</p>
+    <p><a href="https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/releases/download/r8-public-preview-2026-12-06/Retail-Solution-Workbench-Original-4b05ecd.zip">下载原版 ZIP</a></p>
   </section>
   <section>
     <h3>08J 双语版</h3>
-    <p>适合希望用英文或简体中文进行本地评估的用户。源码 ZIP 基于冻结的 08J 修订 <code>d918efde0910</code> 构建。公开下载待发布审批。</p>
+    <p>适合希望用英文或简体中文进行本地评估的用户。源码 ZIP 基于冻结的 08J 修订 <code>d918efde0910</code> 构建。</p>
+    <p><a href="https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/releases/download/r8-public-preview-2026-12-06/Retail-Solution-Workbench-08J-Bilingual-d918efd.zip">下载 08J 双语版 ZIP</a></p>
   </section>
 </div>
 

@@ -10,8 +10,8 @@
 
 ## 下载
 
-- [**原版**](docs-site/src/content/docs/start/downloads.md) · 由已核验的 GitHub `main` 提交 `4b05ecd` 重建。历史 ZIP 的字节身份仍未核实。
-- [**08J 双语版**](docs-site/src/content/docs/project/versions.md) · 基于已核验的 `d918efd` 构建，适合用简体中文或英文评估。
+- [**下载原版 ZIP**](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/releases/download/r8-public-preview-2026-12-06/Retail-Solution-Workbench-Original-4b05ecd.zip) · 由已核验的 GitHub `main` 提交 `4b05ecd` 重建。历史 ZIP 的字节身份仍未核实。
+- [**下载 08J 双语版 ZIP**](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/releases/download/r8-public-preview-2026-12-06/Retail-Solution-Workbench-08J-Bilingual-d918efd.zip) · 基于已核验的 `d918efd` 构建，适合用简体中文或英文评估。
 
 [下载中心](docs-site/src/content/docs/start/downloads.md) · [版本对照](docs-site/src/content/docs/project/versions.md) · [Windows 安装](docs-site/src/content/docs/start/installation.md) · [GitHub Releases](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/releases)
 

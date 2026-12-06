@@ -8,11 +8,13 @@ description: Compare the historical edition and the 08J bilingual source package
 <div class="feature-grid">
   <section>
     <h3>Original Edition</h3>
-    <p>For exploring the pre-08J workflow. This source ZIP is rebuilt from the verified GitHub <code>main</code> revision <code>4b05ecd54c0f2</code>. Public download is pending release approval.</p>
+    <p>For exploring the pre-08J workflow. This source ZIP is rebuilt from the verified GitHub <code>main</code> revision <code>4b05ecd54c0f2</code>.</p>
+    <p><a href="https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/releases/download/r8-public-preview-2026-12-06/Retail-Solution-Workbench-Original-4b05ecd.zip">Download Original Edition ZIP</a></p>
   </section>
   <section>
     <h3>08J Bilingual Edition</h3>
-    <p>For new local evaluations in English or Simplified Chinese. This source ZIP is built from the frozen 08J revision <code>d918efde0910</code>. Public download is pending release approval.</p>
+    <p>For new local evaluations in English or Simplified Chinese. This source ZIP is built from the frozen 08J revision <code>d918efde0910</code>.</p>
+    <p><a href="https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/releases/download/r8-public-preview-2026-12-06/Retail-Solution-Workbench-08J-Bilingual-d918efd.zip">Download 08J Bilingual Edition ZIP</a></p>
   </section>
 </div>
 

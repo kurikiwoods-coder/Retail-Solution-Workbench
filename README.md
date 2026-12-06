@@ -10,8 +10,8 @@ An open-source workbench for retail ERP presales and solution design. Connect st
 
 ## Downloads
 
-- [**Original Edition**](docs-site/src/content/docs/en/start/downloads.md) · Rebuilt from verified GitHub `main` at `4b05ecd`. Historical ZIP identity is unverified.
-- [**08J Bilingual Edition**](docs-site/src/content/docs/en/project/versions.md) · Built from verified `d918efd` for English and Simplified Chinese evaluations.
+- [**Download Original Edition ZIP**](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/releases/download/r8-public-preview-2026-12-06/Retail-Solution-Workbench-Original-4b05ecd.zip) · Rebuilt from verified GitHub `main` at `4b05ecd`. Historical ZIP identity is unverified.
+- [**Download 08J Bilingual Edition ZIP**](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/releases/download/r8-public-preview-2026-12-06/Retail-Solution-Workbench-08J-Bilingual-d918efd.zip) · Built from verified `d918efd` for English and Simplified Chinese evaluations.
 
 [Download Center](docs-site/src/content/docs/en/start/downloads.md) · [Version Comparison](docs-site/src/content/docs/en/project/versions.md) · [Windows Installation](docs-site/src/content/docs/en/start/installation.md) · [GitHub Releases](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/releases)
 
