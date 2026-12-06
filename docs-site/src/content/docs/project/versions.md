@@ -5,12 +5,12 @@ description: 对比旧版公开源码与 08J 双语预览，了解已经核实�
 
 ## 选择版本
 
-有新双语评估需求时选择 08J。若需继续使用旧版，请保留现有安装和数据目录。原版源码包由历史公开提交 `4b05ecd54c0f2` 重新生成，供独立安装旧版。
+有新双语评估需求时选择 08J。若需继续使用旧版，请保留现有安装和数据目录。R8 历史归档分别来自原版提交 `4b05ecd54c0f2` 和 08J 提交 `d918efde0910`。
 
-| 项目 | 旧版公开源码 | 08J 双语预览 |
+| 项目 | 原版 | 08J 双语版 |
 | --- | --- | --- |
-| 源码 | `4b05ecd54c0f2` | `d918efde0910`，分支 `feature/08j-bilingual-erp` |
-| 安装包 | 已核验的历史版本源码归档 | 已核验的 Windows 双语版源码归档 |
+| 当前下载包源码 | [`07297ba434b3`](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/tree/07297ba434b305187d78757ab0103bf2b49e9de5)，分支 `main` | [`2b268ec0b51b`](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/tree/2b268ec0b51be822f051a778af0fc3104982cd29)，分支 `feature/08j-bilingual-erp` |
+| 安装包 | 已核验的 Windows 原版源码归档 | 已核验的 Windows 08J 双语版源码归档 |
 | Windows 工具 | 源码锁定 CPython 3.14.10、SQLite 3.54.1、Node.js 24.23.0 和 pnpm 12.23.0 | 安装已核验相同的运行时锁定版本 |
 | 界面语言 | 默认英文，可切换简体中文并保存在浏览器 | 新偏好默认为简体中文，业务流程的本地化覆盖更广 |
 | 问卷 | 题库版本、评分与覆盖率 | 系统管理的问卷文本双语展示，保留历史题库修订及用户录入的证据 |

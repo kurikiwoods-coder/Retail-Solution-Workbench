@@ -222,10 +222,13 @@
         "tests/test_m08_solutions.py"
       ],
       "diagrams": [],
-      "artifacts": [],
+      "artifacts": [
+        "docs-site/public/product/retailforge/backup-recovery.webp"
+      ],
       "dependsOn": [
         "start/installation",
-        "guides/recovery"
+        "guides/recovery",
+        "project/versions"
       ],
       "verification": "VERIFIED",
       "publication": "PUBLIC_PREVIEW"
@@ -1025,10 +1028,13 @@
         "tests/test_m08_solutions.py"
       ],
       "diagrams": [],
-      "artifacts": [],
+      "artifacts": [
+        "docs-site/public/product/retailforge/backup-recovery.webp"
+      ],
       "dependsOn": [
         "en/start/installation",
-        "en/guides/recovery"
+        "en/guides/recovery",
+        "en/project/versions"
       ],
       "verification": "VERIFIED",
       "publication": "PUBLIC_PREVIEW"

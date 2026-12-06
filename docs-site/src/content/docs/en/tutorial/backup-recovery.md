@@ -41,4 +41,8 @@ The copied SQLite database includes the uploaded document, its index and any sto
 
 The backup and restore checks should show both `integrity` and `foreign_keys` as `ok`. Open [the restored app](http://127.0.0.1:8766/), select **Recovery drill**, and repeat the **Knowledge** search for `stockroom`. Check the document title, text and revision match. Stop the server after the exercise. For the shorter operational checklist, see [Back up and restore data](../../guides/recovery/).
 
+<img src="../../../product/retailforge/backup-recovery.webp" alt="A synthetic receiving project listed in the restored 08J workspace" width="1360" height="907" loading="lazy">
+
+The capture shows a separate Original-to-08J migration check with synthetic data. See the [edition comparison](../../project/versions/) for the verified compatibility limits.
+
 Verification: [attachment storage migration](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/migrations/0012_knowledge.sql) · [backup and restore implementation](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/core/backup.py).

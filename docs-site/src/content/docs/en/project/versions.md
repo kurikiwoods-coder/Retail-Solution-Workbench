@@ -5,12 +5,12 @@ description: Compare the previous source with the 08J bilingual preview and see 
 
 ## Pick an edition
 
-Choose 08J for a new bilingual retail presales evaluation. If you need the earlier environment, keep your existing installation and data directory. The Original Edition source package was rebuilt from the historical public commit `4b05ecd54c0f2` for an independent installation of that edition.
+Choose 08J for a new bilingual retail presales evaluation. If you need the earlier environment, keep your existing installation and data directory. The historical R8 archives were built from Original commit `4b05ecd54c0f2` and 08J commit `d918efde0910`.
 
-| Topic | Previous public source | 08J bilingual preview |
+| Topic | Original Edition | 08J Bilingual Edition |
 | --- | --- | --- |
-| Source | `4b05ecd54c0f2` | `d918efde0910`, branch `feature/08j-bilingual-erp` |
-| Package | Verified source archive of the historical edition | Verified Windows source archive of the bilingual edition |
+| Source of the current package | [`07297ba434b3`](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/tree/07297ba434b305187d78757ab0103bf2b49e9de5), branch `main` | [`2b268ec0b51b`](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/tree/2b268ec0b51be822f051a778af0fc3104982cd29), branch `feature/08j-bilingual-erp` |
+| Package | Verified Windows source archive of the Original Edition | Verified Windows source archive of the 08J Bilingual Edition |
 | Windows tools | Source pins CPython 3.14.10, SQLite 3.54.1, Node.js 24.23.0 and pnpm 12.23.0 | Installation verified the same pinned runtimes |
 | UI language | English default, Simplified Chinese switch and saved browser preference | Simplified Chinese default for fresh preferences and expanded localization across business workflows |
 | Questionnaire | Versioned rubric, scoring and coverage | Bilingual system-managed questionnaire labels. Historical rubric revision and user-entered evidence are preserved |

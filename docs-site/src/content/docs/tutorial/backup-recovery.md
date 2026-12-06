@@ -41,4 +41,8 @@ SQLite 副本包含上传文档、索引及已保存的版本化导出原始字�
 
 备份和恢复验证的 `integrity` 与 `foreign_keys` 都应显示 `ok`。[打开恢复后的应用](http://127.0.0.1:8766/)，选择 **Recovery drill**，在**知识库**中重新搜索 `stockroom`。对照文档标题、文本与版本。练习完成后停止服务。日常操作可参考[备份和恢复数据](../../guides/recovery/)。
 
+<img src="../../product/retailforge/backup-recovery.webp" alt="恢复后的 08J 工作区项目列表显示合成的收货项目" width="1360" height="907" loading="lazy">
+
+截图来自另一次使用合成数据的原版至 08J 迁移检查。已核验的兼容范围见[版本对照](../../project/versions/)。
+
 验证见[附件存储迁移](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/migrations/0012_knowledge.sql) · [备份和恢复实现](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/core/backup.py)。
