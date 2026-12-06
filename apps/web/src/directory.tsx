@@ -1,4 +1,4 @@
-import { useEffect, useId, useState, type FormEvent, type ReactNode } from 'react'
+import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
@@ -76,12 +76,14 @@ interface RecordDialogProps {
 export function RecordDialog({ title, description, submitLabel, messages, trigger, children, onSubmit }: RecordDialogProps) {
   const [open, setOpen] = useState(false)
   const [pending, setPending] = useState(false)
+  const submitting = useRef(false)
   const [error, setError] = useState<null | 'recordConflict' | 'recordInvalid' | 'recordSaveFailed'>(null)
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (pending) return
+    if (submitting.current) return
     const form = event.currentTarget
+    submitting.current = true
     setPending(true)
     setError(null)
     try {
@@ -93,12 +95,13 @@ export function RecordDialog({ title, description, submitLabel, messages, trigge
       else if (status === 422) setError('recordInvalid')
       else setError('recordSaveFailed')
     } finally {
+      submitting.current = false
       setPending(false)
     }
   }
 
   return (
-    <Dialog open={open} onOpenChange={(next) => { if (!pending) { setError(null); setOpen(next) } }}>
+    <Dialog open={open} onOpenChange={(next) => { if (!submitting.current) { setError(null); setOpen(next) } }}>
       <DialogTrigger asChild>{trigger}</DialogTrigger>
       <DialogContent showCloseButton={false} className="record-dialog">
         <DialogHeader>

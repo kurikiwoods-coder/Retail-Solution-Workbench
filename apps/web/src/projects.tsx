@@ -1,4 +1,4 @@
-import { useState, type FormEvent, type MouseEvent } from 'react'
+import { useRef, useState, type FormEvent, type MouseEvent } from 'react'
 import { FolderOpen, Plus, Search } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
@@ -28,10 +28,11 @@ function ProjectForm({ messages, onCreate, disabled }: ProjectFormProps) {
   const [open, setOpen] = useState(false)
   const [name, setName] = useState('')
   const [pending, setPending] = useState(false)
+  const submitting = useRef(false)
   const [error, setError] = useState<'nameRequired' | 'failedToCreate' | null>(null)
 
   function updateOpen(next: boolean) {
-    if (pending) return
+    if (submitting.current) return
     setOpen(next)
     if (!next) {
       setName('')
@@ -41,12 +42,13 @@ function ProjectForm({ messages, onCreate, disabled }: ProjectFormProps) {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (pending) return
+    if (submitting.current) return
     const cleanedName = name.trim()
     if (!cleanedName) {
       setError('nameRequired')
       return
     }
+    submitting.current = true
     setError(null)
     setPending(true)
     try {
@@ -56,6 +58,7 @@ function ProjectForm({ messages, onCreate, disabled }: ProjectFormProps) {
     } catch {
       setError('failedToCreate')
     } finally {
+      submitting.current = false
       setPending(false)
     }
   }

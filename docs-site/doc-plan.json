@@ -116,7 +116,9 @@
         "core/solutions.py",
         "core/requirements.py",
         "docs/USER-GUIDE.zh-CN.md",
-        "core/maturity_text.json"
+        "core/maturity_text.json",
+        "apps/web/src/projects.tsx",
+        "apps/web/src/directory.tsx"
       ],
       "tests": [
         "tests/browser/m02.mjs",
@@ -128,7 +130,8 @@
         "tests/browser/m08-approval.mjs",
         "tests/browser/08j-content.mjs",
         "tests/browser/08j-locales.mjs",
-        "tests/browser/08jf-workflow.mjs"
+        "tests/browser/08jf-workflow.mjs",
+        "tests/browser/08jf-form-boundaries.mjs"
       ],
       "diagrams": [],
       "artifacts": [],
@@ -265,7 +268,9 @@
         "apps/web/src/knowledge-highlight.ts",
         "apps/web/src/app.tsx",
         "apps/web/src/components/ui/sidebar.tsx",
-        "apps/web/src/styles/workspace.css"
+        "apps/web/src/styles/workspace.css",
+        "apps/web/src/projects.tsx",
+        "apps/web/src/directory.tsx"
       ],
       "tests": [
         "tests/browser/m02.mjs",
@@ -278,7 +283,8 @@
         "tests/browser/08j-content.mjs",
         "tests/test_m07_provider.py",
         "tests/browser/08jf-accessibility.mjs",
-        "tests/browser/08jf-workflow.mjs"
+        "tests/browser/08jf-workflow.mjs",
+        "tests/browser/08jf-form-boundaries.mjs"
       ],
       "diagrams": [],
       "artifacts": [],
@@ -958,7 +964,9 @@
         "core/reports.py",
         "core/solutions.py",
         "core/requirements.py",
-        "core/maturity_text.json"
+        "core/maturity_text.json",
+        "apps/web/src/projects.tsx",
+        "apps/web/src/directory.tsx"
       ],
       "tests": [
         "tests/browser/m02.mjs",
@@ -970,7 +978,8 @@
         "tests/browser/m08-approval.mjs",
         "tests/browser/08j-content.mjs",
         "tests/browser/08j-locales.mjs",
-        "tests/browser/08jf-workflow.mjs"
+        "tests/browser/08jf-workflow.mjs",
+        "tests/browser/08jf-form-boundaries.mjs"
       ],
       "diagrams": [],
       "artifacts": [],
@@ -1106,7 +1115,9 @@
         "apps/web/src/knowledge-highlight.ts",
         "apps/web/src/app.tsx",
         "apps/web/src/components/ui/sidebar.tsx",
-        "apps/web/src/styles/workspace.css"
+        "apps/web/src/styles/workspace.css",
+        "apps/web/src/projects.tsx",
+        "apps/web/src/directory.tsx"
       ],
       "tests": [
         "tests/browser/m02.mjs",
@@ -1119,7 +1130,8 @@
         "tests/browser/08j-content.mjs",
         "tests/test_m07_provider.py",
         "tests/browser/08jf-accessibility.mjs",
-        "tests/browser/08jf-workflow.mjs"
+        "tests/browser/08jf-workflow.mjs",
+        "tests/browser/08jf-form-boundaries.mjs"
       ],
       "diagrams": [],
       "artifacts": [],
