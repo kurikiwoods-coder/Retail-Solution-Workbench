@@ -14,7 +14,9 @@ import {
   useSidebar,
 } from '@/components/ui/sidebar'
 import { createProject, listProjects, projectPath, type Project } from './api'
+import retailforgeIcon from './assets/retailforge-icon.svg'
 import { discoveryText } from './assessment-data'
+import { brand, productName } from './brand'
 import { fitGapText } from './fit-gap-data'
 import { valueText } from './value-data'
 import { CustomersPage } from './customers'
@@ -32,11 +34,12 @@ const pages = [
 
 interface NavigationProps {
   pathname: string
+  locale: Locale
   messages: Messages
   onNavigate: (event: MouseEvent<HTMLAnchorElement>) => void
 }
 
-function Navigation({ pathname, messages, onNavigate }: NavigationProps) {
+function Navigation({ pathname, locale, messages, onNavigate }: NavigationProps) {
   const { setOpenMobile, state, isMobile } = useSidebar()
   const collapsed = !isMobile && state === 'collapsed'
 
@@ -47,8 +50,13 @@ function Navigation({ pathname, messages, onNavigate }: NavigationProps) {
       mobileDescription={messages.mobileSidebarDescription}
     >
       <SidebarHeader className="brand">
-        <div className="brand-mark" aria-hidden="true"><LayoutGrid size={18} /></div>
-        {!collapsed && <span className="brand-name">{messages.product}</span>}
+        <img className="brand-mark" src={retailforgeIcon} alt="" width="32" height="32" />
+        {!collapsed && (
+          <div className="brand-lockup">
+            <span className="brand-name">{productName}</span>
+            <span className="brand-edition">{brand[locale].edition}</span>
+          </div>
+        )}
       </SidebarHeader>
       <SidebarContent className="px-2">
         <nav id="workspace-navigation" aria-label={messages.mainNavigation}>
@@ -138,16 +146,18 @@ function Toolbar({ projects, selectedId, onSelect, locale, onLocale, dark, onThe
 
 interface OverviewProps {
   active: Project | undefined
+  locale: Locale
   messages: Messages
   onNavigate: NavigationProps['onNavigate']
 }
 
-function Overview({ active, messages, onNavigate }: OverviewProps) {
+function Overview({ active, locale, messages, onNavigate }: OverviewProps) {
   return (
     <>
-      <div className="page-heading">
+      <div className="page-heading overview-heading">
         <h1>{messages.overviewTitle}</h1>
         <p>{messages.overviewIntro}</p>
+        <p className="brand-tagline">{brand[locale].tagline}</p>
       </div>
       <section className="surface overview-panel" aria-labelledby="overview-projects">
         <div className="overview-icon"><FolderOpen aria-hidden="true" /></div>
@@ -209,9 +219,9 @@ export function App() {
 
   useEffect(() => {
     document.documentElement.lang = locale
-    document.title = `${title} | ${messages.product}`
+    document.title = `${title} | ${productName} — ${brand[locale].edition}`
     writePreference('locale', locale)
-  }, [locale, messages.product, title])
+  }, [locale, title])
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', dark)
@@ -256,7 +266,7 @@ export function App() {
         writePreference('sidebar', open ? 'open' : 'closed')
         setSidebarOpen(open)
       }}>
-        <Navigation pathname={pathname} messages={messages} onNavigate={navigate} />
+        <Navigation pathname={pathname} locale={locale} messages={messages} onNavigate={navigate} />
         <SidebarInset className="workspace">
           <Toolbar
             projects={activeProjects}
@@ -272,7 +282,7 @@ export function App() {
             messages={messages}
           />
           <main id="content" tabIndex={-1} className="workspace-content">
-            {pathname === '/' && <Overview active={active} messages={messages} onNavigate={navigate} />}
+            {pathname === '/' && <Overview active={active} locale={locale} messages={messages} onNavigate={navigate} />}
             {pathname === '/customers' && <CustomersPage messages={messages} />}
             {pathname === '/projects' && (
               <ProjectsPage
