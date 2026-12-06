@@ -1,8 +1,20 @@
 from core.localization import ENGLISH_LOCALE
 
 
+_PRODUCT_NAME = "RetailForge Studio"
+
+
+def product_signature(locale):
+    edition = "08J Bilingual Edition" if locale == ENGLISH_LOCALE else "08J 双语版"
+    return f"{_PRODUCT_NAME} — {edition}"
+
+
+def report_title(locale):
+    name = product_signature(locale)
+    return f"{name} · Report" if locale == ENGLISH_LOCALE else f"{name} · 报告"
+
+
 _CHINESE = {
-    "Retail Solution Workbench report": "零售解决方案工作台报告",
     "Report version": "报告版本",
     "Project summary": "项目摘要",
     "Maturity scores and coverage": "成熟度评分与覆盖率",

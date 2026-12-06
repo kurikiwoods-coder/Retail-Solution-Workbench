@@ -3,6 +3,7 @@ import { readPreference } from './preferences'
 export const localeNames = { 'zh-CN': '简体中文', 'en-US': 'English' } as const
 export type Locale = keyof typeof localeNames
 export const defaultLocale: Locale = 'zh-CN'
+const productName = 'RetailForge Studio'
 
 export function resolveLocale(value: string): Locale {
   return value === 'en-US' ? value : defaultLocale
@@ -27,7 +28,9 @@ const english = {
   inDialogLanguage: 'Display language',
   close: 'Close',
   documentLanguage: 'Document language',
-  product: 'Retail Solution Workbench',
+  product: productName,
+  edition: '08J Bilingual Edition',
+  tagline: 'From Business Complexity to Engineered Solutions.',
   skip: 'Skip to main content',
   mainNavigation: 'Main navigation',
   sidebar: 'Toggle sidebar',
@@ -142,7 +145,9 @@ const chinese: Record<keyof typeof english, string> = {
   inDialogLanguage: '显示语言',
   close: '关闭',
   documentLanguage: '文档语言',
-  product: '零售数字化售前咨询工作台',
+  product: productName,
+  edition: '08J 双语版',
+  tagline: '从复杂业务到工程化解决方案。',
   skip: '跳到主要内容',
   mainNavigation: '主导航',
   sidebar: '切换侧栏',
