@@ -55,7 +55,7 @@ function Invoke-Pinned([string]$Executable, [string[]]$Arguments, [string]$Direc
         $value = [Environment]::GetEnvironmentVariable($name)
         if ($value) { $start.Environment[$name] = $value }
     }
-    foreach ($name in 'home','appdata','localappdata','temp') {
+    foreach ($name in 'home','appdata','localappdata') {
         New-Item -ItemType Directory -Force -Path (Join-Path $runtime $name) | Out-Null
     }
     $start.Environment['PATH'] = "$nodePath;$([Environment]::GetEnvironmentVariable('SystemRoot'))\System32"
@@ -63,8 +63,6 @@ function Invoke-Pinned([string]$Executable, [string[]]$Arguments, [string]$Direc
     $start.Environment['HOME'] = Join-Path $runtime 'home'
     $start.Environment['LOCALAPPDATA'] = Join-Path $runtime 'localappdata'
     $start.Environment['APPDATA'] = Join-Path $runtime 'appdata'
-    $start.Environment['TEMP'] = Join-Path $runtime 'temp'
-    $start.Environment['TMP'] = Join-Path $runtime 'temp'
     $start.Environment['PIP_CONFIG_FILE'] = 'NUL'
     $start.Environment['PIP_DISABLE_PIP_VERSION_CHECK'] = '1'
     $start.Environment['NPM_CONFIG_USERCONFIG'] = Join-Path $runtime 'home\.npmrc'
@@ -72,16 +70,26 @@ function Invoke-Pinned([string]$Executable, [string[]]$Arguments, [string]$Direc
     $start.Environment['NPM_CONFIG_REGISTRY'] = 'https://registry.npmjs.org/'
     $start.Environment['CI'] = 'true'
     foreach ($arg in $Arguments) { $start.ArgumentList.Add($arg) }
-    $process = [Diagnostics.Process]::Start($start)
+    $scratch = [IO.Directory]::CreateTempSubdirectory('rsw-')
     try {
-        $process.StandardInput.Close()
-        $output = $process.StandardOutput.ReadToEndAsync()
-        $errors = $process.StandardError.ReadToEndAsync()
-        $process.WaitForExit()
-        if ($output.Result) { Write-Host $output.Result.TrimEnd() }
-        if ($errors.Result) { Write-Host $errors.Result.TrimEnd() }
-        if ($process.ExitCode -ne 0) { throw "$([IO.Path]::GetFileName($Executable)) returned $($process.ExitCode)." }
-    } finally { $process.Dispose() }
+        $start.Environment['TEMP'] = $scratch.FullName
+        $start.Environment['TMP'] = $scratch.FullName
+        $process = [Diagnostics.Process]::Start($start)
+        try {
+            $process.StandardInput.Close()
+            $output = $process.StandardOutput.ReadToEndAsync()
+            $errors = $process.StandardError.ReadToEndAsync()
+            $process.WaitForExit()
+            if ($output.Result) { Write-Host $output.Result.TrimEnd() }
+            if ($errors.Result) { Write-Host $errors.Result.TrimEnd() }
+            if ($process.ExitCode -ne 0) { throw "$([IO.Path]::GetFileName($Executable)) returned $($process.ExitCode)." }
+        } finally { $process.Dispose() }
+    } finally {
+        $tempRoot = [IO.Path]::TrimEndingDirectorySeparator([IO.Path]::GetFullPath([IO.Path]::GetTempPath()))
+        if ($scratch.Parent.FullName -eq $tempRoot -and $scratch.Exists) {
+            Remove-Item -LiteralPath $scratch.FullName -Recurse -Force
+        }
+    }
 }
 
 $pythonZip = Get-VerifiedDownload $versions.python
