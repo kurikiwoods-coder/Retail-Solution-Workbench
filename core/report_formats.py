@@ -5,7 +5,7 @@ from html import escape
 from io import StringIO
 import re
 
-from core.export_text import option_label, translate
+from core.export_text import option_label, report_title, translate
 from core.localization import ENGLISH_LOCALE
 from core.maturity import localized_question, missing_rubric_dimensions
 
@@ -266,7 +266,7 @@ def _markdown_cell(value):
 
 def _markdown(sections, locale):
     tr = partial(translate, locale)
-    output = [f'# {tr("Retail Solution Workbench report")}']
+    output = [f"# {report_title(locale)}"]
     for name, rows in sections:
         output.extend((f"\n## {name}", "", f'| {tr("Field")} | {tr("Value")} |', "| --- | --- |"))
         output.extend(f"| {_markdown_cell(label)} | {_markdown_cell(value)} |" for label, value in rows)
@@ -274,7 +274,7 @@ def _markdown(sections, locale):
 
 
 def _html(sections, locale):
-    title = translate(locale, "Retail Solution Workbench report")
+    title = escape(report_title(locale))
     language = "en" if locale == ENGLISH_LOCALE else locale
     output = [f'<!doctype html><html lang="{language}"><meta charset="utf-8"><title>{title}</title>',
               "<style>body{margin:2rem auto;padding:0 1rem;max-width:75rem;font:16px system-ui;color:#182230}"

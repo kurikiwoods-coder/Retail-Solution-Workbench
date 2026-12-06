@@ -5,7 +5,7 @@ import re
 from xml.etree import ElementTree
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
-from core.export_text import option_label, process_kind, translate
+from core.export_text import option_label, process_kind, product_signature, translate
 from core.localization import ENGLISH_LOCALE
 
 
@@ -63,6 +63,7 @@ def _sections(metadata, snapshot, locale):
 
 def _html(metadata, snapshot, diagrams, locale):
     title = escape(metadata["title"])
+    signature = escape(product_signature(locale))
     language = "en" if locale == ENGLISH_LOCALE else locale
     sections = [
         f"<section><h2>{escape(heading)}</h2>" + "".join(f"<p>{escape(line)}</p>" for line in lines) + "</section>"
@@ -78,7 +79,7 @@ def _html(metadata, snapshot, diagrams, locale):
         '<style>body{margin:40px auto;max-width:800px;padding:0 20px;font:16px/1.55 system-ui;color:#152538}'
         'h1{line-height:1.15}h2{margin-top:2rem;color:#183f5f}p{overflow-wrap:anywhere}'
         '.diagram{overflow:auto;border:1px solid #d1dae3;padding:12px}svg{max-width:100%;height:auto}</style>'
-        '<main><h1>' + title + '</h1>' + "".join(sections) + '</main></html>'
+        '<main><p>' + signature + '</p><h1>' + title + '</h1>' + "".join(sections) + '</main></html>'
     )
     return html.encode("utf-8")
 
@@ -115,7 +116,7 @@ def _diagram_paragraph(diagram, description, number, relationship, locale):
 
 
 def _docx(metadata, snapshot, diagrams, locale):
-    paragraphs = [_paragraph(metadata["title"], "Title")]
+    paragraphs = [_paragraph(product_signature(locale)), _paragraph(metadata["title"], "Title")]
     for heading, lines in _sections(metadata, snapshot, locale):
         paragraphs.append(_paragraph(heading, "Heading1"))
         paragraphs.extend(_paragraph(line) for item in lines for line in item.splitlines() if line.strip())

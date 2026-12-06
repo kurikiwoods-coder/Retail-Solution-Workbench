@@ -4,7 +4,7 @@ $PSNativeCommandUseErrorActionPreference = $true
 $ProgressPreference = 'SilentlyContinue'
 
 if (-not $IsWindows -or [System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture -ne 'X64') {
-    throw 'Retail Solution Workbench setup requires 64-bit Windows.'
+    throw 'RetailForge Studio — 08J Bilingual Edition requires 64-bit Windows.'
 }
 if ($PSVersionTable.PSVersion -lt [version]'7.5' -or -not [Security.Cryptography.SHA3_256]::IsSupported) {
     throw 'PowerShell 7.5 or later with SHA3 support is required to verify the SQLite download.'
@@ -137,4 +137,4 @@ Invoke-Pinned $python @('-B','-m','pip','check') $project
 $web = Join-Path $project 'apps\web'
 Invoke-Pinned $pnpm @('install','--frozen-lockfile','--ignore-scripts',"--config.node-version=$($versions.node.version)") $web
 Invoke-Pinned $pnpm @('run','build') $web
-Write-Host 'Windows setup complete.'
+Write-Host 'RetailForge Studio — 08J Bilingual Edition setup complete.'

@@ -14,6 +14,7 @@ import {
   useSidebar,
 } from '@/components/ui/sidebar'
 import { createProject, listProjects, projectPath, type Project } from './api'
+import brandIcon from './assets/retailforge-icon.svg'
 import { discoveryText } from './assessment-data'
 import { fitGapText } from './fit-gap-data'
 import { valueText } from './value-data'
@@ -61,8 +62,13 @@ function Navigation({ pathname, messages, onNavigate }: NavigationProps) {
     >
       <nav id="workspace-navigation" aria-label={messages.mainNavigation} className="flex min-h-0 flex-1 flex-col">
         <SidebarHeader className="brand">
-          <div className="brand-mark" aria-hidden="true"><LayoutGrid size={18} /></div>
-          {!collapsed && <span className="brand-name">{messages.product}</span>}
+          <img src={brandIcon} className="brand-mark" alt="" width="32" height="32" />
+          {!collapsed && (
+            <div className="brand-lockup">
+              <span className="brand-name">{messages.product}</span>
+              <span className="brand-edition">{messages.edition}</span>
+            </div>
+          )}
         </SidebarHeader>
         <SidebarContent className="px-2">
           <SidebarMenu>
@@ -158,8 +164,9 @@ interface OverviewProps {
 function Overview({ active, messages, onNavigate }: OverviewProps) {
   return (
     <>
-      <div className="page-heading">
+      <div className="page-heading overview-heading">
         <h1>{messages.overviewTitle}</h1>
+        <p className="overview-tagline">{messages.tagline}</p>
         <p>{messages.overviewIntro}</p>
       </div>
       <section className="surface overview-panel" aria-labelledby="overview-projects">
@@ -256,8 +263,8 @@ export function App() {
   }, [locale])
 
   useEffect(() => {
-    document.title = `${title} | ${messages.product}`
-  }, [messages.product, title])
+    document.title = `${title} | ${messages.product} — ${messages.edition}`
+  }, [messages.product, messages.edition, title])
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', dark)
