@@ -1,7 +1,7 @@
 from typing import Annotated, Literal
 
-from fastapi import APIRouter, Query, Request, status
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
+from fastapi import APIRouter, Header, Query, Request, status
+from pydantic import UUID4, BaseModel, ConfigDict, Field, StringConstraints, model_validator
 
 from core import projects
 from core.database import transaction
@@ -148,9 +148,15 @@ def list_projects(request: Request, page: Annotated[Page, Query()]) -> list[dict
 
 
 @router.post("/projects", response_model=Project, status_code=status.HTTP_201_CREATED)
-def create_project(payload: ProjectInput, request: Request) -> dict:
+def create_project(
+    payload: ProjectInput, request: Request,
+    project_create_id: Annotated[UUID4 | None, Header(include_in_schema=False)] = None,
+) -> dict:
     with transaction(request.app.state.settings.database, write=True) as connection:
-        return dict(projects.create_project(connection, **payload.model_dump()))
+        return dict(projects.create_project(
+            connection, **payload.model_dump(),
+            creation_id=str(project_create_id) if project_create_id is not None else None,
+        ))
 
 
 @router.get("/projects/{project_id}", response_model=Project)

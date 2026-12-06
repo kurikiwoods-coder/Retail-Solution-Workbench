@@ -94,19 +94,29 @@ def archive_customer(connection, customer_id, revision):
 def create_project(
     connection: sqlite3.Connection, name: str, *, customer_id: str | None = None,
     scope: str = "", exclusions: str = "", store_count: int | None = None,
-    systems: str = "", assumptions: str = "",
+    systems: str = "", assumptions: str = "", creation_id: str | None = None,
 ) -> sqlite3.Row:
+    fields = {
+        "name": name, "customer_id": customer_id, "scope": scope, "exclusions": exclusions,
+        "store_count": store_count, "systems": systems, "assumptions": assumptions,
+    }
+    if creation_id is not None and (existing := _find(connection, "projects", creation_id)) is not None:
+        if existing["revision"] != 1 or existing["status"] != "ACTIVE" or any(
+            existing[field] != value for field, value in fields.items()
+        ):
+            raise RecordConflict("project_create_conflict", "The project creation identifier is already in use")
+        return existing
     if customer_id is not None:
         require_customer(connection, customer_id, active=True)
     timestamp = now()
     return connection.execute(
         """
         INSERT INTO projects (
-            id, name, created_at, updated_at, customer_id, scope, exclusions, store_count, systems, assumptions
+            id, created_at, updated_at, name, customer_id, scope, exclusions, store_count, systems, assumptions
         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         RETURNING *
         """,
-        (str(uuid4()), name, timestamp, timestamp, customer_id, scope, exclusions, store_count, systems, assumptions),
+        (creation_id or str(uuid4()), timestamp, timestamp, *fields.values()),
     ).fetchone()
 
 
