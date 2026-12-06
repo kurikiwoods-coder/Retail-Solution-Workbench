@@ -1,11 +1,17 @@
+import os
 import sqlite3
 from collections.abc import Iterator
 from contextlib import closing, contextmanager
+from hashlib import sha256
 from pathlib import Path
+from urllib.parse import quote
+
+from core.local_paths import filesystem_path
 
 MIGRATIONS = Path(__file__).resolve().parents[1] / "migrations"
 APPLICATION_ID = 0x52535742
 REVISION_HEAD_MIGRATION = 8
+KNOWLEDGE_MIGRATION = 12
 
 
 class DatabaseError(Exception):
@@ -13,7 +19,9 @@ class DatabaseError(Exception):
 
 
 def connect(path: Path, mode: str = "rw") -> sqlite3.Connection:
-    connection = sqlite3.connect(path.resolve().as_uri() + f"?mode={mode}", uri=True, timeout=5)
+    path = filesystem_path(path).resolve()
+    uri = f"file:{quote(str(path), safe='')}" if os.name == "nt" else path.as_uri()
+    connection = sqlite3.connect(f"{uri}?mode={mode}", uri=True, timeout=5)
     try:
         connection.row_factory = sqlite3.Row
         connection.execute("PRAGMA foreign_keys = ON")
@@ -79,7 +87,7 @@ def _migrate_to(connection: sqlite3.Connection, scripts: list[Path], target: int
 
 def migrate(path: Path) -> int:
     scripts = _migrations()
-    path.parent.mkdir(parents=True, exist_ok=True)
+    filesystem_path(path).parent.mkdir(parents=True, exist_ok=True)
     with closing(connect(path, "rwc")) as connection:
         if _pragma(connection, "user_version") < REVISION_HEAD_MIGRATION <= len(scripts):
             _migrate_to(connection, scripts, REVISION_HEAD_MIGRATION - 1)
@@ -94,6 +102,7 @@ def migrate(path: Path) -> int:
 
 def inspect_database(path: Path) -> dict[str, str | int]:
     with closing(connect(path, "ro")) as connection:
+        connection.execute("BEGIN")
         if _pragma(connection, "application_id") != APPLICATION_ID:
             raise DatabaseError("The database belongs to a different application")
         version = _pragma(connection, "user_version")
@@ -104,4 +113,11 @@ def inspect_database(path: Path) -> dict[str, str | int]:
             raise DatabaseError("SQLite integrity check failed")
         if connection.execute("PRAGMA foreign_key_check").fetchone() is not None:
             raise DatabaseError("SQLite foreign key check failed")
+        if version >= KNOWLEDGE_MIGRATION:
+            for content, checksum in connection.execute("SELECT content, sha256 FROM knowledge_attachments"):
+                if sha256(content).hexdigest() != checksum:
+                    raise DatabaseError("A knowledge attachment failed its SHA-256 check")
+            for content, checksum in connection.execute("SELECT text, sha256 FROM knowledge_chunks"):
+                if sha256(content.encode("utf-8")).hexdigest() != checksum:
+                    raise DatabaseError("A knowledge citation failed its SHA-256 check")
     return {"schema_version": version, "integrity": "ok", "foreign_keys": "ok"}

@@ -20,6 +20,7 @@ _OS_FAILURES = {
     errno.EACCES: "The operating system denied access",
     errno.EADDRINUSE: "The requested port is already in use",
     errno.ENOENT: "The requested file or directory does not exist",
+    errno.EEXIST: "The destination already exists",
     errno.ENOSPC: "Local storage is full",
 }
 
