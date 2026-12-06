@@ -4,7 +4,7 @@ $PSNativeCommandUseErrorActionPreference = $true
 $ProgressPreference = 'SilentlyContinue'
 
 if (-not $IsWindows -or [System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture -ne 'X64') {
-    throw 'Retail Solution Workbench setup requires 64-bit Windows.'
+    throw 'RetailForge Studio — Original Edition setup requires 64-bit Windows.'
 }
 if ($PSVersionTable.PSVersion -lt [version]'7.5' -or -not [Security.Cryptography.SHA3_256]::IsSupported) {
     throw 'PowerShell 7.5 or later with SHA3 support is required to verify the SQLite download.'

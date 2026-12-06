@@ -4,6 +4,8 @@ import re
 from xml.etree import ElementTree
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
+from core.display_brand import DISPLAY_NAME
+
 
 SECTIONS = {
     "scope": "Scope",
@@ -70,7 +72,7 @@ def _html(metadata, snapshot, diagrams):
         '<style>body{margin:40px auto;max-width:800px;padding:0 20px;font:16px/1.55 system-ui;color:#152538}'
         'h1{line-height:1.15}h2{margin-top:2rem;color:#183f5f}p{overflow-wrap:anywhere}'
         '.diagram{overflow:auto;border:1px solid #d1dae3;padding:12px}svg{max-width:100%;height:auto}</style>'
-        '<main><h1>' + title + '</h1>' + "".join(sections) + '</main></html>'
+        f'<main><h1>{title}</h1><p>{DISPLAY_NAME}</p>' + "".join(sections) + '</main></html>'
     )
     return html.encode("utf-8")
 
@@ -107,7 +109,7 @@ def _diagram_paragraph(diagram, description, number, relationship):
 
 
 def _docx(metadata, snapshot, diagrams):
-    paragraphs = [_paragraph(metadata["title"], "Title")]
+    paragraphs = [_paragraph(metadata["title"], "Title"), _paragraph(DISPLAY_NAME)]
     for heading, lines in _sections(metadata, snapshot):
         paragraphs.append(_paragraph(heading, "Heading1"))
         paragraphs.extend(_paragraph(line) for item in lines for line in item.splitlines() if line.strip())

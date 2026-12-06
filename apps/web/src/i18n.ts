@@ -1,5 +1,4 @@
 const english = {
-  product: 'Retail Solution Workbench',
   skip: 'Skip to main content',
   mainNavigation: 'Main navigation',
   sidebar: 'Toggle sidebar',
@@ -86,7 +85,6 @@ const english = {
 export type Locale = 'en-US' | 'zh-CN'
 
 const chinese: Record<keyof typeof english, string> = {
-  product: '零售数字化售前咨询工作台',
   skip: '跳到主要内容',
   mainNavigation: '主导航',
   sidebar: '切换侧栏',

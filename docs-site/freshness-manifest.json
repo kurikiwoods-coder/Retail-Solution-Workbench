@@ -41,7 +41,7 @@
     "docs-site/src/content/docs/tutorial/first-workflow.md": "eabfcc64a222c4df0e12982885dcb0ee1079f78491f4bc8386ebb7642ba4de5f",
     "docs/INSTALLATION.md": "eade67fd0526f4900c7cb86e04f3c96cabcca3245c7e5d7a3ac3f0e864dca019",
     "docs/INSTALLATION.zh-CN.md": "06126be396e242b0b20384125e5a38830e37469b545ac649022ef9162ae45df0",
-    "scripts/setup-windows.ps1": "e03a6863787152e9c230b3bac43e1cbc1ab66a03f1d5f8b732abf57134fcb99e",
+    "scripts/setup-windows.ps1": "283dafd501ea1601c4e9b5ec53fc0e3fea66b714fba760770e46842b2ac73dad",
     "scripts/start-windows.ps1": "49457eb876a01097145b7cd1c070b5113af1b84a4a903faa8ece63c524a22459",
     "scripts/windows-runtime.lock.json": "de27e835cb7893b2e117af55e5c418bd11722af4bcf830cd3c6b22c0dc9265a2",
     "tests/browser/m01.mjs": "69887265360e2d04c9a17940145d9d163c14626fe4edae83549f348b45a4a688",
@@ -52,10 +52,10 @@
     "docs-site/src/content/docs/tutorial/first-workflow.md": "eabfcc64a222c4df0e12982885dcb0ee1079f78491f4bc8386ebb7642ba4de5f",
     "apps/api/discovery.py": "b45e348f215d9de66edc2f6559886e8ba1582c220f4b3d3b58daf4b5da019328",
     "apps/api/solutions.py": "93d4f4a188df95c3f7b9bea476d54c14fe1d8bcb075428b6d87a75239e77ff6f",
-    "apps/web/src/app.tsx": "5b54ae5c30ab958c491febf3d9f4fb8cbe39407e9220d6f4e8867cd0afa07721",
+    "apps/web/src/app.tsx": "98f0ec21f5f457c47f44f4303fbbf863c82dc3fe9a9394cefcc15b450941ad52",
     "apps/web/src/assessment-data.ts": "0edb4a407f25c64551b26566a297c04803c1f69489361fd7b0c2a4559d03024c",
     "apps/web/src/fit-gap-data.ts": "390f37d02237ae123a6a2f59d471debbd754aad1ba91c7c61d586cac6cbe895b",
-    "apps/web/src/i18n.ts": "679e821d299ca77362899e2b6aef582e81fb271d37e45a13108a657d4482e9f4",
+    "apps/web/src/i18n.ts": "006860a789729f4eb511a8bbba63ec7d423e3f582ffe53fd2437aea896277302",
     "apps/web/src/project-detail.tsx": "b3415a1899318035bd2b163832a3317c89cf0bfb78fda6aaa030787dd42c3204",
     "apps/web/src/solution-data.ts": "fa6ec4a4c5ebbbcd4ca3e65419e043d0a006c6092858f9bf33f807ef0a05fdea",
     "apps/web/src/value-data.ts": "c393448fb586168729bf64e95ce7d888da7b52804503f6d580dd32b6e2a41eff",
@@ -286,7 +286,7 @@
     "apps/api/main.py": "d01f64c437e2ded1f98a3dc3e2898e9564dc6931a59d1d3553385bb92e7fe98a",
     "apps/api/reports.py": "955e13d2f08a0ec13645fa8e21c1fbe68cef2e0c561d82fdcfe5680241cb4acc",
     "apps/api/solutions.py": "93d4f4a188df95c3f7b9bea476d54c14fe1d8bcb075428b6d87a75239e77ff6f",
-    "apps/web/src/app.tsx": "5b54ae5c30ab958c491febf3d9f4fb8cbe39407e9220d6f4e8867cd0afa07721",
+    "apps/web/src/app.tsx": "98f0ec21f5f457c47f44f4303fbbf863c82dc3fe9a9394cefcc15b450941ad52",
     "core/backup.py": "4a9f41abc4b9dbb06db41281f1ac5573e1259e59128b30e32889b3e876d7aa59",
     "core/database.py": "5166f75a03b0e33d0b403b0ff6fe00c7d80f1de6c47ad0b7a0e05e8a60679ed9",
     "core/discovery.py": "9fbbf4dd00516931e50db3600fca617c08897a1f328b79187b89fe287444df08",
@@ -294,7 +294,7 @@
     "core/knowledge.py": "2ee68b631366cfa45f04b27ebeee8330f44fcc9a863df3fd2a66f914a828863d",
     "core/knowledge_provider.py": "788efe6cee9c460d5db3aa4732c50e9d4690000316a009d423ca9cd7489910a5",
     "core/maturity.py": "33595910e5b9be9ad83e9a06ef76d15ee4e2b6efa74de92a6491fae5a3ba5996",
-    "core/report_formats.py": "02db87a7ec123eebf5773405325111303b1424f896a2da95af9b3ee4e334dcc4",
+    "core/report_formats.py": "5c48dc95aa2a00234eeb20fccc7e688d28dd9b9e6dd3c1b532b8fc5934390081",
     "core/reports.py": "10c09b63d16003879b5829823cb723389a28bb4de7d22410607c5578a2e466c7",
     "core/requirements.py": "318fb05c7ba3659363ec18d9e454374673eb0636dde49714fe85a03085c79b5c",
     "core/scenarios.py": "ebbc744441193c8d161c6d1a09b630928cbe97d19e1264f5f268a3fc5f526aaa",
@@ -370,7 +370,7 @@
     "docs-site/src/content/docs/reference/api.md": "9e46b156dd5b480bf7ca8991d6f4a189bc85d59e69a51e0e99ab28136d580894",
     "docs-site/src/content/docs/reference/database.md": "6c7df4d85f541f4bf2e4896e390f06de7500a830995806bbdb9cd04f4bd39f97",
     "docs-site/src/content/docs/start/installation.md": "c1801383182fcf25249481e1cce665bdf1d94f339ecb3af2ed0db87126588252",
-    "scripts/setup-windows.ps1": "e03a6863787152e9c230b3bac43e1cbc1ab66a03f1d5f8b732abf57134fcb99e",
+    "scripts/setup-windows.ps1": "283dafd501ea1601c4e9b5ec53fc0e3fea66b714fba760770e46842b2ac73dad",
     "scripts/windows-runtime.lock.json": "de27e835cb7893b2e117af55e5c418bd11722af4bcf830cd3c6b22c0dc9265a2",
     "tests/browser/README.md": "9f96650b8595a62d242ff456533cdd974563004f7f6e9f37e782b5a1a48adc03",
     "tests/browser/README.zh-CN.md": "bf3897c6c933ea929ae161a64193b03cc387a42ed450cf7b16acdf802d06dd6b",
@@ -431,7 +431,7 @@
   },
   "tutorial/report-export": {
     "docs-site/src/content/docs/tutorial/report-export.md": "3d47dedf2339791df945cc4cfd112ce42b82aba902432b5776295ca413a2faea",
-    "core/report_formats.py": "02db87a7ec123eebf5773405325111303b1424f896a2da95af9b3ee4e334dcc4",
+    "core/report_formats.py": "5c48dc95aa2a00234eeb20fccc7e688d28dd9b9e6dd3c1b532b8fc5934390081",
     "core/reports.py": "10c09b63d16003879b5829823cb723389a28bb4de7d22410607c5578a2e466c7",
     "docs-site/src/content/docs/tutorial/first-workflow.md": "eabfcc64a222c4df0e12982885dcb0ee1079f78491f4bc8386ebb7642ba4de5f",
     "tests/browser/m05-api.mjs": "230bfd7a409d42baec5202728894a9b044cea2480419fc0fe6f1dc34cdfe7d67"
@@ -439,7 +439,7 @@
   "developer/glossary": {
     "docs-site/src/content/docs/developer/glossary.md": "d83f82188d21b6dfdb10d7d6a634755fcb9b3c7e3c521a742684a25916abb30e",
     ".agents/skills/oss-project-docs/SKILL.md": "bc56183f70baf9d4f36faf9ccf7abed9cbdbf04e5f8e66441e9da2121779e3b1",
-    "apps/web/src/i18n.ts": "679e821d299ca77362899e2b6aef582e81fb271d37e45a13108a657d4482e9f4"
+    "apps/web/src/i18n.ts": "006860a789729f4eb511a8bbba63ec7d423e3f582ffe53fd2437aea896277302"
   },
   "en/index": {
     "docs-site/src/content/docs/en/index.md": "cca29176e7e65ce76c9e5e0b98e3cceedc64e707d6fcc37df74f7e62958a9a1d",
@@ -479,7 +479,7 @@
     "apps/api/main.py": "d01f64c437e2ded1f98a3dc3e2898e9564dc6931a59d1d3553385bb92e7fe98a",
     "docs-site/src/content/docs/en/tutorial/first-workflow.md": "195f500fefc960703b0e7debba71794371180ecc3160227205009cf80f93f703",
     "docs/INSTALLATION.md": "eade67fd0526f4900c7cb86e04f3c96cabcca3245c7e5d7a3ac3f0e864dca019",
-    "scripts/setup-windows.ps1": "e03a6863787152e9c230b3bac43e1cbc1ab66a03f1d5f8b732abf57134fcb99e",
+    "scripts/setup-windows.ps1": "283dafd501ea1601c4e9b5ec53fc0e3fea66b714fba760770e46842b2ac73dad",
     "scripts/start-windows.ps1": "49457eb876a01097145b7cd1c070b5113af1b84a4a903faa8ece63c524a22459",
     "scripts/windows-runtime.lock.json": "de27e835cb7893b2e117af55e5c418bd11722af4bcf830cd3c6b22c0dc9265a2",
     "tests/browser/m01.mjs": "69887265360e2d04c9a17940145d9d163c14626fe4edae83549f348b45a4a688",
@@ -490,10 +490,10 @@
     "docs-site/src/content/docs/en/tutorial/first-workflow.md": "195f500fefc960703b0e7debba71794371180ecc3160227205009cf80f93f703",
     "apps/api/discovery.py": "b45e348f215d9de66edc2f6559886e8ba1582c220f4b3d3b58daf4b5da019328",
     "apps/api/solutions.py": "93d4f4a188df95c3f7b9bea476d54c14fe1d8bcb075428b6d87a75239e77ff6f",
-    "apps/web/src/app.tsx": "5b54ae5c30ab958c491febf3d9f4fb8cbe39407e9220d6f4e8867cd0afa07721",
+    "apps/web/src/app.tsx": "98f0ec21f5f457c47f44f4303fbbf863c82dc3fe9a9394cefcc15b450941ad52",
     "apps/web/src/assessment-data.ts": "0edb4a407f25c64551b26566a297c04803c1f69489361fd7b0c2a4559d03024c",
     "apps/web/src/fit-gap-data.ts": "390f37d02237ae123a6a2f59d471debbd754aad1ba91c7c61d586cac6cbe895b",
-    "apps/web/src/i18n.ts": "679e821d299ca77362899e2b6aef582e81fb271d37e45a13108a657d4482e9f4",
+    "apps/web/src/i18n.ts": "006860a789729f4eb511a8bbba63ec7d423e3f582ffe53fd2437aea896277302",
     "apps/web/src/project-detail.tsx": "b3415a1899318035bd2b163832a3317c89cf0bfb78fda6aaa030787dd42c3204",
     "apps/web/src/solution-data.ts": "fa6ec4a4c5ebbbcd4ca3e65419e043d0a006c6092858f9bf33f807ef0a05fdea",
     "apps/web/src/value-data.ts": "c393448fb586168729bf64e95ce7d888da7b52804503f6d580dd32b6e2a41eff",
@@ -718,7 +718,7 @@
     "apps/api/main.py": "d01f64c437e2ded1f98a3dc3e2898e9564dc6931a59d1d3553385bb92e7fe98a",
     "apps/api/reports.py": "955e13d2f08a0ec13645fa8e21c1fbe68cef2e0c561d82fdcfe5680241cb4acc",
     "apps/api/solutions.py": "93d4f4a188df95c3f7b9bea476d54c14fe1d8bcb075428b6d87a75239e77ff6f",
-    "apps/web/src/app.tsx": "5b54ae5c30ab958c491febf3d9f4fb8cbe39407e9220d6f4e8867cd0afa07721",
+    "apps/web/src/app.tsx": "98f0ec21f5f457c47f44f4303fbbf863c82dc3fe9a9394cefcc15b450941ad52",
     "core/backup.py": "4a9f41abc4b9dbb06db41281f1ac5573e1259e59128b30e32889b3e876d7aa59",
     "core/database.py": "5166f75a03b0e33d0b403b0ff6fe00c7d80f1de6c47ad0b7a0e05e8a60679ed9",
     "core/discovery.py": "9fbbf4dd00516931e50db3600fca617c08897a1f328b79187b89fe287444df08",
@@ -726,7 +726,7 @@
     "core/knowledge.py": "2ee68b631366cfa45f04b27ebeee8330f44fcc9a863df3fd2a66f914a828863d",
     "core/knowledge_provider.py": "788efe6cee9c460d5db3aa4732c50e9d4690000316a009d423ca9cd7489910a5",
     "core/maturity.py": "33595910e5b9be9ad83e9a06ef76d15ee4e2b6efa74de92a6491fae5a3ba5996",
-    "core/report_formats.py": "02db87a7ec123eebf5773405325111303b1424f896a2da95af9b3ee4e334dcc4",
+    "core/report_formats.py": "5c48dc95aa2a00234eeb20fccc7e688d28dd9b9e6dd3c1b532b8fc5934390081",
     "core/reports.py": "10c09b63d16003879b5829823cb723389a28bb4de7d22410607c5578a2e466c7",
     "core/requirements.py": "318fb05c7ba3659363ec18d9e454374673eb0636dde49714fe85a03085c79b5c",
     "core/scenarios.py": "ebbc744441193c8d161c6d1a09b630928cbe97d19e1264f5f268a3fc5f526aaa",
@@ -801,7 +801,7 @@
     "docs-site/src/content/docs/en/reference/api.md": "ceee4babaabe95ece7c2cf324c4062dcdbd724067bdf73232338f21ef198eb67",
     "docs-site/src/content/docs/en/reference/database.md": "cee3e0ac8902ab21c4f13396482d0751c820ea9be94f190acff4f5b27bc60afd",
     "docs-site/src/content/docs/en/start/installation.md": "3de0feb60a42d02b608fff21d53136aa5459d767ceb13f10e069958f3a018f94",
-    "scripts/setup-windows.ps1": "e03a6863787152e9c230b3bac43e1cbc1ab66a03f1d5f8b732abf57134fcb99e",
+    "scripts/setup-windows.ps1": "283dafd501ea1601c4e9b5ec53fc0e3fea66b714fba760770e46842b2ac73dad",
     "scripts/windows-runtime.lock.json": "de27e835cb7893b2e117af55e5c418bd11722af4bcf830cd3c6b22c0dc9265a2",
     "tests/browser/README.md": "9f96650b8595a62d242ff456533cdd974563004f7f6e9f37e782b5a1a48adc03",
     "tests/browser/m05-api.mjs": "230bfd7a409d42baec5202728894a9b044cea2480419fc0fe6f1dc34cdfe7d67",
@@ -858,7 +858,7 @@
   },
   "en/tutorial/report-export": {
     "docs-site/src/content/docs/en/tutorial/report-export.md": "dcacdf8f013f5e623cda3539c8a052c7958b50dccc7946bb70f96020a67d6f81",
-    "core/report_formats.py": "02db87a7ec123eebf5773405325111303b1424f896a2da95af9b3ee4e334dcc4",
+    "core/report_formats.py": "5c48dc95aa2a00234eeb20fccc7e688d28dd9b9e6dd3c1b532b8fc5934390081",
     "core/reports.py": "10c09b63d16003879b5829823cb723389a28bb4de7d22410607c5578a2e466c7",
     "docs-site/src/content/docs/en/tutorial/first-workflow.md": "195f500fefc960703b0e7debba71794371180ecc3160227205009cf80f93f703",
     "tests/browser/m05-api.mjs": "230bfd7a409d42baec5202728894a9b044cea2480419fc0fe6f1dc34cdfe7d67"
@@ -866,6 +866,6 @@
   "en/developer/glossary": {
     "docs-site/src/content/docs/en/developer/glossary.md": "e4b88d8c0256cb3f58e0e61fa9a5360ea19b5e6d6cb08811d647f21596e08ef0",
     ".agents/skills/oss-project-docs/SKILL.md": "bc56183f70baf9d4f36faf9ccf7abed9cbdbf04e5f8e66441e9da2121779e3b1",
-    "apps/web/src/i18n.ts": "679e821d299ca77362899e2b6aef582e81fb271d37e45a13108a657d4482e9f4"
+    "apps/web/src/i18n.ts": "006860a789729f4eb511a8bbba63ec7d423e3f582ffe53fd2437aea896277302"
   }
 }

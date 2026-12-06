@@ -4,6 +4,7 @@ from html import escape
 from io import StringIO
 import re
 
+from core.display_brand import DISPLAY_NAME
 from core.maturity import missing_rubric_dimensions
 
 
@@ -212,7 +213,7 @@ def _markdown_cell(value):
 
 
 def _markdown(sections):
-    output = ["# Retail Solution Workbench report"]
+    output = [f"# {DISPLAY_NAME} report"]
     for name, rows in sections:
         output.extend((f"\n## {name}", "", "| Field | Value |", "| --- | --- |"))
         output.extend(f"| {_markdown_cell(label)} | {_markdown_cell(value)} |" for label, value in rows)
@@ -220,11 +221,11 @@ def _markdown(sections):
 
 
 def _html(sections):
-    output = ['<!doctype html><html lang="en"><meta charset="utf-8"><title>Retail Solution Workbench report</title>',
+    output = [f'<!doctype html><html lang="en"><meta charset="utf-8"><title>{DISPLAY_NAME} report</title>',
               "<style>body{margin:2rem auto;padding:0 1rem;max-width:75rem;font:16px system-ui;color:#182230}"
               "table{width:100%;border-collapse:collapse}td,th{padding:.5rem;text-align:left;"
               "border-bottom:1px solid #d0d5dd;vertical-align:top;overflow-wrap:anywhere}"
-              "th{width:22%}h2{margin-top:2rem}</style><main><h1>Retail Solution Workbench report</h1>"]
+              f"th{{width:22%}}h2{{margin-top:2rem}}</style><main><h1>{DISPLAY_NAME} report</h1>"]
     for name, rows in sections:
         output.append(f"<section><h2>{escape(name)}</h2><table>")
         output.extend(f'<tr><th scope="row">{escape(label)}</th><td>{escape(value)}</td></tr>' for label, value in rows)
