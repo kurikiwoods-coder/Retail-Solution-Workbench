@@ -5,7 +5,7 @@ description: Check the supported platform, preview boundaries, security reportin
 
 ## What the preview covers
 
-Retail Solution Workbench is a source preview for retail ERP presales and solution design. The supported installation scope is Windows 11 x64 with the [documented pinned runtime](../../start/installation/), a single local user, and a loopback-bound application. Use trusted inputs. Production deployment and direct public internet access are outside the support scope.
+RetailForge Studio is a source preview for retail ERP presales and solution design. Earlier archives use the Retail Solution Workbench name. The supported installation scope is Windows 11 x64 with the [documented pinned runtime](../../start/installation/), a single local user, and a loopback-bound application. Use trusted inputs. Production deployment and direct public internet access are outside the support scope.
 
 | Environment | Status |
 | --- | --- |

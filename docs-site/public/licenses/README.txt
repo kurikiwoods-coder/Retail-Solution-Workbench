@@ -1,4 +1,4 @@
-Retail Solution Workbench documentation site
+RetailForge Studio documentation site
 Third-party notices
 
 Simplified Chinese: README.zh-CN.txt
@@ -10,6 +10,14 @@ versions are recorded in docs-site/package-lock.json.
 Inter font, via @fontsource-variable/inter 5.3.0
   The Inter Project Authors. SIL Open Font License 1.1.
   Webfonts. See INTER-OFL-1.1.txt.
+
+Manrope font, via @fontsource-variable/manrope 5.3.2
+  The Manrope Project Authors. SIL Open Font License 1.1.
+  Latin webfont subset. See MANROPE-OFL-1.1.txt.
+
+JetBrains Mono font, via @fontsource-variable/jetbrains-mono 5.3.1
+  The JetBrains Mono Project Authors. SIL Open Font License 1.1.
+  Latin webfont subset. See JETBRAINS-MONO-OFL-1.1.txt.
 
 Astro 7.4.14
   Fred K. Schott. MIT.

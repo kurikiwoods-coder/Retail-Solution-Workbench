@@ -1,0 +1,28 @@
+name: "Installation problem"
+description: "Report a Windows setup, startup or local recovery problem."
+title: "install: "
+body:
+  - type: markdown
+    attributes:
+      value: "Use synthetic paths. Remove credentials, customer data, private paths and databases from all reports and attachments."
+  - type: input
+    id: environment
+    attributes:
+      label: "Edition, version and operating system"
+      description: "Include Original or 08J, package version or source commit, Windows version and PowerShell version."
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: "Steps and actual behavior"
+      description: "Provide the setup or startup command with synthetic paths. Describe the observed behavior."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "Expected behavior and sanitized logs"
+      description: "Describe the expected result and paste only the relevant sanitized error output."
+    validations:
+      required: true

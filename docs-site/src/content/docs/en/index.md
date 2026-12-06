@@ -1,15 +1,15 @@
 ---
-title: Retail Solution Workbench
-description: Turn retail discovery into traceable ERP requirements, decisions and proposals from a local Windows workstation.
+title: RetailForge Studio
+description: An open-source, local-first workspace for retail ERP presales, requirements engineering, Fit-Gap analysis and solution design.
 template: splash
 hero:
-  tagline: A local workbench for retail ERP presales. Trace discovery evidence through requirements, Fit-Gap, financial scenarios and reviewed proposals.
+  tagline: From Business Complexity to Engineered Solutions.
   image:
     file: ../../../assets/workbench-process.png
-    alt: Retail Solution Workbench showing a synthetic stock reconciliation process and revision details.
+    alt: The R8 Public Preview showing a synthetic stock reconciliation process and revision details.
   actions:
-    - text: Install the public preview
-      link: ./start/installation/
+    - text: Choose a Windows edition
+      link: ./start/downloads/
       icon: right-arrow
     - text: Follow the sample workflow
       link: ./tutorial/first-workflow/
@@ -25,9 +25,9 @@ hero:
 
 ## Public Preview
 
-Retail Solution Workbench is an early preview for one user running on a Windows 11 x64 workstation. It listens on the local loopback interface. Use trusted inputs and keep the API local. Production deployments are outside the support scope. Review the [preview and security status](./project/preview/) before use.
+RetailForge Studio is an open-source, local-first workspace for retail ERP presales. Connect discovery evidence to business requirements, Fit-Gap decisions, process designs and reviewed solutions. The current Public Preview supports one user on a Windows 11 x64 workstation. Use trusted inputs and keep the API on loopback. Production deployments are outside the support scope. [Preview and security status](./project/preview/).
 
-[Back to the GitHub repository](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench)
+[Original Application Source (main)](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/tree/main) · [Version comparison](./project/versions/)
 
 ## Quick start
 
@@ -67,16 +67,16 @@ Retail ERP presales consultants and solution designers can keep interviews, fiel
 
 <div class="showcase-gallery">
   <section>
-    <h3>Financial scenarios</h3>
+    <h3>Project workspace</h3>
     <figure>
-      <a href="../product/value-scenario.png"><img src="../product/value-scenario.png" alt="Value scenarios page showing synthetic total cost, benefits, return on investment and payback" width="1320" height="880" loading="lazy"></a>
-      <figcaption>Compare a baseline scenario and inspect its assumptions.</figcaption>
+      <a href="../product/retailforge/dashboard-en.webp"><img src="../product/retailforge/dashboard-en.webp" alt="RetailForge Studio project workspace showing synthetic retail projects" width="1360" height="907" loading="lazy"></a>
+      <figcaption>Open a project and choose its working language.</figcaption>
     </figure>
   </section>
   <section>
     <h3>Reviewed reports</h3>
     <figure>
-      <a href="../product/approved-report.png"><img src="../product/approved-report.png" alt="An approved report showing pinned revisions, export formats, file sizes and SHA-256 digests" width="1320" height="880" loading="lazy"></a>
+      <a href="../product/retailforge/report-export.webp"><img src="../product/retailforge/report-export.webp" alt="An approved report in RetailForge Studio showing pinned revisions and export formats" width="1360" height="907" loading="lazy"></a>
       <figcaption>Review the approved version and the files available to download.</figcaption>
     </figure>
   </section>
@@ -106,4 +106,4 @@ Use the [Workbench operations guide](./guides/workbench/) for individual tasks.
 
 ## Project
 
-Read the [maintainer guide](./developer/contributing/), [preview support and roadmap](./project/preview/) or [reference index](./reference/operations/). The source uses the MIT license. [GitHub project](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench) · [MIT license](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/LICENSE)
+Read the [maintainer guide](./developer/contributing/), [preview support and roadmap](./project/preview/), [reference index](./reference/operations/) or [edition and data FAQ](./project/faq/). The source uses the MIT license. [GitHub project](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench) · [MIT license](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/LICENSE)

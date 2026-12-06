@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Use synthetic data. Remove customer data, private paths and credentials from logs or screenshots.
+        Use synthetic data. Keep credentials, customer data, private paths and databases out of reports and attachments.
         For a suspected vulnerability, follow the [security policy](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/SECURITY.md) before posting.
   - type: dropdown
     id: area
@@ -22,8 +22,8 @@ body:
   - type: input
     id: environment
     attributes:
-      label: Version and environment
-      description: Include the commit or version, Windows version when applicable, or the documentation page URL.
+      label: Edition, version and environment
+      description: Include Original or 08J, the commit or version, and the Windows version.
     validations:
       required: true
   - type: textarea

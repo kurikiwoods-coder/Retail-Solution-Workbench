@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        请使用合成数据，并从日志和截图中移除客户数据、私有路径及凭据。
+        请使用合成数据。请勿在报告或附件中上传凭据、客户数据、私有路径或数据库。
         疑似漏洞请先阅读[安全政策](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/SECURITY.zh-CN.md)。
   - type: dropdown
     id: area
@@ -22,8 +22,8 @@ body:
   - type: input
     id: environment
     attributes:
-      label: 版本和环境
-      description: 请注明提交号或版本。适用时提供 Windows 版本或文档页面地址。
+      label: 版本、版本号及环境
+      description: 请注明原版或 08J、提交号或版本号，以及 Windows 版本。
     validations:
       required: true
   - type: textarea

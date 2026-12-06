@@ -1,0 +1,32 @@
+---
+import Footer from '@astrojs/starlight/components/Footer.astro';
+
+const chinese = Astro.locals.starlightRoute.lang === 'zh-CN';
+const prefix = import.meta.env.BASE_URL.replace(/\/$/, '') + (chinese ? '/' : '/en/');
+---
+
+<Footer />
+
+<div class="retailforge-footer">
+  <strong>RetailForge Studio</strong>
+  <span>{chinese ? '公开预览 · Windows 11 x64 本地使用' : 'Public Preview · Local Windows 11 x64'}</span>
+  <a href={prefix + 'project/preview/'}>{chinese ? '支持范围与许可' : 'Support and licensing'}</a>
+</div>
+
+<style>
+  .retailforge-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 1rem;
+    align-items: baseline;
+    margin-block: 2rem 1rem;
+    padding-block-start: 1rem;
+    border-block-start: 1px solid var(--sl-color-gray-5);
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-2);
+  }
+
+  a {
+    text-underline-offset: 0.2em;
+  }
+</style>

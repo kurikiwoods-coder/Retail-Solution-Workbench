@@ -1,0 +1,28 @@
+name: "Documentation improvement"
+description: "Report missing, misleading or stale project documentation."
+title: "docs: "
+body:
+  - type: markdown
+    attributes:
+      value: "Use synthetic examples. Keep credentials, private customer data and sensitive databases out of all attachments."
+  - type: input
+    id: environment
+    attributes:
+      label: "Page, language and edition"
+      description: "Include the URL or path, language, edition, version and operating system when relevant."
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: "Reproduction and observed instructions"
+      description: "List the steps using a synthetic example and describe what happened."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "Expected instructions"
+      description: "Explain what the page should enable. Include sanitized output if helpful."
+    validations:
+      required: true

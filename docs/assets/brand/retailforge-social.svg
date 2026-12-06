@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="title description">
+  <title id="title">RetailForge Studio</title>
+  <desc id="description">Retail ERP presales and solution design workspace. Requirements engineering, Fit-Gap analysis and proposal design.</desc>
+  <rect width="1280" height="640" fill="#111827"/>
+  <path d="M78 80h1124v480H78z" fill="none" stroke="#334155"/>
+  <g transform="translate(120 121) scale(1.25)">
+    <rect width="64" height="64" rx="14" fill="#111827" stroke="#64748B"/>
+    <path fill="#D97736" d="M15 15h34v9H24v25h-9z"/>
+    <path fill="#F1F5F9" d="M29 29h15v9H29z"/>
+  </g>
+  <g fill="none" stroke="#334155" stroke-width="2">
+    <path d="M942 117h113v72h116M1096 217v72h75M1096 289h-73v72M1023 361h148M1115 361v87h56"/>
+    <path d="M1096 217h75M1134 117v72M1023 361v87h92"/>
+  </g>
+  <g fill="#64748B">
+    <rect x="1129" y="184" width="10" height="10" rx="2"/>
+    <rect x="1091" y="284" width="10" height="10" rx="2"/>
+    <rect x="1110" y="443" width="10" height="10" rx="2"/>
+  </g>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="225" y="170" fill="#CBD5E1" font-size="22" font-weight="600">PUBLIC PREVIEW</text>
+    <text x="120" y="302" fill="#F1F5F9" font-size="76" font-weight="700" letter-spacing="-3">RetailForge Studio</text>
+    <text x="124" y="368" fill="#D97736" font-size="35" font-weight="600" letter-spacing="-0.75">From Business Complexity to Engineered Solutions.</text>
+    <text x="124" y="422" fill="#CBD5E1" font-size="27">Retail ERP presales &amp; solution design workspace</text>
+    <path d="M124 461h910" stroke="#334155"/>
+    <text x="124" y="511" fill="#E5E7EB" font-size="24">Requirements engineering</text>
+    <circle cx="444" cy="503" r="4" fill="#0F9D8A"/>
+    <text x="470" y="511" fill="#E5E7EB" font-size="24">Fit-Gap analysis</text>
+    <circle cx="663" cy="503" r="4" fill="#0F9D8A"/>
+    <text x="689" y="511" fill="#E5E7EB" font-size="24">Proposal design</text>
+  </g>
+</svg>

@@ -5,7 +5,7 @@ description: 了解支持平台、公开预览使用边界、安全报告与软�
 
 ## 预览支持范围
 
-工作台是面向零售 ERP 售前与方案设计的源码预览。支持 Windows 11 x64、[文档指定的锁定运行时](../../start/installation/)、本地单人和回环访问。请使用可信输入。生产部署及直接暴露于公网超出支持范围。
+RetailForge Studio 是面向零售 ERP 售前与方案设计的源码预览。早期归档使用 Retail Solution Workbench 名称。支持 Windows 11 x64、[文档指定的锁定运行时](../../start/installation/)、本地单人和回环访问。请使用可信输入。生产部署及直接暴露于公网超出支持范围。
 
 | 环境 | 状态 |
 | --- | --- |

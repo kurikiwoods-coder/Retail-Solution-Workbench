@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        请使用合成示例。请勿在议题中包含客户信息或保密的业务材料。
+        请使用合成示例。请勿在议题中上传凭据、客户数据或私有数据库。
   - type: textarea
     id: problem
     attributes:
@@ -25,3 +25,8 @@ body:
     attributes:
       label: 替代方案或相关背景
       description: 可提供变通方法、相关议题或最小合成示例。
+  - type: textarea
+    id: environment
+    attributes:
+      label: 版本、环境和复现背景
+      description: 适用时请提供版本名称、版本号、操作系统、合成复现步骤、预期与实际表现，以及清理后的日志。

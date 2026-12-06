@@ -1,4 +1,4 @@
-零售解决方案工作台文档站
+RetailForge Studio 文档站
 第三方声明
 
 English: README.txt
@@ -9,6 +9,14 @@ English: README.txt
 Inter 字体，通过 @fontsource-variable/inter 5.3.0 分发
   The Inter Project Authors。SIL Open Font License 1.1。
   用于网页字体。参见 INTER-OFL-1.1.txt。
+
+Manrope 字体，通过 @fontsource-variable/manrope 5.3.2 分发
+  The Manrope Project Authors。SIL Open Font License 1.1。
+  用于拉丁字符网页字体。参见 MANROPE-OFL-1.1.txt。
+
+JetBrains Mono 字体，通过 @fontsource-variable/jetbrains-mono 5.3.1 分发
+  The JetBrains Mono Project Authors。SIL Open Font License 1.1。
+  用于拉丁字符网页字体。参见 JETBRAINS-MONO-OFL-1.1.txt。
 
 Astro 7.4.14
   Fred K. Schott。MIT。

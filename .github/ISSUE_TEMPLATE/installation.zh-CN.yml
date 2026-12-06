@@ -1,0 +1,28 @@
+name: "安装问题"
+description: "报告 Windows 安装、启动或本地恢复问题"
+title: "install: "
+body:
+  - type: markdown
+    attributes:
+      value: "请使用合成路径。请勿在报告或附件中上传凭据、客户数据、私有路径或数据库。"
+  - type: input
+    id: environment
+    attributes:
+      label: "版本、版本号及操作系统"
+      description: "请注明原版或 08J、包版本或源码提交、Windows 和 PowerShell 版本。"
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: "复现步骤与实际表现"
+      description: "请用合成路径提供安装或启动命令，并描述实际表现。"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "预期表现和清理后的日志"
+      description: "请说明预期结果，只贴与问题相关且已清理的错误信息。"
+    validations:
+      required: true

@@ -3,7 +3,7 @@
   "pages": [
     {
       "id": "index",
-      "title": "零售解决方案工作台",
+      "title": "RetailForge Studio",
       "audience": [
         "user"
       ],
@@ -33,7 +33,8 @@
         "docs-site/src/assets/workbench-process.png",
         "docs-site/public/product/value-scenario.png",
         "docs-site/public/product/approved-report.png",
-        "docs/screenshots/workbench-process-demo.gif"
+        "docs/screenshots/workbench-process-demo.gif",
+        "docs-site/public/brand/retailforge-social.png"
       ],
       "dependsOn": [
         "start/installation",
@@ -47,7 +48,8 @@
         "tutorial/maturity-assessment",
         "tutorial/fit-gap",
         "tutorial/solution-proposal",
-        "tutorial/report-export"
+        "tutorial/report-export",
+        "project/faq"
       ],
       "verification": "VERIFIED",
       "publication": "PUBLIC_PREVIEW"
@@ -809,7 +811,7 @@
     },
     {
       "id": "en/index",
-      "title": "Retail Solution Workbench",
+      "title": "RetailForge Studio",
       "audience": [
         "user"
       ],
@@ -836,7 +838,8 @@
         "docs-site/src/assets/workbench-process.png",
         "docs-site/public/product/value-scenario.png",
         "docs-site/public/product/approved-report.png",
-        "docs/screenshots/workbench-process-demo.gif"
+        "docs/screenshots/workbench-process-demo.gif",
+        "docs-site/public/brand/retailforge-social.png"
       ],
       "dependsOn": [
         "en/start/installation",
@@ -850,7 +853,8 @@
         "en/tutorial/maturity-assessment",
         "en/tutorial/fit-gap",
         "en/tutorial/solution-proposal",
-        "en/tutorial/report-export"
+        "en/tutorial/report-export",
+        "en/project/faq"
       ],
       "verification": "VERIFIED",
       "publication": "PUBLIC_PREVIEW"
@@ -1595,6 +1599,96 @@
       "diagrams": [],
       "artifacts": [],
       "dependsOn": [],
+      "verification": "VERIFIED",
+      "publication": "PUBLIC_PREVIEW"
+    },
+    {
+      "id": "start/downloads",
+      "title": "选择 Windows 版本",
+      "audience": ["user"],
+      "journey": "Choose and verify a Windows edition",
+      "purpose": "Verify package checksums, install separately and isolate data",
+      "category": "how-to",
+      "sources": ["README.zh-CN.md", "scripts/windows-runtime.lock.json", "scripts/setup-windows.ps1", "scripts/start-windows.ps1", "apps/web/package.json"],
+      "tests": ["docs-site/scripts/check-browser.mjs"],
+      "diagrams": [],
+      "artifacts": [],
+      "dependsOn": ["start/installation", "project/versions", "guides/recovery", "project/preview"],
+      "verification": "VERIFIED",
+      "publication": "PUBLIC_PREVIEW"
+    },
+    {
+      "id": "en/start/downloads",
+      "title": "Choose a Windows edition",
+      "audience": ["user"],
+      "journey": "Choose and verify a Windows edition",
+      "purpose": "Verify package checksums, install separately and isolate data",
+      "category": "how-to",
+      "sources": ["README.md", "scripts/windows-runtime.lock.json", "scripts/setup-windows.ps1", "scripts/start-windows.ps1", "apps/web/package.json"],
+      "tests": ["docs-site/scripts/check-browser.mjs"],
+      "diagrams": [],
+      "artifacts": [],
+      "dependsOn": ["en/start/installation", "en/project/versions", "en/guides/recovery", "en/project/preview"],
+      "verification": "VERIFIED",
+      "publication": "PUBLIC_PREVIEW"
+    },
+    {
+      "id": "project/versions",
+      "title": "版本对照与 08J 更新",
+      "audience": ["user", "developer"],
+      "journey": "Compare editions and their contracts",
+      "purpose": "Use verified edition-specific evidence and migration limits",
+      "category": "project",
+      "sources": ["README.zh-CN.md", "core/backup.py", "apps/api/config.py"],
+      "tests": ["docs-site/scripts/check-browser.mjs"],
+      "diagrams": [],
+      "artifacts": ["docs-site/public/reference-files/openapi-08j.json", "docs-site/public/reference-files/sqlite-schema-08j.json"],
+      "dependsOn": ["project/preview", "reference/api", "reference/database"],
+      "verification": "VERIFIED",
+      "publication": "PUBLIC_PREVIEW"
+    },
+    {
+      "id": "en/project/versions",
+      "title": "Edition comparison and 08J changes",
+      "audience": ["user", "developer"],
+      "journey": "Compare editions and their contracts",
+      "purpose": "Use verified edition-specific evidence and migration limits",
+      "category": "project",
+      "sources": ["README.md", "core/backup.py", "apps/api/config.py"],
+      "tests": ["docs-site/scripts/check-browser.mjs"],
+      "diagrams": [],
+      "artifacts": ["docs-site/public/reference-files/openapi-08j.json", "docs-site/public/reference-files/sqlite-schema-08j.json"],
+      "dependsOn": ["en/project/preview", "en/reference/api", "en/reference/database"],
+      "verification": "VERIFIED",
+      "publication": "PUBLIC_PREVIEW"
+    },
+    {
+      "id": "project/faq",
+      "title": "版本与数据常见问题",
+      "audience": ["user"],
+      "journey": "Resolve edition and data questions",
+      "purpose": "Choose an edition, install it and plan backup and recovery",
+      "category": "project",
+      "sources": ["scripts/setup-windows.ps1", "scripts/start-windows.ps1", "core/backup.py"],
+      "tests": [],
+      "diagrams": [],
+      "artifacts": [],
+      "dependsOn": ["project/versions", "start/installation", "start/downloads", "guides/recovery"],
+      "verification": "VERIFIED",
+      "publication": "PUBLIC_PREVIEW"
+    },
+    {
+      "id": "en/project/faq",
+      "title": "Edition and data FAQ",
+      "audience": ["user"],
+      "journey": "Resolve edition and data questions",
+      "purpose": "Choose an edition, install it and plan backup and recovery",
+      "category": "project",
+      "sources": ["scripts/setup-windows.ps1", "scripts/start-windows.ps1", "core/backup.py"],
+      "tests": [],
+      "diagrams": [],
+      "artifacts": [],
+      "dependsOn": ["en/project/versions", "en/start/installation", "en/start/downloads", "en/guides/recovery"],
       "verification": "VERIFIED",
       "publication": "PUBLIC_PREVIEW"
     }

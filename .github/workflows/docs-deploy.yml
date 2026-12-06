@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   build:
-    if: inputs.owner_approved && github.ref == 'refs/heads/main'
+    if: inputs.owner_approved && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/docs/r8-publication-20261206' || github.ref == 'refs/heads/docs/retailforge-publication')
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     env:

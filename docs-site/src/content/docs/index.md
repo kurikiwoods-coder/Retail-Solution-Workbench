@@ -1,15 +1,15 @@
 ---
-title: 零售解决方案工作台
-description: 在本地 Windows 工作站把零售调研整理成可追溯的 ERP 需求、决策和提案。
+title: RetailForge Studio
+description: 面向零售 ERP 售前、业务需求工程、适配差距分析和方案设计的开源本地工作台。
 template: splash
 hero:
-  tagline: 面向零售 ERP 售前的本地工作台。把调研证据贯穿到需求、适配差距、财务测算与提案评审。
+  tagline: 从复杂业务到工程化解决方案。
   image:
     file: ../../assets/workbench-process.png
-    alt: 零售解决方案工作台展示合成库存对账流程和修订详情
+    alt: R8 公开预览展示合成库存对账流程和修订详情
   actions:
-    - text: 安装公开预览
-      link: ./start/installation/
+    - text: 选择 Windows 版本
+      link: ./start/downloads/
       icon: right-arrow
     - text: 跟做首个项目
       link: ./tutorial/first-workflow/
@@ -25,9 +25,9 @@ hero:
 
 ## 公开预览
 
-Retail Solution Workbench 为 Windows 11 x64 工作站上的单个用户提供早期公开预览。应用只监听本机回环。请使用可信输入，仅在本机使用 API。生产部署超出支持范围。使用前请阅读[预览范围和安全状态](./project/preview/)。
+RetailForge Studio 是面向零售 ERP 售前的开源本地工作台。将调研证据关联到业务需求、适配差距决策、流程设计和经过评审的解决方案。当前公开预览适用于 Windows 11 x64 工作站上的单个用户。请使用可信输入，并保持 API 在本机回环地址。生产部署超出支持范围。[预览范围和安全状态](./project/preview/)。
 
-[返回 GitHub 仓库](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench)
+[原始应用源码（main 分支）](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/tree/main) · [版本对照](./project/versions/)
 
 ## 快速开始
 
@@ -67,16 +67,16 @@ Retail Solution Workbench 为 Windows 11 x64 工作站上的单个用户提供�
 
 <div class="showcase-gallery">
   <section>
-    <h3>财务方案</h3>
+    <h3>项目工作区</h3>
     <figure>
-      <a href="./product/value-scenario.png"><img src="./product/value-scenario.png" alt="价值测算页面显示合成场景的总拥有成本、收益、投资回报率和回收期" width="1320" height="880" loading="lazy"></a>
-      <figcaption>比较基准财务方案并查看计算依据。</figcaption>
+      <a href="./product/retailforge/dashboard-zh.webp"><img src="./product/retailforge/dashboard-zh.webp" alt="RetailForge Studio 中文项目工作区显示合成零售项目" width="1360" height="907" loading="lazy"></a>
+      <figcaption>打开项目并切换工作语言。</figcaption>
     </figure>
   </section>
   <section>
     <h3>已评审报告</h3>
     <figure>
-      <a href="./product/approved-report.png"><img src="./product/approved-report.png" alt="已批准的报告显示固定修订、文件格式、大小和 SHA-256 摘要" width="1320" height="880" loading="lazy"></a>
+      <a href="./product/retailforge/report-export.webp"><img src="./product/retailforge/report-export.webp" alt="RetailForge Studio 中已批准的报告显示固定修订和导出格式" width="1360" height="907" loading="lazy"></a>
       <figcaption>核对批准版本及可下载的文件。</figcaption>
     </figure>
   </section>
@@ -106,4 +106,4 @@ React 界面与 FastAPI 共用一个本机回环地址。SQLite 在本地保存�
 
 ## 项目
 
-参阅[开发指南](./developer/contributing/)、[预览支持与路线图](./project/preview/)或[运维参考](./reference/operations/)。源码采用 MIT 许可证。[GitHub 项目](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench) · [MIT 许可证](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/LICENSE)
+参阅[开发指南](./developer/contributing/)、[预览支持与路线图](./project/preview/)、[运维参考](./reference/operations/)或[版本与数据常见问题](./project/faq/)。源码采用 MIT 许可证。[GitHub 项目](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench) · [MIT 许可证](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/LICENSE)
