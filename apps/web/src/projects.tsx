@@ -14,13 +14,15 @@ import {
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
-import { projectPath, type Project } from './api'
+import { ApiError, pendingProjectCreation, projectPath, type Project } from './api'
 import { ArchiveFilter, RecordStatus } from './directory'
 import type { Locale, Messages } from './i18n'
+import { writeErrorKey, type ReadErrorKey, type WriteErrorKey } from './request-errors'
+import { EditingLanguage, useUnsavedForm } from './unsaved-changes'
 
 interface ProjectFormProps {
   messages: Messages
-  onCreate: (name: string) => Promise<void>
+  onCreate: (name: string, creationId: string, reconcile: boolean) => Promise<void>
   disabled?: boolean
 }
 
@@ -29,34 +31,51 @@ function ProjectForm({ messages, onCreate, disabled }: ProjectFormProps) {
   const [name, setName] = useState('')
   const [pending, setPending] = useState(false)
   const submitting = useRef(false)
-  const [error, setError] = useState<'nameRequired' | 'failedToCreate' | null>(null)
+  const attempt = useRef<string | null>(null)
+  const [error, setError] = useState<WriteErrorKey | 'nameRequired' | 'failedToCreate' | 'recoverProjectName' | null>(null)
+  const { formProps, rebase, requestClose } = useUnsavedForm()
+  const uncertain = error === 'recordWriteUncertain' || error === 'recoverProjectName'
 
   function updateOpen(next: boolean) {
     if (submitting.current) return
-    setOpen(next)
-    if (!next) {
-      setName('')
-      setError(null)
+    if (next) {
+      if (pendingProjectCreation()) setError('recordWriteUncertain')
+      setOpen(true)
+    } else {
+      requestClose(() => {
+        setOpen(false)
+        setName('')
+        setError(null)
+        attempt.current = null
+      })
     }
   }
 
-  async function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    if (submitting.current) return
-    const cleanedName = name.trim()
-    if (!cleanedName) {
+  async function save(reconcile: boolean) {
+    if (submitting.current || uncertain !== reconcile) return
+    const cleanedName = reconcile ? attempt.current || name.trim() : name.trim()
+    if (!reconcile && !cleanedName) {
       setError('nameRequired')
       return
     }
     submitting.current = true
+    const id = reconcile ? pendingProjectCreation() : undefined
+    attempt.current = cleanedName
     setError(null)
     setPending(true)
     try {
-      await onCreate(cleanedName)
+      await onCreate(cleanedName, id ?? crypto.randomUUID(), reconcile)
+      rebase()
       setOpen(false)
       setName('')
-    } catch {
-      setError('failedToCreate')
+      attempt.current = null
+    } catch (failure) {
+      const message = writeErrorKey(failure)
+      if (reconcile && failure instanceof ApiError && failure.status === 422 && failure.writeOutcomeUnknown) {
+        setError('recoverProjectName')
+      } else {
+        setError(message === 'recordSaveFailed' ? 'failedToCreate' : message)
+      }
     } finally {
       submitting.current = false
       setPending(false)
@@ -73,7 +92,10 @@ function ProjectForm({ messages, onCreate, disabled }: ProjectFormProps) {
           <DialogTitle>{messages.newProject}</DialogTitle>
           <DialogDescription>{messages.newProjectDescription}</DialogDescription>
         </DialogHeader>
-        <form onSubmit={submit} noValidate className="grid gap-5">
+        <form {...formProps} onSubmit={(event: FormEvent<HTMLFormElement>) => {
+          event.preventDefault()
+          void save(false)
+        }} noValidate className="grid gap-5">
           <div className="grid gap-2">
             <Label htmlFor="project-name">{messages.name}</Label>
             <Input
@@ -84,24 +106,28 @@ function ProjectForm({ messages, onCreate, disabled }: ProjectFormProps) {
               value={name}
               onChange={(event) => {
                 setName(event.target.value)
-                if (error) setError(null)
+                if (error && !uncertain) setError(null)
               }}
               aria-invalid={error === 'nameRequired' || undefined}
               aria-describedby={error ? 'project-form-error' : undefined}
-              disabled={pending}
+              disabled={pending || uncertain && Boolean(attempt.current)}
               autoComplete="off"
             />
             {error && <p id="project-form-error" role="alert" className="text-sm text-destructive">{messages[error]}</p>}
           </div>
           <DialogFooter>
+            {uncertain && <Button type="button" variant="outline" disabled={pending} onClick={() => void save(true)}>
+              {messages.reconcileProject}
+            </Button>}
             <DialogClose asChild>
               <Button type="button" variant="outline" disabled={pending}>{messages.cancel}</Button>
             </DialogClose>
-            <Button type="submit" className="primary-action" disabled={pending}>
+            <Button type="submit" className="primary-action" disabled={pending || uncertain}>
               {pending ? messages.creatingProject : messages.createProject}
             </Button>
           </DialogFooter>
         </form>
+        <EditingLanguage messages={messages} />
       </DialogContent>
     </Dialog>
   )
@@ -112,7 +138,7 @@ interface ProjectListProps extends ProjectFormProps {
   selectedId: string
   onSelect: (id: string) => void
   onOpen: (event: MouseEvent<HTMLAnchorElement>, id: string) => void
-  load: 'loading' | 'ready' | 'failed'
+  load: 'loading' | 'ready' | ReadErrorKey
   onRetry: () => void
   locale: Locale
 }
@@ -137,9 +163,9 @@ export function ProjectsPage({ projects, selectedId, onSelect, onOpen, load, onR
       </div>
       <section className="surface" aria-label={messages.projects}>
         {load === 'loading' && <p className="workspace-state" role="status">{messages.loading}</p>}
-        {load === 'failed' && (
+        {load !== 'loading' && load !== 'ready' && (
           <div className="workspace-state">
-            <p role="alert">{messages.listLoadFailed}</p>
+            <p role="alert">{load === 'recordLoadFailed' ? messages.listLoadFailed : messages[load]}</p>
             <Button variant="outline" onClick={onRetry}>{messages.retry}</Button>
           </div>
         )}

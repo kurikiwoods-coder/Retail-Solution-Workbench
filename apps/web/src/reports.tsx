@@ -136,12 +136,12 @@ export function ReportsPage({ project, text, messages, locale }: ReportProps) {
         <DraftDialog assessments={assessments.value} scenarios={scenarios.value} path={path} text={text} messages={messages} locale={locale} refresh={reports.refresh} />}
     </div>
     {project.status === 'ACTIVE' && <>
-      {!assessments.value && <ListState status={assessments.failed ? 'failed' : 'loading'} retry={assessments.refresh} messages={messages} />}
-      {!scenarios.value && <ListState status={scenarios.failed ? 'failed' : 'loading'} retry={scenarios.refresh} messages={messages} />}
+      {!assessments.value && <ListState status={assessments.failed ?? 'loading'} retry={assessments.refresh} messages={messages} />}
+      {!scenarios.value && <ListState status={scenarios.failed ?? 'loading'} retry={scenarios.refresh} messages={messages} />}
       {assessments.value && scenarios.value && (!assessments.value.length || !scenarios.value.length) &&
         <p className="workspace-state">{text.reportPrerequisites}</p>}
     </>}
-    {!reports.value ? <ListState status={reports.failed ? 'failed' : 'loading'} retry={reports.refresh} messages={messages} /> :
+    {!reports.value ? <ListState status={reports.failed ?? 'loading'} retry={reports.refresh} messages={messages} /> :
       reports.value.length ? <div className="divide-y">{reports.value.map((report) => {
         const reportPath = recordPath(path, report.id)
         const assessment = assessments.value?.find(({ id }) => id === report.assessment_id)?.current_revision

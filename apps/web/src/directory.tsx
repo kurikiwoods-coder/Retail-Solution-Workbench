@@ -3,12 +3,14 @@ import { Button } from '@/components/ui/button'
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import { ApiError, listRecords, writeRecord, type DirectoryRecord } from './api'
+import { listRecords, writeRecord, type DirectoryRecord } from './api'
 import type { Messages } from './i18n'
+import { readErrorKey, writeErrorKey, type ReadErrorKey, type WriteErrorKey } from './request-errors'
+import { EditingLanguage, useUnsavedForm } from './unsaved-changes'
 
 export function useDirectory<T extends DirectoryRecord>(path: string) {
   const [records, setRecords] = useState<T[]>([])
-  const [status, setStatus] = useState<'loading' | 'ready' | 'failed'>('loading')
+  const [status, setStatus] = useState<'loading' | 'ready' | ReadErrorKey>('loading')
   const [attempt, setAttempt] = useState(0)
   useEffect(() => {
     const controller = new AbortController()
@@ -17,8 +19,8 @@ export function useDirectory<T extends DirectoryRecord>(path: string) {
         setRecords(values)
         setStatus('ready')
       }
-    }, () => {
-      if (!controller.signal.aborted) setStatus('failed')
+    }, (error: unknown) => {
+      if (!controller.signal.aborted) setStatus(readErrorKey(error))
     })
     return () => controller.abort()
   }, [path, attempt])
@@ -45,12 +47,12 @@ export function upsertRecord<T extends DirectoryRecord>(records: T[], record: T)
 }
 
 export function ListState({ status, retry, messages }: {
-  status: 'loading' | 'failed'
+  status: 'loading' | ReadErrorKey
   retry: () => void
   messages: Messages
 }) {
   if (status === 'loading') return <p className="workspace-state" role="status">{messages.recordLoading}</p>
-  return <div className="workspace-state"><p role="alert">{messages.recordLoadFailed}</p><Button variant="outline" onClick={retry}>{messages.retry}</Button></div>
+  return <div className="workspace-state"><p role="alert">{messages[status]}</p><Button variant="outline" onClick={retry}>{messages.retry}</Button></div>
 }
 
 export function ArchiveFilter({ enabled, onChange, messages }: { enabled: boolean; onChange: (show: boolean) => void; messages: Messages }) {
@@ -69,7 +71,7 @@ interface RecordDialogProps {
   submitLabel: string
   messages: Messages
   trigger: ReactNode
-  children?: ReactNode
+  children?: ReactNode | ((requestDiscard: ReturnType<typeof useUnsavedForm>['requestClose']) => ReactNode)
   onSubmit: (data: FormData) => Promise<void>
 }
 
@@ -77,23 +79,33 @@ export function RecordDialog({ title, description, submitLabel, messages, trigge
   const [open, setOpen] = useState(false)
   const [pending, setPending] = useState(false)
   const submitting = useRef(false)
-  const [error, setError] = useState<null | 'recordConflict' | 'recordInvalid' | 'recordSaveFailed'>(null)
+  const [error, setError] = useState<WriteErrorKey | null>(null)
+  const { formProps, rebase, requestClose } = useUnsavedForm()
+  const uncertain = error === 'recordWriteUncertain'
+
+  function updateOpen(next: boolean) {
+    if (submitting.current) return
+    if (next) {
+      setError(null)
+      setOpen(true)
+    } else {
+      requestClose(() => setOpen(false))
+    }
+  }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (submitting.current) return
+    if (submitting.current || uncertain) return
     const form = event.currentTarget
     submitting.current = true
     setPending(true)
     setError(null)
     try {
       await onSubmit(new FormData(form))
+      rebase()
       setOpen(false)
     } catch (failure) {
-      const status = failure instanceof ApiError ? failure.status : 0
-      if (status === 409) setError('recordConflict')
-      else if (status === 422) setError('recordInvalid')
-      else setError('recordSaveFailed')
+      setError(writeErrorKey(failure))
     } finally {
       submitting.current = false
       setPending(false)
@@ -101,21 +113,24 @@ export function RecordDialog({ title, description, submitLabel, messages, trigge
   }
 
   return (
-    <Dialog open={open} onOpenChange={(next) => { if (!submitting.current) { setError(null); setOpen(next) } }}>
+    <Dialog open={open} onOpenChange={updateOpen}>
       <DialogTrigger asChild>{trigger}</DialogTrigger>
       <DialogContent showCloseButton={false} className="record-dialog">
         <DialogHeader>
           <DialogTitle>{title}</DialogTitle>
           <DialogDescription className={description ? undefined : 'sr-only'}>{description ?? title}</DialogDescription>
         </DialogHeader>
-        <form className="grid gap-4" onSubmit={submit}>
-          <fieldset className="grid gap-4" disabled={pending}>{children}</fieldset>
+        <form {...formProps} className="grid gap-4" onSubmit={submit}>
+          <fieldset className="grid gap-4" disabled={pending}>
+            {typeof children === 'function' ? children(requestClose) : children}
+          </fieldset>
           {error && <p role="alert" className="text-sm text-destructive">{messages[error]}</p>}
           <DialogFooter>
             <DialogClose asChild><Button type="button" variant="outline" disabled={pending}>{messages.cancel}</Button></DialogClose>
-            <Button className="primary-action" type="submit" disabled={pending}>{pending ? messages.saving : submitLabel}</Button>
+            <Button className="primary-action" type="submit" disabled={pending || uncertain}>{pending ? messages.saving : submitLabel}</Button>
           </DialogFooter>
         </form>
+        <EditingLanguage messages={messages} />
       </DialogContent>
     </Dialog>
   )

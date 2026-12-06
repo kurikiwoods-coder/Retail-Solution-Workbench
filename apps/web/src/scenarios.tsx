@@ -230,7 +230,7 @@ function ScenarioResultView({ revision, text, locale }: { revision: ScenarioRevi
 
 function ScenarioHistory({ path, current, ...props }: ScenarioRecordProps & { path: string; current: number }) {
   const history = useResource((signal) => listRecords<ScenarioRevision>(path, signal), path)
-  if (!history.value) return <ListState status={history.failed ? 'failed' : 'loading'} retry={history.refresh} messages={props.messages} />
+  if (!history.value) return <ListState status={history.failed ?? 'loading'} retry={history.refresh} messages={props.messages} />
   const { text } = props
   const revisions = history.value.filter((revision) => revision.revision !== current)
   return <div className="grid gap-2 px-4 pb-4">
@@ -253,7 +253,7 @@ export function ScenariosPage({ project, text, messages, locale }: ScenarioRecor
       <h2>{text.scenarios}</h2>
       {project.status === 'ACTIVE' && <ScenarioEditor collection={path} text={text} messages={messages} refresh={scenarios.refresh} />}
     </div>
-    {!scenarios.value ? <ListState status={scenarios.failed ? 'failed' : 'loading'} retry={scenarios.refresh} messages={messages} /> :
+    {!scenarios.value ? <ListState status={scenarios.failed ?? 'loading'} retry={scenarios.refresh} messages={messages} /> :
       scenarios.value.length ? <div className="divide-y">{scenarios.value.map((scenario) => {
         const revision = scenario.current_revision
         return <article key={scenario.id} aria-label={revision.name}>

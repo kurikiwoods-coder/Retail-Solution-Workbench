@@ -108,7 +108,7 @@ function ImpactPanel({ node, impact, messages, text }: {
 }) {
   if (!node) return <p className="text-sm text-muted-foreground">{text.impactHint}</p>
   if (!impact.value || impact.value.requirement_id !== node.id || impact.value.revision !== node.revision) {
-    return <ListState status={impact.failed ? 'failed' : 'loading'} retry={impact.refresh} messages={messages} />
+    return <ListState status={impact.failed ?? 'loading'} retry={impact.refresh} messages={messages} />
   }
   if (!impact.value.impacted.length) return <p role="status" className="text-sm text-muted-foreground">{text.noImpact}</p>
 
@@ -147,7 +147,7 @@ function TraceExports({ path, project, messages, text, locale }: {
         onSubmit={async () => { await writeRecord(path, 'POST', {}); snapshots.refresh() }}
       />}
     </div>
-    {!snapshots.value ? <ListState status={snapshots.failed ? 'failed' : 'loading'} retry={snapshots.refresh} messages={messages} /> :
+    {!snapshots.value ? <ListState status={snapshots.failed ?? 'loading'} retry={snapshots.refresh} messages={messages} /> :
       !snapshots.value.length ? <p className="workspace-state">{text.noSnapshots}</p> :
       <Table>
         <caption className="sr-only">{text.snapshots}</caption>
@@ -208,7 +208,7 @@ export function TraceabilityPage({ project, messages, locale }: { project: Proje
             text={text} messages={messages} onCreate={refresh} />}
         </div>
       </div>
-      {(!graph.value || graph.failed) && <ListState status={graph.failed ? 'failed' : 'loading'} retry={refresh} messages={messages} />}
+      {(!graph.value || graph.failed) && <ListState status={graph.failed ?? 'loading'} retry={refresh} messages={messages} />}
       {graph.value && (graph.value.nodes.length ?
         <div className="trace-graph">
           {graph.value.edges.length ? <>

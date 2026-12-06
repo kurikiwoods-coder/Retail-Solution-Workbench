@@ -56,7 +56,12 @@ const checks = await withInstance(python, ({ withServer, env }) => withServer(as
       assert.equal(await input.evaluate(node => node.validity.valueMissing), true);
       assert.deepEqual(await api("/projects", 200), before);
       await input.fill(name);
-      await page.reload();
+      const leaving = page.waitForEvent("dialog");
+      const reloading = page.reload();
+      const confirmation = await leaving;
+      assert.equal(confirmation.type(), "beforeunload");
+      await confirmation.accept();
+      await reloading;
       await control(page, "button", title).click();
       assert.equal(await control(dialog, "textbox", label).inputValue(), "");
       assert.deepEqual(await api("/projects", 200), before);

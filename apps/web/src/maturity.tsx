@@ -1,4 +1,4 @@
-import { useId, useState } from 'react'
+import { useId, useRef, useState } from 'react'
 import { Plus } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -64,7 +64,7 @@ function RubricFields({ rubric, text, locale }: { rubric: Rubric; text: Discover
         const label = question.prompt ? question.id : `${text[dimension.id]} ${index + 1}`
         const prompt = questionText(question, 'prompt', locale)
         return <div key={question.id} className="grid gap-3 border-t pt-3">
-          <input name="question" type="hidden" value={question.id} />
+          <input name="question" type="hidden" value={question.id} data-track-edits />
           <input name={`belongs-${question.id}`} type="hidden" value={dimension.id} />
           <TextField name={`prompt-${question.id}`} label={`${text.question} ${label}`} value={question.prompt} maxLength={400} required />
           {prompt !== question.prompt && <p className="text-sm text-muted-foreground">{prompt}</p>}
@@ -85,16 +85,24 @@ function RubricFields({ rubric, text, locale }: { rubric: Rubric; text: Discover
   })}</>
 }
 
-function AssessmentFields({ rubrics, assessment, evidence, text, locale }: { rubrics: Rubric[]; assessment?: AssessmentRevision; evidence: Evidence[]; text: DiscoveryText; locale: Locale }) {
+function AssessmentFields({ rubrics, assessment, evidence, text, locale, requestDiscard }: {
+  rubrics: Rubric[]; assessment?: AssessmentRevision; evidence: Evidence[]; text: DiscoveryText; locale: Locale
+  requestDiscard: (action: () => void, within?: HTMLElement) => void
+}) {
   const [version, setVersion] = useState(assessment?.rubric_version ?? rubrics[0]?.version)
   const rubric = rubrics.find((item) => item.version === version)
+  const rubricFields = useRef<HTMLDivElement>(null)
   return <>
     <TextField name="name" label={text.assessmentName} value={assessment?.name} required />
     <label className="grid gap-2 text-sm font-medium">{text.rubricVersion}
-      <select name="rubric_version" className="record-input" value={version} onChange={(event) => setVersion(Number(event.target.value))} required>
+      <select name="rubric_version" className="record-input" value={version} onChange={(event) => {
+        const next = Number(event.target.value)
+        requestDiscard(() => setVersion(next), rubricFields.current ?? undefined)
+      }} required>
         {rubrics.map((item) => <option key={item.version} value={item.version}>{text.revision} {item.version}</option>)}
       </select>
     </label>
+    <div ref={rubricFields} className="grid gap-4">
     <MissingDimensions dimensions={rubric?.missing_dimensions} text={text} />
     {rubric?.dimensions.map((dimension) => <fieldset key={`${rubric.version}-${dimension.id}`} className="grid gap-4 rounded-md border p-3">
       <legend className="px-1 font-semibold">{text[dimension.id]}</legend>
@@ -128,6 +136,7 @@ function AssessmentFields({ rubrics, assessment, evidence, text, locale }: { rub
       </div>
       <TextField name={`rationale-${dimension.id}`} label={`${text.rationale} · ${text[dimension.id]}`} value={assessment?.priorities?.[dimension.id]?.rationale} multiline />
     </fieldset>)}
+    </div>
   </>
 }
 
@@ -172,7 +181,7 @@ function AssessmentHistory({ assessment, path, text, locale, messages }: { asses
   const current = assessment.current_revision
   const previous = history.value?.filter((item) => item.revision !== current.revision) ?? []
   const comparison = previous.find((item) => item.revision === selected) ?? previous[0]
-  if (!history.value) return <ListState status={history.failed ? 'failed' : 'loading'} retry={history.refresh} messages={messages} />
+  if (!history.value) return <ListState status={history.failed ?? 'loading'} retry={history.refresh} messages={messages} />
   return <div className="grid gap-3 p-4">
     <p className="text-sm">{text.current} · {text.revision} {current.revision} · {text.rubricVersion} {current.rubric_version}</p>
     {comparison && <>
@@ -229,7 +238,7 @@ export function MaturityPage({ project, messages, text, locale }: MaturityProps)
         else await writeRecord(assessmentPath, 'POST', fields)
         assessments.refresh()
       }}>
-      <AssessmentFields rubrics={rubrics.value ?? []} assessment={revision} text={text} locale={locale} evidence={evidence.value ?? []} />
+      {(requestDiscard) => <AssessmentFields rubrics={rubrics.value ?? []} assessment={revision} text={text} locale={locale} evidence={evidence.value ?? []} requestDiscard={requestDiscard} />}
     </RecordDialog>
   }
 
@@ -238,7 +247,7 @@ export function MaturityPage({ project, messages, text, locale }: MaturityProps)
       <div className="section-toolbar"><h2 id="rubric-heading">{text.rubric}</h2>
         {writable && latestRubric && <RubricEditor rubric={latestRubric} path={rubricPath} text={text} locale={locale} messages={messages} refresh={rubrics.refresh} />}
       </div>
-      {!rubrics.value ? <ListState status={rubrics.failed ? 'failed' : 'loading'} retry={rubrics.refresh} messages={messages} /> : (
+      {!rubrics.value ? <ListState status={rubrics.failed ?? 'loading'} retry={rubrics.refresh} messages={messages} /> : (
         <details className="p-4 text-sm"><summary>{text.rubricHistory}{latestRubric && ` · ${text.current} ${latestRubric.version}`}</summary>
           <div className="mt-3 grid gap-2">{rubrics.value.map((rubric) => <details key={rubric.version} className="rounded-md border p-3">
             <summary className="font-medium">{text.rubricVersion} {rubric.version}</summary>
@@ -256,7 +265,7 @@ export function MaturityPage({ project, messages, text, locale }: MaturityProps)
     </section>
     <section className="surface" aria-labelledby="assessment-heading">
       <div className="section-toolbar"><h2 id="assessment-heading">{text.assess}</h2>{writable && assessmentDialog()}</div>
-      {!assessments.value ? <ListState status={assessments.failed ? 'failed' : 'loading'} retry={assessments.refresh} messages={messages} /> : (
+      {!assessments.value ? <ListState status={assessments.failed ?? 'loading'} retry={assessments.refresh} messages={messages} /> : (
         assessments.value.length ? <div className="divide-y">{assessments.value.map((assessment) => {
           const revision = assessment.current_revision
           return <article key={assessment.id}>

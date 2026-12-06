@@ -176,7 +176,7 @@ function ProcessPanel({ kind, project, messages, text, references }: Omit<Props,
         <ProcessEditor current={current} kind={kind} path={path} text={text} messages={messages} {...references}
           refresh={() => { setSelected(undefined); revisions.refresh() }} />}
     </div>
-    {!revisions.value || revisions.failed ? <ListState status={revisions.failed ? 'failed' : 'loading'} retry={revisions.refresh} messages={messages} /> :
+    {!revisions.value || revisions.failed ? <ListState status={revisions.failed ?? 'loading'} retry={revisions.refresh} messages={messages} /> :
       shown ? <div className="grid min-w-0 gap-3 p-4">
         <label className="grid max-w-lg gap-2 text-sm font-medium">{text.history}
           <select className="record-input" value={shown.revision} onChange={(event) => setSelected(Number(event.target.value))}>
@@ -201,8 +201,8 @@ export function ProcessesPage({ project, messages, locale }: Props) {
 
   return <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-5">
     {project.status === 'ACTIVE' && !references && <>
-      {!requirements.value && <ListState status={requirements.failed ? 'failed' : 'loading'} retry={requirements.refresh} messages={messages} />}
-      {!evidence.value && <ListState status={evidence.failed ? 'failed' : 'loading'} retry={evidence.refresh} messages={messages} />}
+      {!requirements.value && <ListState status={requirements.failed ?? 'loading'} retry={requirements.refresh} messages={messages} />}
+      {!evidence.value && <ListState status={evidence.failed ?? 'loading'} retry={evidence.refresh} messages={messages} />}
     </>}
     {processKinds.map((kind) =>
       <ProcessPanel key={kind} kind={kind} project={project} messages={messages} text={text} references={references} />)}

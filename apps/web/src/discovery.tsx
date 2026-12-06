@@ -50,7 +50,7 @@ function StakeholderField({ stakeholders, stakeholderId, text }: { stakeholders?
 function SourceHistory({ path, text, messages }: { path: string; text: DiscoveryText; messages: Messages }) {
   const history = useResource((signal) => listRecords<SourceRevision>(path, signal), path)
   return <div className="grid gap-3">
-    {!history.value && <ListState status={history.failed ? 'failed' : 'loading'} retry={history.refresh} messages={messages} />}
+    {!history.value && <ListState status={history.failed ?? 'loading'} retry={history.refresh} messages={messages} />}
     {history.value?.map((revision) => <details key={revision.id} className="rounded-md border p-3">
       <summary className="font-medium">{text.revision} {revision.revision} · {revision.title}</summary>
       <dl className="scope-values">
@@ -86,7 +86,7 @@ function EvidenceRevisionField({ path, messages, text }: { path: string; message
   return <>
     <label className="grid gap-2 text-sm font-medium">{text.sourceRevision}
       <select className="record-input" name="source_revision_id" required>
-        <option value="" disabled>{revisions.failed ? messages.recordLoadFailed : messages.recordLoading}</option>
+        <option value="" disabled>{messages[revisions.failed ?? 'recordLoading']}</option>
         {revisions.value?.map((revision) => <option key={revision.id} value={revision.id}>{revision.title} · {text.revision} {revision.revision}</option>)}
       </select>
     </label>
@@ -136,7 +136,7 @@ export function DiscoveryPage({ project, messages, text }: DiscoveryProps) {
   return <div className="grid gap-5">
     <section className="surface" aria-labelledby="discovery-sources">
       <div className="section-toolbar"><h2 id="discovery-sources">{text.sources}</h2>{writable && sourceDialog()}</div>
-      {!sources.value ? <ListState status={sources.failed ? 'failed' : 'loading'} retry={sources.refresh} messages={messages} /> : <>
+      {!sources.value ? <ListState status={sources.failed ?? 'loading'} retry={sources.refresh} messages={messages} /> : <>
         <div className="table-toolbar"><ArchiveFilter enabled={showArchivedSources} onChange={setShowArchivedSources} messages={messages} /></div>
         {visibleSources.length ? <div className="divide-y">{visibleSources.map((source) => {
           const revision = source.current_revision
@@ -165,7 +165,7 @@ export function DiscoveryPage({ project, messages, text }: DiscoveryProps) {
             evidence.refresh()
           }}><EvidenceFields sources={activeSources} sourcePath={sourcePath} messages={messages} text={text} /></RecordDialog>}
       </div>
-      {!evidence.value ? <ListState status={evidence.failed ? 'failed' : 'loading'} retry={evidence.refresh} messages={messages} /> : <>
+      {!evidence.value ? <ListState status={evidence.failed ?? 'loading'} retry={evidence.refresh} messages={messages} /> : <>
         <div className="table-toolbar"><ArchiveFilter enabled={showArchivedEvidence} onChange={setShowArchivedEvidence} messages={messages} /></div>
         {visibleEvidence.length ? <Table>
           <TableHeader><TableRow>{[text.locator, text.excerpt, text.sourceRevision, messages.actions].map((heading) => <TableHead key={heading} scope="col">{heading}</TableHead>)}</TableRow></TableHeader>

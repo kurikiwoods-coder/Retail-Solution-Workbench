@@ -14,11 +14,12 @@ export interface CatalogProps {
   discovery: DiscoveryText
 }
 
-export function CatalogSelect({ label, name, value, children, required = false }: {
-  label: string; name: string; value?: string; children: ReactNode; required?: boolean
+export function CatalogSelect({ label, name, value, children, required = false, onChange }: {
+  label: string; name: string; value?: string; children: ReactNode; required?: boolean; onChange?: (value: string) => void
 }) {
   return <label className="grid gap-2 text-sm font-medium">{label}
-    <select className="record-input" name={name} defaultValue={value} required={required}>{children}</select>
+    <select className="record-input" name={name} defaultValue={value} required={required}
+      onChange={(event) => onChange?.(event.target.value)}>{children}</select>
   </label>
 }
 
@@ -42,7 +43,7 @@ function History<T extends { revision: number }>({ path, messages, discovery, di
   const { value, failed, refresh } = useResource((signal) => listRecords<T>(path, signal), path)
   return value ? <div className="mt-2 grid gap-2">{value.map((item) => <div key={item.revision} className="rounded-md border p-3">
     <h4 className="mb-2 font-medium">{discovery.revision} {item.revision}</h4>{display(item)}
-  </div>)}</div> : <ListState status={failed ? 'failed' : 'loading'} retry={refresh} messages={messages} />
+  </div>)}</div> : <ListState status={failed ?? 'loading'} retry={refresh} messages={messages} />
 }
 
 function VersionHistory<T extends { revision: number }>({ path, messages, discovery, label, display }: {
@@ -112,8 +113,8 @@ export function RequirementsPage({ project, messages, text, discovery }: Catalog
 
   return <section className="surface" aria-labelledby="requirements-heading">
     <div className="section-toolbar"><h2 id="requirements-heading" className="sr-only">{text.requirement}</h2>{writable && form()}</div>
-    {(evidence.failed || people.failed) && <ListState status="failed" retry={() => { evidence.refresh(); people.refresh() }} messages={messages} />}
-    {!records.value ? <ListState status={records.failed ? 'failed' : 'loading'} retry={records.refresh} messages={messages} /> : (
+    {(evidence.failed || people.failed) && <ListState status={evidence.failed ?? people.failed ?? 'recordLoadFailed'} retry={() => { evidence.refresh(); people.refresh() }} messages={messages} />}
+    {!records.value ? <ListState status={records.failed ?? 'loading'} retry={records.refresh} messages={messages} /> : (
       records.value.length ? <div className="divide-y">{records.value.map((record) => <article key={record.id} className="p-4">
         <div className="flex flex-wrap justify-between gap-3"><div><h3 className="font-semibold">{record.uid} · {record.current_revision.statement}</h3>
           <p className="text-sm text-muted-foreground">{record.current_revision.in_scope ? text.inScope : text.outOfScope} · {discovery.revision} {record.current_revision.revision}</p></div>
@@ -176,9 +177,9 @@ export function CapabilitiesPage({ project, messages, text, discovery }: Catalog
 
   return <section className="surface" aria-labelledby="capabilities-heading">
     <div className="section-toolbar"><h2 id="capabilities-heading" className="sr-only">{text.capability}</h2>{writable && form()}</div>
-    {sources.failed && <ListState status="failed" retry={sources.refresh} messages={messages} />}
+    {sources.failed && <ListState status={sources.failed} retry={sources.refresh} messages={messages} />}
     {writable && sources.value && activeSources.length === 0 && <p className="px-4 py-2 text-sm text-muted-foreground">{text.sourceMissing}</p>}
-    {!records.value ? <ListState status={records.failed ? 'failed' : 'loading'} retry={records.refresh} messages={messages} /> : (
+    {!records.value ? <ListState status={records.failed ?? 'loading'} retry={records.refresh} messages={messages} /> : (
       records.value.length ? <div className="divide-y">{records.value.map((record) => {
         const current = record.current_revision
         return <article key={record.id} className="p-4">

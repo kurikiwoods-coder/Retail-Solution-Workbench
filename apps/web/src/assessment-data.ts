@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import maturityText from '../../../core/maturity_text.json'
 import type { Locale } from './i18n'
+import { readErrorKey, type ReadErrorKey } from './request-errors'
 
 export type SourceType = 'INTERVIEW' | 'NOTE' | 'REPORT' | 'OTHER'
 export type Authorization = 'UNREVIEWED' | 'LOCAL_ONLY' | 'EXTERNAL_APPROVED'
@@ -104,24 +105,37 @@ export interface Assessment {
   current_revision: AssessmentRevision
 }
 
-export function useResource<T>(load: (signal: AbortSignal) => Promise<T>, key: string, retainValue = false) {
-  const [value, setValue] = useState<T>()
-  const [failed, setFailed] = useState(false)
+interface ResourceResult<T> {
+  scope: { key: string }
+  revision: number
+  attempt: number
+  value?: T
+  failed?: ReadErrorKey
+}
+
+export function useResource<T>(load: (signal: AbortSignal) => Promise<T>, key: string, retainValue = false, revision = 0) {
+  const scope = useMemo(() => ({ key }), [key])
+  const [result, setResult] = useState<ResourceResult<T>>()
   const [attempt, setAttempt] = useState(0)
   useEffect(() => {
     const controller = new AbortController()
-    load(controller.signal).then((result) => {
-      if (!controller.signal.aborted) setValue(result)
-    }, () => {
-      if (!controller.signal.aborted) setFailed(true)
+    load(controller.signal).then((value) => {
+      if (!controller.signal.aborted) setResult({ scope, revision, attempt, value })
+    }, (error: unknown) => {
+      if (!controller.signal.aborted) setResult((previous) => ({
+        scope, revision, attempt, failed: readErrorKey(error),
+        value: retainValue && previous?.scope === scope ? previous.value : undefined,
+      }))
     })
     return () => controller.abort()
-  }, [key, attempt])
-  return { value, failed, refresh: () => {
-    if (!retainValue) setValue(undefined)
-    setFailed(false)
-    setAttempt((value) => value + 1)
-  } }
+  }, [scope, revision, attempt, retainValue])
+  const sameResource = result?.scope === scope
+  const current = sameResource && result.revision === revision && result.attempt === attempt
+  return {
+    value: current || sameResource && retainValue ? result.value : undefined,
+    failed: current ? result.failed : undefined,
+    refresh: () => setAttempt((previous) => previous + 1),
+  }
 }
 
 export const discoveryText = {

@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useRef, useState, type FormEvent, type MouseEventHandler } from 'react'
 import { ArrowUpRight, Sparkles } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { getRecord, listRecords, projectPath, recordPath, writeRecord, type Project } from './api'
@@ -9,6 +9,8 @@ import type { Locale, Messages } from './i18n'
 import { Citation } from './knowledge-citation'
 import type { Candidate, ExtractionRun, ExtractionTask, KnowledgeText, Provider, ReviewDecision } from './knowledge-data'
 import { CatalogSelect } from './requirements'
+import { writeErrorKey, type WriteErrorKey } from './request-errors'
+import { useUnsavedForm } from './unsaved-changes'
 
 interface Props {
   path: string
@@ -17,6 +19,7 @@ interface Props {
   messages: Messages
   locale: Locale
   update: number
+  onNavigate: MouseEventHandler<HTMLAnchorElement>
 }
 
 function ExtractForm({ path, project, text, messages, locale, provider, onRun }: Props & {
@@ -24,34 +27,43 @@ function ExtractForm({ path, project, text, messages, locale, provider, onRun }:
   onRun: () => void
 }) {
   const [task, setTask] = useState<ExtractionTask>('REQUIREMENT')
+  const [requirementId, setRequirementId] = useState('')
   const [authorized, setAuthorized] = useState(false)
   const [pending, setPending] = useState(false)
+  const submitting = useRef(false)
   const [run, setRun] = useState<ExtractionRun>()
-  const [failed, setFailed] = useState(false)
+  const [failure, setFailure] = useState<WriteErrorKey>()
+  const { formProps, rebase } = useUnsavedForm()
   const requirementsPath = projectPath(project.id) + '/requirements'
   const requirements = useResource((signal) => task === 'FIT_GAP' ?
-    listRecords<Requirement>(requirementsPath, signal) : Promise.resolve(undefined), task)
+    listRecords<Requirement>(requirementsPath, signal) : Promise.resolve(undefined), requirementsPath + '/' + task)
 
   async function extract(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (pending || !authorized) return
+    if (submitting.current || failure === 'recordWriteUncertain' || !authorized) return
     const data = new FormData(event.currentTarget)
     const query = readText(data, 'query')
     const requirement = requirements.value?.find(({ id }) => id === readText(data, 'requirement'))
     if (!query || task === 'FIT_GAP' && !requirement) return
+    submitting.current = true
     setAuthorized(false)
     setPending(true)
-    setFailed(false)
+    setFailure(undefined)
     setRun(undefined)
     try {
-      setRun(await writeRecord<ExtractionRun>(path + '/runs', 'POST', {
+      const result = await writeRecord<ExtractionRun>(path + '/runs', 'POST', {
         task, query, authorized: true,
         ...(requirement && { requirement_id: requirement.id, requirement_revision: requirement.current_revision.revision }),
-      }))
+      })
+      setRun(result)
+      if (result.status !== 'FAILED') rebase()
       onRun()
-    } catch {
-      setFailed(true)
+    } catch (error) {
+      const message = writeErrorKey(error)
+      setFailure(message)
+      if (message === 'recordWriteUncertain') onRun()
     } finally {
+      submitting.current = false
       setPending(false)
     }
   }
@@ -59,35 +71,35 @@ function ExtractForm({ path, project, text, messages, locale, provider, onRun }:
   if (!provider.enabled) return <p className="text-sm text-muted-foreground">{text.providerDisabled}</p>
 
   return <>
-    <form className="grid max-w-2xl gap-3" onSubmit={extract}>
+    <form {...formProps} className="grid max-w-2xl gap-3" onSubmit={extract}>
       <fieldset className="grid gap-3" disabled={pending}>
         <legend className="sr-only">{text.extracted}</legend>
         <label className="grid gap-2 text-sm font-medium">{text.task}
-          <select className="record-input" value={task} onChange={(event) =>
+          <select className="record-input" name="task" value={task} onChange={(event) =>
             setTask(event.target.value === 'FIT_GAP' ? 'FIT_GAP' : 'REQUIREMENT')}>
             <option value="REQUIREMENT">{text.REQUIREMENT}</option>
             <option value="FIT_GAP">{text.FIT_GAP}</option>
           </select>
         </label>
         {task === 'FIT_GAP' && (requirements.value ?
-          <CatalogSelect label={fitGapText[locale].requirement} name="requirement" value="" required>
+          <CatalogSelect label={fitGapText[locale].requirement} name="requirement" value={requirementId} onChange={setRequirementId} required>
             <option value="" disabled>{text.chooseRequirement}</option>
             {requirements.value.map(({ id, uid, current_revision }) =>
               <option key={id} value={id}>{uid} · {current_revision.statement} · {text.revision} {current_revision.revision}</option>)}
-          </CatalogSelect> : <ListState status={requirements.failed ? 'failed' : 'loading'} retry={requirements.refresh} messages={messages} />)}
+          </CatalogSelect> : <ListState status={requirements.failed ?? 'loading'} retry={requirements.refresh} messages={messages} />)}
         <TextField name="query" label={text.providerSearch} maxLength={160} required />
         <p className="text-sm text-muted-foreground">{text.provider} · {provider.kind && text[provider.kind]}</p>
         <label className="flex items-start gap-2 text-sm">
           <input className="mt-1" type="checkbox" checked={authorized} onChange={(event) => setAuthorized(event.target.checked)} />
           {text.providerConsent}
         </label>
-        <div><Button type="submit" className="primary-action" disabled={!authorized || task === 'FIT_GAP' && !requirements.value?.length}>
+        <div><Button type="submit" className="primary-action" disabled={failure === 'recordWriteUncertain' || !authorized || task === 'FIT_GAP' && !requirements.value?.length}>
           <Sparkles aria-hidden="true" />{pending ? text.pendingExtraction : text.providerRun}
         </Button></div>
       </fieldset>
     </form>
     {pending && <p role="status" className="text-sm">{text.pendingExtraction}</p>}
-    {failed && <p role="alert" className="text-sm text-destructive">{text.extractionError}</p>}
+    {failure && <p role="alert" className="text-sm text-destructive">{failure === 'recordSaveFailed' ? text.extractionError : messages[failure]}</p>}
     {run && <p className="text-sm" role={run.status === 'FAILED' ? 'alert' : 'status'}>
       {text[run.status]}{run.reason && ' · ' + text[run.reason]}
     </p>}
@@ -191,7 +203,7 @@ function CandidateCard({ candidate, props, refresh }: { candidate: Candidate; pr
         <div><dt className="sr-only">{messages.createdAt}</dt><dd><time dateTime={review.created_at}>{new Date(review.created_at).toLocaleString(locale)}</time></dd></div>
         {review.result_id && <div>
           <dt className="inline font-medium">{text.result} </dt>
-          <dd className="inline"><a className="underline underline-offset-4" href={base + (candidate.task === 'REQUIREMENT' ? '/requirements' : '/fit-gap')}>
+          <dd className="inline"><a className="underline underline-offset-4" href={base + (candidate.task === 'REQUIREMENT' ? '/requirements' : '/fit-gap')} onClick={props.onNavigate}>
             <code>{review.result_id}</code>
           </a></dd>
         </div>}
@@ -204,7 +216,7 @@ export function KnowledgeCandidates(props: Props) {
   const { path, project, text, messages, locale, update } = props
   const provider = useResource((signal) => getRecord<Provider>(path + '/provider', signal), path)
   const runs = useResource((signal) => listRecords<ExtractionRun>(path + '/runs', signal), path, true)
-  const candidates = useResource((signal) => listRecords<Candidate>(path + '/candidates', signal), path + '/' + update, true)
+  const candidates = useResource((signal) => listRecords<Candidate>(path + '/candidates', signal), path, true, update)
 
   function refresh() {
     candidates.refresh()
@@ -216,17 +228,17 @@ export function KnowledgeCandidates(props: Props) {
       <div className="section-toolbar">
         <h2>{text.extracted}</h2>
         {project.status === 'ACTIVE' && <Button asChild variant="outline" size="sm">
-          <a href={projectPath(project.id) + '/requirements'}>{text.manual}<ArrowUpRight aria-hidden="true" /></a>
+          <a href={projectPath(project.id) + '/requirements'} onClick={props.onNavigate}>{text.manual}<ArrowUpRight aria-hidden="true" /></a>
         </Button>}
       </div>
       {project.status === 'ACTIVE' && <div className="grid gap-3 p-4">
         {provider.value ? <ExtractForm {...props} provider={provider.value} onRun={refresh} /> :
-          <ListState status={provider.failed ? 'failed' : 'loading'} retry={provider.refresh} messages={messages} />}
+          <ListState status={provider.failed ?? 'loading'} retry={provider.refresh} messages={messages} />}
       </div>}
       <details className="border-t p-4">
         <summary className="cursor-pointer text-sm font-medium">{text.providerHistory}</summary>
         <div className="mt-3">
-          {!runs.value || runs.failed ? <ListState status={runs.failed ? 'failed' : 'loading'} retry={runs.refresh} messages={messages} /> :
+          {!runs.value || runs.failed ? <ListState status={runs.failed ?? 'loading'} retry={runs.refresh} messages={messages} /> :
             runs.value.length ? <ul className="grid gap-2">
               {runs.value.map((entry) => <li key={entry.id} className="grid gap-1 rounded-md border p-3 text-sm wrap-anywhere">
                 <span>{text[entry.task]} · {entry.query}</span>
@@ -240,7 +252,7 @@ export function KnowledgeCandidates(props: Props) {
     <section className="surface" aria-label={text.candidateQueue}>
       <div className="section-toolbar"><h2>{text.candidateQueue}</h2></div>
       {!candidates.value || candidates.failed ?
-        <ListState status={candidates.failed ? 'failed' : 'loading'} retry={candidates.refresh} messages={messages} /> :
+        <ListState status={candidates.failed ?? 'loading'} retry={candidates.refresh} messages={messages} /> :
         candidates.value.length ? <div className="divide-y">
           {candidates.value.map((candidate) => <CandidateCard key={candidate.id} candidate={candidate} props={props} refresh={refresh} />)}
         </div> : <p className="workspace-state">{text.noCandidates}</p>}

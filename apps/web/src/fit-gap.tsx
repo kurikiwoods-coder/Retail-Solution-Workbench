@@ -1,4 +1,4 @@
-import { Fragment, useState } from 'react'
+import { Fragment, useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { getRecord, listRecords, projectPath, recordPath, writeRecord } from './api'
@@ -7,6 +7,7 @@ import { ListState, RecordDialog, TextField, readText } from './directory'
 import { classifications, type Candidate, type Capability, type Matrix, type Review } from './fit-gap-data'
 import { CatalogCheckbox, CatalogOptions, CatalogSelect, type CatalogProps } from './requirements'
 import type { Locale } from './i18n'
+import { writeErrorKey, type WriteErrorKey } from './request-errors'
 
 interface MatrixProps extends CatalogProps {
   locale: Locale
@@ -33,7 +34,8 @@ function RequirementReview({ row, project, capabilities, sources, updateMatrix, 
   const candidates = useResource((signal) => listRecords<Candidate>(candidatePath, signal), candidatePath)
   const reviews = useResource((signal) => listRecords<Review>(reviewPath, signal), reviewPath)
   const [suggesting, setSuggesting] = useState(false)
-  const [suggestionError, setSuggestionError] = useState(false)
+  const submittingSuggestion = useRef(false)
+  const [suggestionError, setSuggestionError] = useState<WriteErrorKey>()
   const percentage = new Intl.NumberFormat(locale, { style: 'percent', maximumFractionDigits: 1 })
   const eligibleSources = new Set(sources.filter((source) => source.status === 'ACTIVE').map((source) => source.current_revision.id))
   const options = capabilities.filter(({ current_revision: revision }) => revision.validity === 'ACTIVE')
@@ -53,14 +55,19 @@ function RequirementReview({ row, project, capabilities, sources, updateMatrix, 
   }
 
   async function suggest() {
+    if (submittingSuggestion.current || suggestionError === 'recordWriteUncertain') return
+    submittingSuggestion.current = true
     setSuggesting(true)
-    setSuggestionError(false)
+    setSuggestionError(undefined)
     try {
       await writeRecord(candidatePath + '/suggest', 'POST', { revision: current.revision })
       candidates.refresh()
-    } catch {
-      setSuggestionError(true)
+    } catch (error) {
+      const message = writeErrorKey(error)
+      setSuggestionError(message)
+      if (message === 'recordWriteUncertain') candidates.refresh()
     } finally {
+      submittingSuggestion.current = false
       setSuggesting(false)
     }
   }
@@ -69,7 +76,7 @@ function RequirementReview({ row, project, capabilities, sources, updateMatrix, 
     <div className="flex flex-wrap items-center justify-between gap-3">
       <h4 className="font-semibold">{text.candidates}</h4>
       {project.status === 'ACTIVE' && <div className="record-actions">
-        <Button variant="outline" size="sm" onClick={suggest} disabled={suggesting || !candidates.value}>{suggesting ? messages.saving : text.suggestions}</Button>
+        <Button variant="outline" size="sm" onClick={suggest} disabled={suggesting || suggestionError === 'recordWriteUncertain' || !candidates.value}>{suggesting ? messages.saving : text.suggestions}</Button>
         <RecordDialog title={text.addCandidate} submitLabel={text.addCandidate} messages={messages}
           trigger={<Button variant="outline" size="sm" disabled={!available.length || !candidates.value}>{text.addCandidate}</Button>}
           onSubmit={async (data) => {
@@ -108,8 +115,8 @@ function RequirementReview({ row, project, capabilities, sources, updateMatrix, 
         </RecordDialog>
       </div>}
     </div>
-    {suggestionError && <p role="alert" className="text-sm text-destructive">{messages.recordSaveFailed}</p>}
-    {!candidates.value ? <ListState status={candidates.failed ? 'failed' : 'loading'} retry={candidates.refresh} messages={messages} /> : (
+    {suggestionError && <p role="alert" className="text-sm text-destructive">{messages[suggestionError]}</p>}
+    {!candidates.value ? <ListState status={candidates.failed ?? 'loading'} retry={candidates.refresh} messages={messages} /> : (
       candidates.value.length ? <Table><TableHeader><TableRow>
         {[text.capability, text.candidateOrigin, text.verification, text.similarity].map((label) => <TableHead key={label} scope="col">{label}</TableHead>)}
       </TableRow></TableHeader><TableBody>{candidates.value.map((item) => {
@@ -123,7 +130,7 @@ function RequirementReview({ row, project, capabilities, sources, updateMatrix, 
     )}
     <details open={row.review_state === 'STALE'}>
       <summary className="font-medium">{text.reviewHistory}</summary>
-      {!reviews.value ? <ListState status={reviews.failed ? 'failed' : 'loading'} retry={reviews.refresh} messages={messages} /> : (
+      {!reviews.value ? <ListState status={reviews.failed ?? 'loading'} retry={reviews.refresh} messages={messages} /> : (
         reviews.value.length ? <div className="mt-2 grid gap-2">{reviews.value.map((review) => <div key={review.id} className="grid gap-2 rounded-md border p-3 text-sm">
           <p className="font-semibold">{text[review.status]} · {text[review.category]} · {review.reviewer} · {discovery.revision} {review.requirement_revision}</p>
           <dl className="scope-values">
@@ -149,7 +156,7 @@ export function FitGapPage({ project, messages, text, discovery, locale }: Matri
   const [openId, setOpenId] = useState<string>()
   const percentage = new Intl.NumberFormat(locale, { style: 'percent', maximumFractionDigits: 1 })
 
-  if (!matrix.value) return <section className="surface"><ListState status={matrix.failed ? 'failed' : 'loading'} retry={matrix.refresh} messages={messages} /></section>
+  if (!matrix.value) return <section className="surface"><ListState status={matrix.failed ?? 'loading'} retry={matrix.refresh} messages={messages} /></section>
   const { summary, rows } = matrix.value
 
   return <div className="grid gap-5">
@@ -185,7 +192,7 @@ export function FitGapPage({ project, messages, text, discovery, locale }: Matri
               {capabilities.value && sources.value ? (
                 <RequirementReview row={row} project={project} capabilities={capabilities.value} sources={sources.value}
                   updateMatrix={matrix.refresh} messages={messages} text={text} discovery={discovery} locale={locale} />
-              ) : <ListState status={capabilities.failed || sources.failed ? 'failed' : 'loading'} retry={() => { capabilities.refresh(); sources.refresh() }} messages={messages} />}
+              ) : <ListState status={capabilities.failed ?? sources.failed ?? 'loading'} retry={() => { capabilities.refresh(); sources.refresh() }} messages={messages} />}
             </div>
           </TableCell></TableRow>}
         </Fragment>

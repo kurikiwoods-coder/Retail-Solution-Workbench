@@ -138,7 +138,7 @@ function ApprovalDialog({ path, text, messages, onApproved }: {
 
 function ProposalDetails({ path, text, messages }: { path: string; text: SolutionText; messages: Messages }) {
   const detail = useResource((signal) => getRecord<Details>(path, signal), path)
-  if (!detail.value) return <ListState status={detail.failed ? 'failed' : 'loading'} retry={detail.refresh} messages={messages} />
+  if (!detail.value) return <ListState status={detail.failed ?? 'loading'} retry={detail.refresh} messages={messages} />
 
   return <div className="grid gap-3 p-4">
     <dl className="grid gap-3 text-sm sm:grid-cols-2">
@@ -249,8 +249,8 @@ export function SolutionsPage({ project, messages, locale }: Props) {
     </div>
     {project.status === 'ACTIVE' && (inputs.value === null ?
       <p className="workspace-state">{text.prerequisites}</p> :
-      inputs.value === undefined && <ListState status={inputs.failed ? 'failed' : 'loading'} retry={inputs.refresh} messages={messages} />)}
-    {!proposals.value || proposals.failed ? <ListState status={proposals.failed ? 'failed' : 'loading'} retry={proposals.refresh} messages={messages} /> :
+      inputs.value === undefined && <ListState status={inputs.failed ?? 'loading'} retry={inputs.refresh} messages={messages} />)}
+    {!proposals.value || proposals.failed ? <ListState status={proposals.failed ?? 'loading'} retry={proposals.refresh} messages={messages} /> :
       proposals.value.length ? <div className="divide-y">
         {proposals.value.map((record) =>
           <ProposalCard key={record.id} record={record} path={recordPath(path, record.id)} text={text} messages={messages} locale={locale}

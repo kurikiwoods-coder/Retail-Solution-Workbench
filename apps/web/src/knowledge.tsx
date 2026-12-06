@@ -14,6 +14,7 @@ interface KnowledgeProps {
   project: Project
   messages: Messages
   locale: Locale
+  onNavigate: React.MouseEventHandler<HTMLAnchorElement>
 }
 
 interface DocumentAreaProps {
@@ -82,7 +83,7 @@ function RevisionHistory({ path, text, messages, onSearch }: DocumentAreaProps &
   onSearch: (entry: DocumentRevision) => void
 }) {
   const history = useResource((signal) => listRecords<DocumentRevision>(path, signal), path)
-  return !history.value ? <ListState status={history.failed ? 'failed' : 'loading'} retry={history.refresh} messages={messages} /> :
+  return !history.value ? <ListState status={history.failed ?? 'loading'} retry={history.refresh} messages={messages} /> :
     <ul className="grid gap-3">{history.value.map((entry) => <li key={entry.id} className="rounded-md border p-3">
       <RevisionDetails entry={entry} text={text} onSearch={onSearch} />
     </li>)}</ul>
@@ -110,7 +111,7 @@ function DocumentList({ project, path, text, messages, onSearch, onChange }: Doc
         {project.status === 'ACTIVE' && <UploadDialog path={path} text={text} messages={messages} refresh={refresh} />}
       </div>
     </div>
-    {!visible || documents.failed ? <ListState status={documents.failed ? 'failed' : 'loading'} retry={documents.refresh} messages={messages} /> :
+    {!visible || documents.failed ? <ListState status={documents.failed ?? 'loading'} retry={documents.refresh} messages={messages} /> :
       visible.length ? <div className="divide-y">
         {visible.map((record) => {
           const source = recordPath(path, record.id)
@@ -166,7 +167,7 @@ function EvidenceAction({ path, messages, text }: DocumentAreaProps) {
 
 function SearchResults({ path, messages, text, query, citationPath }: DocumentAreaProps & { query: string; citationPath?: string }) {
   const results = useResource((signal) => getRecord<KnowledgeCitation[]>(path, signal), path)
-  if (!results.value) return <ListState status={results.failed ? 'failed' : 'loading'} retry={results.refresh} messages={messages} />
+  if (!results.value) return <ListState status={results.failed ?? 'loading'} retry={results.refresh} messages={messages} />
   if (!results.value.length) return <p role="status" className="text-sm text-muted-foreground">{text.noResults}</p>
   return <ul className="grid gap-3">{results.value.map((entry) => <li key={entry.chunk_id} className="grid justify-items-start gap-3 rounded-md border p-3">
     <Citation entry={entry} text={text} query={query} />
@@ -174,7 +175,7 @@ function SearchResults({ path, messages, text, query, citationPath }: DocumentAr
   </li>)}</ul>
 }
 
-export function KnowledgePage({ project, messages, locale }: KnowledgeProps) {
+export function KnowledgePage({ project, messages, locale, onNavigate }: KnowledgeProps) {
   const path = projectPath(project.id) + '/knowledge'
   const text = knowledgeText[locale]
   const searchId = useId()
@@ -218,6 +219,6 @@ export function KnowledgePage({ project, messages, locale }: KnowledgeProps) {
           citationPath={!pin && project.status === 'ACTIVE' ? path + '/citations' : undefined} />}
       </div>
     </section>
-    <KnowledgeCandidates path={path} project={project} messages={messages} text={text} locale={locale} update={update} />
+    <KnowledgeCandidates path={path} project={project} messages={messages} text={text} locale={locale} update={update} onNavigate={onNavigate} />
   </div>
 }

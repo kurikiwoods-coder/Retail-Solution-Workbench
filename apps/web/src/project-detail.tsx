@@ -14,6 +14,7 @@ import { FitGapPage } from './fit-gap'
 import { fitGapText } from './fit-gap-data'
 import { ScenariosPage } from './scenarios'
 import { ReportsPage } from './reports'
+import { readErrorKey, type ReadErrorKey } from './request-errors'
 import { TraceabilityPage } from './traceability'
 import { KnowledgePage } from './knowledge'
 import { ProcessesPage } from './processes'
@@ -45,7 +46,10 @@ function ProjectCustomerField({ customers, customerId, messages }: {
       <option value="">{messages.noCustomer}</option>
       {choices.map((customer) => <option key={customer.id} value={customer.id}>{customer.name}</option>)}
     </select>
-    {customers.status === 'failed' && <Button type="button" variant="outline" size="sm" onClick={customers.retry}>{messages.retry}</Button>}
+    {customers.status !== 'ready' && customers.status !== 'loading' && <>
+      <p role="alert" className="text-sm text-destructive">{messages[customers.status]}</p>
+      <Button type="button" variant="outline" size="sm" onClick={customers.retry}>{messages.retry}</Button>
+    </>}
   </div>
 }
 
@@ -158,7 +162,7 @@ export function ProjectDetailPage({ id, section, locale, messages, onChange, onN
   onNavigate: (event: MouseEvent<HTMLAnchorElement>) => void
 }) {
   const [project, setProject] = useState<Project>()
-  const [status, setStatus] = useState<'loading' | 'ready' | 'failed' | 'missing'>('loading')
+  const [status, setStatus] = useState<'loading' | 'ready' | 'missing' | ReadErrorKey>('loading')
   const [attempt, setAttempt] = useState(0)
   const text = discoveryText[locale]
   const fitText = fitGapText[locale]
@@ -177,7 +181,7 @@ export function ProjectDetailPage({ id, section, locale, messages, onChange, onN
         setStatus('ready')
       }
     }, (error: unknown) => {
-      if (!controller.signal.aborted) setStatus(error instanceof ApiError && error.status === 404 ? 'missing' : 'failed')
+      if (!controller.signal.aborted) setStatus(error instanceof ApiError && error.status === 404 ? 'missing' : readErrorKey(error))
     })
     return () => controller.abort()
   }, [id, attempt])
@@ -190,7 +194,7 @@ export function ProjectDetailPage({ id, section, locale, messages, onChange, onN
   return <>
     <Button asChild variant="outline" size="sm"><a href="/projects" onClick={onNavigate}>{messages.backToProjects}</a></Button>
     {status === 'missing' && <h1 className="mt-4 text-xl font-semibold">{messages.projectUnavailable}</h1>}
-    {(status === 'loading' || status === 'failed') && <ListState status={status} retry={() => {
+    {status !== 'ready' && status !== 'missing' && <ListState status={status} retry={() => {
       setStatus('loading')
       setAttempt((previous) => previous + 1)
     }} messages={messages} />}
@@ -208,7 +212,7 @@ export function ProjectDetailPage({ id, section, locale, messages, onChange, onN
       {section === 'scenarios' && <ScenariosPage project={project} messages={messages} text={value} locale={locale} />}
       {section === 'reports' && <ReportsPage project={project} messages={messages} text={value} locale={locale} />}
       {section === 'traceability' && <TraceabilityPage project={project} messages={messages} locale={locale} />}
-      {section === 'knowledge' && <KnowledgePage project={project} messages={messages} locale={locale} />}
+      {section === 'knowledge' && <KnowledgePage project={project} messages={messages} locale={locale} onNavigate={onNavigate} />}
       {section === 'processes' && <ProcessesPage project={project} messages={messages} locale={locale} />}
       {section === 'solutions' && <SolutionsPage project={project} messages={messages} locale={locale} />}
       {!section && <div className="grid gap-5"><ProjectScope project={project} messages={messages} onChange={update} /><StakeholderDirectory project={project} messages={messages} /></div>}

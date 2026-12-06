@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useState, type MouseEvent } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from 'react'
 import { ArrowRight, Building2, FolderOpen, LayoutGrid, Moon, Sun } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
@@ -23,6 +23,18 @@ import { currentLocale, translations, type Locale, type Messages } from './i18n'
 import { readPreference, writePreference } from './preferences'
 import { ProjectDetailPage, projectSections } from './project-detail'
 import { ProjectsPage } from './projects'
+import { readErrorKey, type ReadErrorKey } from './request-errors'
+import { UnsavedChangesProvider, useUnsavedChanges } from './unsaved-changes'
+
+function readPathname() {
+  return window.location.pathname.replace(/\/$/, '') || '/'
+}
+
+function historyPosition(state: unknown): number | undefined {
+  if (state && typeof state === 'object' && 'workbenchPosition' in state && typeof state.workbenchPosition === 'number') {
+    return state.workbenchPosition
+  }
+}
 
 const pages = [
   { path: '/', label: 'overview', Icon: LayoutGrid },
@@ -164,13 +176,16 @@ function Overview({ active, messages, onNavigate }: OverviewProps) {
 }
 
 export function App() {
-  const [pathname, setPathname] = useState(window.location.pathname.replace(/\/$/, '') || '/')
+  const [pathname, setPathname] = useState(readPathname)
+  const position = useRef(historyPosition(window.history.state) ?? 0)
+  const guard = useUnsavedChanges()
+  const { isDirty, request: requestNavigation } = guard
   const [locale, setLocale] = useState(currentLocale)
   const [dark, setDark] = useState(readPreference('theme') === 'dark')
   const [sidebarOpen, setSidebarOpen] = useState(readPreference('sidebar') !== 'closed')
   const [selectedId, setSelectedId] = useState(readPreference('project'))
   const [projects, setProjects] = useState<Project[]>([])
-  const [load, setLoad] = useState<'loading' | 'ready' | 'failed'>('loading')
+  const [load, setLoad] = useState<'loading' | 'ready' | ReadErrorKey>('loading')
   const [request, setRequest] = useState(0)
   const messages = translations[locale]
   const activeProjects = projects.filter(({ status }) => status === 'ACTIVE')
@@ -186,11 +201,36 @@ export function App() {
   }
   const title = projectSection ? sectionText[projectSection] : viewedProjectId ? messages.projects : currentPage ? messages[currentPage.label] : messages.pageNotFound
 
-  useEffect(() => {
-    const onHistory = () => setPathname(window.location.pathname.replace(/\/$/, '') || '/')
+  useLayoutEffect(() => {
+    window.history.replaceState({ ...window.history.state, workbenchPosition: position.current }, '')
+    let rollback: { from: number, to: number } | undefined
+    let approved: number | undefined
+    const onHistory = (event: PopStateEvent) => {
+      const target = historyPosition(event.state)
+      if (target === undefined) return
+      if (rollback && target === rollback.from) {
+        const { from, to } = rollback
+        rollback = undefined
+        requestNavigation(() => {
+          approved = to
+          window.history.go(to - from)
+        })
+        return
+      }
+      if (target === approved || !isDirty()) {
+        approved = undefined
+        position.current = target
+        setPathname(readPathname())
+        return
+      }
+      if (target !== position.current) {
+        rollback ??= { from: position.current, to: target }
+        window.history.go(rollback.from - target)
+      }
+    }
     window.addEventListener('popstate', onHistory)
     return () => window.removeEventListener('popstate', onHistory)
-  }, [])
+  }, [isDirty, requestNavigation])
 
   useEffect(() => {
     const controller = new AbortController()
@@ -200,8 +240,8 @@ export function App() {
         setProjects((current) => current.reduce(upsertRecord<Project>, result))
         setLoad('ready')
       },
-      () => {
-        if (!controller.signal.aborted) setLoad('failed')
+      (error: unknown) => {
+        if (!controller.signal.aborted) setLoad(readErrorKey(error))
       },
     )
     return () => controller.abort()
@@ -225,26 +265,30 @@ export function App() {
 
   function navigateTo(path: string) {
     if (path !== pathname) {
-      window.history.pushState(null, '', path)
+      const nextPosition = position.current + 1
+      window.history.pushState({ workbenchPosition: nextPosition }, '', path)
+      position.current = nextPosition
       setPathname(path)
     }
     requestAnimationFrame(() => document.getElementById('content')?.focus())
   }
 
-  function navigate(event: MouseEvent<HTMLAnchorElement>) {
+  function navigate(event: MouseEvent<HTMLAnchorElement>, after?: () => void) {
     if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
     event.preventDefault()
-    navigateTo(event.currentTarget.pathname)
+    const path = event.currentTarget.pathname
+    const commitNavigation = () => {
+      navigateTo(path)
+      after?.()
+    }
+    if (path === pathname) commitNavigation()
+    else requestNavigation(commitNavigation)
   }
 
-  function chooseProject(id: string) {
-    setSelectedId(id)
-  }
-
-  async function addProject(name: string) {
-    const project = await createProject(name)
+  async function addProject(name: string, creationId: string, reconcile: boolean) {
+    const project = await createProject(name, creationId, reconcile)
     setProjects((current) => upsertRecord(current, project))
-    chooseProject(project.id)
+    setSelectedId(project.id)
   }
 
   function updateProject(project: Project) {
@@ -253,8 +297,11 @@ export function App() {
   }
 
   return (
-    <>
-      <a href="#content" className="skip-link">{messages.skip}</a>
+    <UnsavedChangesProvider guard={guard} locale={locale} setLocale={setLocale} messages={messages}>
+      <a href="#content" className="skip-link" onClick={(event) => {
+        event.preventDefault()
+        document.getElementById('content')?.focus()
+      }}>{messages.skip}</a>
       <SidebarProvider open={sidebarOpen} onOpenChange={(open) => {
         writePreference('sidebar', open ? 'open' : 'closed')
         setSidebarOpen(open)
@@ -265,8 +312,15 @@ export function App() {
             projects={activeProjects}
             selectedId={toolbarProject?.id ?? ''}
             onSelect={(id) => {
-              chooseProject(id)
-              if (viewedProjectId) navigateTo(id ? `${projectPath(id)}${projectSection ? `/${projectSection}` : ''}` : '/projects')
+              if (id === (toolbarProject?.id ?? '')) return
+              if (!viewedProjectId) {
+                setSelectedId(id)
+                return
+              }
+              requestNavigation(() => {
+                setSelectedId(id)
+                navigateTo(id ? `${projectPath(id)}${projectSection ? `/${projectSection}` : ''}` : '/projects')
+              })
             }}
             locale={locale}
             onLocale={setLocale}
@@ -281,10 +335,11 @@ export function App() {
               <ProjectsPage
                 projects={projects}
                 selectedId={active?.id ?? ''}
-                onSelect={chooseProject}
+                onSelect={setSelectedId}
                 onOpen={(event, id) => {
-                  navigate(event)
-                  if (event.defaultPrevented && activeProjects.some((project) => project.id === id)) chooseProject(id)
+                  navigate(event, () => {
+                    if (activeProjects.some((project) => project.id === id)) setSelectedId(id)
+                  })
                 }}
                 onCreate={addProject}
                 load={load}
@@ -306,6 +361,6 @@ export function App() {
           </main>
         </SidebarInset>
       </SidebarProvider>
-    </>
+    </UnsavedChangesProvider>
   )
 }

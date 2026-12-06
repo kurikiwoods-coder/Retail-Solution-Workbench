@@ -521,7 +521,7 @@ async function interactionStates(ui, origin, base, records, alternateReport) {
   } finally {
     loading.resolve();
   }
-  await visible(scope.getByRole("alert"), "Could not load the records. Try again.", "无法加载记录，请重试。");
+  await visible(scope.getByRole("alert"), "Network connection failed.", "网络连接失败。");
   await field(scope, "button", "Try again", "重试").click();
   await article.waitFor();
   assert.equal(await scope.getByRole("alert").count(), 0);
