@@ -19,7 +19,7 @@
     "docs-site/src/content/docs/tutorial/first-workflow.md": "0a936f711e7a873e6148f33639a619d8f0731bc00bd0a18d306e3f6404f30c55",
     "docs-site/src/content/docs/tutorial/fit-gap.md": "4274f6004a4234456db9c8546d3e75e94a22c1e03d2a7584dcfa8aeb92092f68",
     "docs-site/src/content/docs/tutorial/maturity-assessment.md": "40fa064223ebeb3ec54602e474a51ef7844561d9544814b8855e83e3b6575888",
-    "docs-site/src/content/docs/tutorial/report-export.md": "acc44459a27149e9e7b8653724de4b7c6d6afe90cbf1bb3f33731e57124b4224",
+    "docs-site/src/content/docs/tutorial/report-export.md": "a57ee8facf4d5bdbeab6aff57d0f6fbca6f94dac7d9c97bec195fd5a23b42a6c",
     "docs-site/src/content/docs/tutorial/requirements.md": "4d9afd4ae8d80bf1e731bf000f111b44222de0b451e81ae92d35e004819b7dfd",
     "docs-site/src/content/docs/tutorial/solution-proposal.md": "a5446c0d5f0d39d522225bcfcd0c81bfbcea5db10a70d3bfa59de1c123c0b659",
     "docs/ARCHITECTURE.md": "ef0627fb6ff7e4b7dd479088d1f6964ea12bfa5219a9d7c9076288761f1e99ac",
@@ -47,7 +47,7 @@
     "scripts/start-windows.ps1": "49457eb876a01097145b7cd1c070b5113af1b84a4a903faa8ece63c524a22459",
     "scripts/windows-runtime.lock.json": "de27e835cb7893b2e117af55e5c418bd11722af4bcf830cd3c6b22c0dc9265a2",
     "tests/browser/08j-locales.mjs": "fc9bb680c11408164fcaacd9032f306ca81314eebe349be61ed2b2445be9e15a",
-    "tests/browser/m01.mjs": "19e57375c757b8583e3033fc133353d8275fc5a6dec2def9be4fb13a9401653a",
+    "tests/browser/m01.mjs": "45634a254beb5922864b465adb06ff331206072e4d83aca489f0b0dab543171b",
     "tests/test_m01_backend.py": "487ca250b4d896ff9ed08c1fe0db70c5f9808e73da7c9cdd280e788fedc7285c",
     "tests/test_p0_qa_foundation.py": "40e04cac96ad2d80788517223f9ceed5c70d6d277811f517f60d96ed13d2ceb1"
   },
@@ -478,7 +478,7 @@
     "tests/test_m08_solutions.py": "f9391e91b6df3fcfae698ee0630b3cbd092a7b8aa592631edc64e173355282b6"
   },
   "tutorial/report-export": {
-    "docs-site/src/content/docs/tutorial/report-export.md": "acc44459a27149e9e7b8653724de4b7c6d6afe90cbf1bb3f33731e57124b4224",
+    "docs-site/src/content/docs/tutorial/report-export.md": "a57ee8facf4d5bdbeab6aff57d0f6fbca6f94dac7d9c97bec195fd5a23b42a6c",
     "apps/api/reports.py": "ce826095ddd772116a7dc3d993e83b8d4cf31e3cd058728436713b2866f96fa6",
     "apps/web/src/reports.tsx": "2bf3a96e867f161efaf7d2bfffd0190104f79916eea9a3370e733b51192411ea",
     "core/report_formats.py": "5e8949ad21500de521f2381bc5455e2dd014dcd49cc9d7336632812149a60484",
@@ -512,7 +512,7 @@
     "docs-site/src/content/docs/en/tutorial/first-workflow.md": "3ee35bdf9e06f05c1eafb8e26f7e5e79eb004eb2e29d40610167111bd4f9da29",
     "docs-site/src/content/docs/en/tutorial/fit-gap.md": "96866d1e58a2698ca2c5d63e9fa2695c6cb0339f1106799ef2aadeb1142d7ef7",
     "docs-site/src/content/docs/en/tutorial/maturity-assessment.md": "d71102d2d62595c22ae458af81c5f0e84aa11177a92ada8f284cc0edb77fc146",
-    "docs-site/src/content/docs/en/tutorial/report-export.md": "b974f47c73a39798ea64e25015e8a82c656d94948ebec0d0ed93a3ed5fc68eeb",
+    "docs-site/src/content/docs/en/tutorial/report-export.md": "d7689cb74593337f0e35ffb41dfd0f7760a0cf18e99dc12640c490d6163a72a6",
     "docs-site/src/content/docs/en/tutorial/requirements.md": "94ad2ded595c75d956d4a629c050aef160d7465dd27c2260e70c3ec1b60c5ed9",
     "docs-site/src/content/docs/en/tutorial/solution-proposal.md": "4c1d4a3667f91f326270f5370f83f171ffde4d49564a77b71469727323e77d20",
     "docs/ARCHITECTURE.md": "ef0627fb6ff7e4b7dd479088d1f6964ea12bfa5219a9d7c9076288761f1e99ac",
@@ -536,7 +536,7 @@
     "scripts/start-windows.ps1": "49457eb876a01097145b7cd1c070b5113af1b84a4a903faa8ece63c524a22459",
     "scripts/windows-runtime.lock.json": "de27e835cb7893b2e117af55e5c418bd11722af4bcf830cd3c6b22c0dc9265a2",
     "tests/browser/08j-locales.mjs": "fc9bb680c11408164fcaacd9032f306ca81314eebe349be61ed2b2445be9e15a",
-    "tests/browser/m01.mjs": "19e57375c757b8583e3033fc133353d8275fc5a6dec2def9be4fb13a9401653a",
+    "tests/browser/m01.mjs": "45634a254beb5922864b465adb06ff331206072e4d83aca489f0b0dab543171b",
     "tests/test_m01_backend.py": "487ca250b4d896ff9ed08c1fe0db70c5f9808e73da7c9cdd280e788fedc7285c",
     "tests/test_p0_qa_foundation.py": "40e04cac96ad2d80788517223f9ceed5c70d6d277811f517f60d96ed13d2ceb1"
   },
@@ -956,7 +956,7 @@
     "tests/test_m08_solutions.py": "f9391e91b6df3fcfae698ee0630b3cbd092a7b8aa592631edc64e173355282b6"
   },
   "en/tutorial/report-export": {
-    "docs-site/src/content/docs/en/tutorial/report-export.md": "b974f47c73a39798ea64e25015e8a82c656d94948ebec0d0ed93a3ed5fc68eeb",
+    "docs-site/src/content/docs/en/tutorial/report-export.md": "d7689cb74593337f0e35ffb41dfd0f7760a0cf18e99dc12640c490d6163a72a6",
     "apps/api/reports.py": "ce826095ddd772116a7dc3d993e83b8d4cf31e3cd058728436713b2866f96fa6",
     "apps/web/src/reports.tsx": "2bf3a96e867f161efaf7d2bfffd0190104f79916eea9a3370e733b51192411ea",
     "core/report_formats.py": "5e8949ad21500de521f2381bc5455e2dd014dcd49cc9d7336632812149a60484",

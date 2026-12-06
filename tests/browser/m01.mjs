@@ -264,7 +264,11 @@ try {
       await input.fill(fixture.first);
       await saveScreenshot(page, "project-form-light.png");
       await page.keyboard.press("Escape");
+      const discardWarning = page.getByRole("alertdialog", { name: "Unsaved changes", exact: true });
+      await discardWarning.getByRole("button", { name: "Discard changes", exact: true }).click();
+      await discardWarning.waitFor({ state: "hidden" });
       await dialog.waitFor({ state: "hidden" });
+      assert.equal(apiPosts.length, 0, "Discarding an unsaved project must leave the API unchanged");
       record("Accessible form focus, empty input, Escape and restored focus");
 
       await createProject(page, fixture.first);

@@ -22,6 +22,10 @@ In the same project, create the **Receiving maturity baseline** and **Receiving 
 
 3. Keep the recorded version, digest and downloaded file together. When reviewing a new assessment or scenario revision, create a new draft from the current inputs. Check for stale drafts before approval.
 
+## Import CSV into Excel
+
+In Excel, choose **Data → From Text/CSV**. In the import preview, select UTF-8 encoding and a comma delimiter, then turn off automatic data type detection. Before loading, confirm that the `value` column containing identifiers is set to **Text** to preserve leading zeros in identifiers such as `001234`. When you need to calculate with the data, convert only known numeric fields to numbers. CSV carries no cell types. The available report downloads are CSV, Markdown and HTML.
+
 Report export and solution proposal approval are separate workflows. See [Workbench operations](../../guides/workbench/) for related tasks and preserve the [Public Preview limits](../../project/preview/) when sharing outputs.
 
 Verification: [value and reporting browser flow](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/tests/browser/m05.mjs) · [report implementation](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/core/reports.py).

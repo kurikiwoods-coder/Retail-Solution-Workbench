@@ -22,6 +22,10 @@ description: 固定成熟度评估和价值场景版本，批准报告并验证�
 
 3. 一并保留记录的版本、散列和下载文件。审核新版评估或测算时，用当前输入创建新草稿。批准前检查是否有失效草稿。
 
+## 在 Excel 中导入 CSV
+
+在 Excel 中选择**数据 → 自文本/CSV**。在导入预览中选择 UTF-8 和逗号分隔符，并关闭自动数据类型检测。加载前确认含标识符的 `value` 列为**文本**，这样可以保留 `001234` 等标识符的前导零。需要计算时，只将已确认是数值的字段转换为数字。CSV 不记录单元格类型，当前报告下载格式为 CSV、Markdown 和 HTML。
+
 报告导出和方案提案的审批各有流程。相关任务见[工作台操作指南](../../guides/workbench/)，分享输出时继续遵守[公开预览限制](../../project/preview/)。
 
 验证见[价值测算与报告浏览器测试](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/tests/browser/m05.mjs) · [报告实现](https://github.com/kurikiwoods-coder/Retail-Solution-Workbench/blob/main/core/reports.py)。
